@@ -1,0 +1,122 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { MDXRemote } from "next-mdx-remote/rsc";
+import { Maximize2 } from "lucide-react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { CtaBanner } from "@/components/site/cta-banner";
+import { MetricCard } from "@/components/site/metric-card";
+import { DemoEmbed } from "@/components/demos/demo-embed";
+import { VideoEmbed } from "@/components/site/video-embed";
+import { getProject, getProjects } from "@/lib/projects";
+
+export function generateStaticParams() {
+  return getProjects().map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) return {};
+  return { title: project.title, description: project.summary };
+}
+
+export default async function CaseStudyPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) notFound();
+
+  return (
+    <article className="mx-auto max-w-3xl px-4 py-16">
+      {/* Outcome-first header */}
+      <header>
+        <p className="text-sm font-medium text-muted-foreground">
+          {project.client}
+        </p>
+        <h1 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">
+          {project.title}
+        </h1>
+        <p className="mt-4 text-lg text-muted-foreground">{project.outcome}</p>
+      </header>
+
+      {/* Metrics */}
+      {project.metrics.length > 0 && (
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          {project.metrics.map((m) => (
+            <MetricCard key={m.label} metric={m} />
+          ))}
+        </div>
+      )}
+
+      {/* Demo */}
+      {project.demoSlug && (
+        <section className="mt-10">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="text-xl font-semibold tracking-tight">
+              Try the live demo
+            </h2>
+            <Button
+              variant="outline"
+              size="sm"
+              render={<Link href={`/demos/${project.demoSlug}`} />}
+            >
+              <Maximize2 data-icon="inline-start" />
+              Full screen
+            </Button>
+          </div>
+          <DemoEmbed slug={project.demoSlug} />
+        </section>
+      )}
+
+      {/* Video walkthrough */}
+      {project.videoUrl && (
+        <section className="mt-10">
+          <h2 className="mb-3 text-xl font-semibold tracking-tight">
+            Watch the real system
+          </h2>
+          <VideoEmbed url={project.videoUrl} title={project.title} />
+        </section>
+      )}
+
+      {/* Case study body */}
+      <div className="prose prose-neutral dark:prose-invert mt-10 max-w-none">
+        <MDXRemote source={project.content} />
+      </div>
+
+      {/* Collapsible tech details */}
+      <Accordion className="mt-8">
+        <AccordionItem value="stack">
+          <AccordionTrigger>Tech stack details</AccordionTrigger>
+          <AccordionContent>
+            <div className="flex flex-wrap gap-2">
+              {project.stack.map((tech) => (
+                <Badge key={tech} variant="secondary">
+                  {tech}
+                </Badge>
+              ))}
+            </div>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+
+      <div className="mt-16">
+        <CtaBanner />
+      </div>
+    </article>
+  );
+}
