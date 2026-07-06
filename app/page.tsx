@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { CtaBanner } from "@/components/site/cta-banner";
 import { ProjectCard } from "@/components/site/project-card";
+import { Testimonials } from "@/components/site/testimonials";
 import { getFeaturedProjects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
@@ -62,6 +63,8 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <Testimonials />
 
       <div className="py-16">
         <CtaBanner />
