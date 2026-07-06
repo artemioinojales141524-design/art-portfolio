@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { submitLead, type LeadFormState } from "@/app/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,6 +15,10 @@ export function LeadForm({ sourcePage = "/contact" }: { sourcePage?: string }) {
     submitLead,
     initialState
   );
+  const [sessionId, setSessionId] = useState("");
+  useEffect(() => {
+    setSessionId(sessionStorage.getItem("showroom_session") ?? "");
+  }, []);
 
   if (state.status === "success") {
     return (
@@ -32,6 +36,7 @@ export function LeadForm({ sourcePage = "/contact" }: { sourcePage?: string }) {
   return (
     <form action={formAction} className="space-y-4">
       <input type="hidden" name="source_page" value={sourcePage} />
+      <input type="hidden" name="session_id" value={sessionId} />
       {/* Honeypot — hidden from humans, bots fill it in */}
       <div className="absolute -left-[9999px]" aria-hidden="true">
         <label htmlFor="website">Website</label>

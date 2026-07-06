@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { CtaLink } from "@/components/site/cta-link";
 import { nav, site } from "@/lib/site";
 
 export function Header() {
@@ -21,9 +22,7 @@ export function Header() {
               {item.label}
             </Button>
           ))}
-          <Button size="sm" nativeButton={false} render={<Link href="/contact" />}>
-            Book a call
-          </Button>
+          <CtaLink size="sm">Book a call</CtaLink>
         </nav>
       </div>
     </header>

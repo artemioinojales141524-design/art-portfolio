@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { CtaLink } from "@/components/site/cta-link";
 
 export function CtaBanner({
   heading = "Want a system like this running your agency?",
@@ -14,9 +13,9 @@ export function CtaBanner({
         {heading}
       </h2>
       <p className="mx-auto mt-2 max-w-xl text-muted-foreground">{body}</p>
-      <Button size="lg" className="mt-6" nativeButton={false} render={<Link href="/contact" />}>
+      <CtaLink size="lg" className="mt-6">
         Book a call
-      </Button>
+      </CtaLink>
     </section>
   );
 }

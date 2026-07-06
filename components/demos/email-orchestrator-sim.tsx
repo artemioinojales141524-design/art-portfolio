@@ -5,6 +5,7 @@ import { Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { track } from "@/lib/analytics";
 import { WorkflowCanvas } from "@/components/demos/workflow-canvas";
 import type { DemoDefinition, ReplayStep } from "@/lib/demo-types";
 import flowSeed from "@/data/seeds/email-orchestrator-flow.json";
@@ -99,6 +100,7 @@ export default function EmailOrchestratorSim() {
   } | null>(null);
 
   function runPreset(email: SampleEmail) {
+    track("demo_started", { demoSlug: "email-orchestrator", once: true });
     setSelectedId(email.id);
     setReplay({
       definition: buildReplay(email.subject, email.body),
@@ -108,6 +110,7 @@ export default function EmailOrchestratorSim() {
 
   function runCustom() {
     if (!customText.trim()) return;
+    track("demo_started", { demoSlug: "email-orchestrator", once: true });
     setSelectedId(null);
     setReplay({
       definition: buildReplay(customText.slice(0, 80), customText),
@@ -157,6 +160,7 @@ export default function EmailOrchestratorSim() {
           key={replay.key}
           definition={replay.definition}
           autoPlay
+          demoSlug="email-orchestrator"
         />
       ) : (
         <div className="flex h-48 items-center justify-center rounded-xl border bg-muted/30 text-sm text-muted-foreground">

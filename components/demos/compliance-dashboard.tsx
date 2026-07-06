@@ -14,6 +14,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
+import { track } from "@/lib/analytics";
 import caregiversSeed from "@/data/seeds/caregivers.json";
 
 interface Cert {
@@ -154,6 +155,7 @@ export default function ComplianceDashboard() {
   }, [rows, sortKey, sortAsc]);
 
   function toggleSort(key: SortKey) {
+    track("demo_started", { demoSlug: "compliance-dashboard", once: true });
     if (key === sortKey) setSortAsc((v) => !v);
     else {
       setSortKey(key);

@@ -14,6 +14,7 @@ import "@xyflow/react/dist/style.css";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { track } from "@/lib/analytics";
 import type { DemoDefinition, WorkflowNodeKind } from "@/lib/demo-types";
 
 type NodeState = "idle" | "active" | "visited";
@@ -84,10 +85,12 @@ export function WorkflowCanvas({
   definition,
   autoPlay = false,
   heightClass = "h-105",
+  demoSlug,
 }: {
   definition: DemoDefinition;
   autoPlay?: boolean;
   heightClass?: string;
+  demoSlug?: string;
 }) {
   const { nodes: nodeDefs, edges: edgeDefs, steps } = definition;
   // -1 = not started; otherwise index of the last executed step.
@@ -101,6 +104,7 @@ export function WorkflowCanvas({
     if (!playing) return;
     if (stepIndex >= steps.length - 1) {
       setPlaying(false);
+      if (demoSlug) track("demo_completed", { demoSlug, once: true });
       return;
     }
     const next = steps[stepIndex + 1];
@@ -179,6 +183,7 @@ export function WorkflowCanvas({
     } else {
       if (finished) setStepIndex(-1);
       setPlaying(true);
+      if (demoSlug) track("demo_started", { demoSlug, once: true });
     }
   }
 

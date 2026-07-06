@@ -13,6 +13,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
+import { track } from "@/lib/analytics";
 import timesheetSeed from "@/data/seeds/timesheet-rows.json";
 
 // The state machine from the production tracker. Illegal transitions
@@ -113,6 +114,7 @@ export default function TimeTrackerDemo() {
   void tick;
 
   function punchIn() {
+    track("demo_started", { demoSlug: "time-tracker", once: true });
     setClockInAt(now);
     setBreakMs(0);
     setBreakStartAt(null);
@@ -135,6 +137,7 @@ export default function TimeTrackerDemo() {
 
   function punchOut() {
     if (clockInAt === null) return;
+    track("demo_completed", { demoSlug: "time-tracker", once: true });
     const grossMins = (now - clockInAt) / 60000;
     const breakMins = breakMs / 60000;
     setRows((prev) => [
