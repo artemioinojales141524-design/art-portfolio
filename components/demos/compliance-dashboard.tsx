@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import { Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { ArrowUpDown } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -107,6 +106,31 @@ interface Row {
 
 type SortKey = "name" | "days" | "status";
 
+function SortButton({
+  label,
+  k,
+  activeKey,
+  onToggle,
+}: {
+  label: string;
+  k: SortKey;
+  activeKey: SortKey;
+  onToggle: (k: SortKey) => void;
+}) {
+  return (
+    <button
+      onClick={() => onToggle(k)}
+      className={cn(
+        "inline-flex items-center gap-1 font-medium hover:text-foreground",
+        activeKey === k && "text-foreground"
+      )}
+    >
+      {label}
+      <ArrowUpDown className="size-3" />
+    </button>
+  );
+}
+
 export default function ComplianceDashboard() {
   const [sortKey, setSortKey] = useState<SortKey>("days");
   const [sortAsc, setSortAsc] = useState(true);
@@ -163,21 +187,6 @@ export default function ComplianceDashboard() {
     }
   }
 
-  function SortButton({ label, k }: { label: string; k: SortKey }) {
-    return (
-      <button
-        onClick={() => toggleSort(k)}
-        className={cn(
-          "inline-flex items-center gap-1 font-medium hover:text-foreground",
-          sortKey === k && "text-foreground"
-        )}
-      >
-        {label}
-        <ArrowUpDown className="size-3" />
-      </button>
-    );
-  }
-
   return (
     <div className="overflow-hidden rounded-xl border">
       <div className="border-b bg-muted/30 px-4 py-3">
@@ -228,15 +237,15 @@ export default function ComplianceDashboard() {
           <TableHeader className="sticky top-0 bg-background">
             <TableRow>
               <TableHead>
-                <SortButton label="Caregiver" k="name" />
+                <SortButton label="Caregiver" k="name" activeKey={sortKey} onToggle={toggleSort} />
               </TableHead>
               <TableHead>Role</TableHead>
               <TableHead>Next expiring cert</TableHead>
               <TableHead>
-                <SortButton label="Expires" k="days" />
+                <SortButton label="Expires" k="days" activeKey={sortKey} onToggle={toggleSort} />
               </TableHead>
               <TableHead>
-                <SortButton label="Status" k="status" />
+                <SortButton label="Status" k="status" activeKey={sortKey} onToggle={toggleSort} />
               </TableHead>
             </TableRow>
           </TableHeader>

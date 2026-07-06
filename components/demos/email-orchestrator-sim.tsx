@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -99,22 +99,27 @@ export default function EmailOrchestratorSim() {
     key: string;
   } | null>(null);
 
+  // Monotonic run counter so re-running the same email remounts the canvas.
+  const runIdRef = useRef(0);
+
   function runPreset(email: SampleEmail) {
     track("demo_started", { demoSlug: "email-orchestrator", once: true });
+    runIdRef.current += 1;
     setSelectedId(email.id);
     setReplay({
       definition: buildReplay(email.subject, email.body),
-      key: `${email.id}-${Date.now()}`,
+      key: `${email.id}-${runIdRef.current}`,
     });
   }
 
   function runCustom() {
     if (!customText.trim()) return;
     track("demo_started", { demoSlug: "email-orchestrator", once: true });
+    runIdRef.current += 1;
     setSelectedId(null);
     setReplay({
       definition: buildReplay(customText.slice(0, 80), customText),
-      key: `custom-${Date.now()}`,
+      key: `custom-${runIdRef.current}`,
     });
   }
 

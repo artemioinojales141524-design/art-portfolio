@@ -97,21 +97,25 @@ export default function TimeTrackerDemo() {
   // Virtual clock: real time + fast-forward offset, so visitors can see
   // hours accumulate without waiting.
   const [offsetMs, setOffsetMs] = useState(0);
-  const [tick, setTick] = useState(0);
   const [clockInAt, setClockInAt] = useState<number | null>(null);
   const [breakStartAt, setBreakStartAt] = useState<number | null>(null);
   const [breakMs, setBreakMs] = useState(0);
   const [rows, setRows] = useState<SessionRow[]>(seedRows);
   const [lastAction, setLastAction] = useState("Ready when you are.");
+  // Wall-clock time as state so render stays pure; updated by a 1s ticker.
+  const [nowRealMs, setNowRealMs] = useState(0);
 
-  const now = Date.now() + offsetMs;
+  const now = nowRealMs + offsetMs;
 
   useEffect(() => {
-    if (state !== "clocked_in" && state !== "on_break") return;
-    const t = setInterval(() => setTick((v) => v + 1), 1000);
-    return () => clearInterval(t);
-  }, [state]);
-  void tick;
+    const update = () => setNowRealMs(Date.now());
+    const t0 = setTimeout(update, 0);
+    const t = setInterval(update, 1000);
+    return () => {
+      clearTimeout(t0);
+      clearInterval(t);
+    };
+  }, []);
 
   function punchIn() {
     track("demo_started", { demoSlug: "time-tracker", once: true });
@@ -195,7 +199,7 @@ export default function TimeTrackerDemo() {
               {stateLabels[state].label}
             </Badge>
             <span className="font-mono text-sm text-muted-foreground">
-              {hhmm(new Date(now))}
+              {nowRealMs === 0 ? "--:--" : hhmm(new Date(now))}
               {offsetMs > 0 && " (fast-forwarded)"}
             </span>
           </div>

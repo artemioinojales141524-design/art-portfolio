@@ -99,18 +99,23 @@ export function WorkflowCanvas({
   const isMobile = useIsMobile();
   const outputRef = useRef<HTMLDivElement>(null);
 
+  const finished = stepIndex >= steps.length - 1;
+  // `playing` stays true when the replay runs out; `running` is the truth.
+  const running = playing && !finished;
+
   // Deterministic replay: advance to the next step after its fixed delay.
   useEffect(() => {
-    if (!playing) return;
-    if (stepIndex >= steps.length - 1) {
-      setPlaying(false);
-      if (demoSlug) track("demo_completed", { demoSlug, once: true });
-      return;
-    }
+    if (!playing || stepIndex >= steps.length - 1) return;
     const next = steps[stepIndex + 1];
     const t = setTimeout(() => setStepIndex((i) => i + 1), next.delayMs);
     return () => clearTimeout(t);
   }, [playing, stepIndex, steps]);
+
+  useEffect(() => {
+    if (playing && stepIndex >= steps.length - 1 && demoSlug) {
+      track("demo_completed", { demoSlug, once: true });
+    }
+  }, [playing, stepIndex, steps, demoSlug]);
 
   useEffect(() => {
     outputRef.current?.scrollTo({ top: outputRef.current.scrollHeight });
@@ -175,10 +180,8 @@ export function WorkflowCanvas({
     [edgeDefs, visited]
   );
 
-  const finished = stepIndex >= steps.length - 1;
-
   function handlePlayPause() {
-    if (playing) {
+    if (running) {
       setPlaying(false);
     } else {
       if (finished) setStepIndex(-1);
@@ -196,12 +199,12 @@ export function WorkflowCanvas({
     <div className="overflow-hidden rounded-xl border">
       <div className="flex items-center gap-2 border-b bg-muted/30 px-3 py-2">
         <Button size="sm" variant="outline" onClick={handlePlayPause}>
-          {playing ? (
+          {running ? (
             <Pause data-icon="inline-start" />
           ) : (
             <Play data-icon="inline-start" />
           )}
-          {playing ? "Pause" : finished ? "Replay" : "Play"}
+          {running ? "Pause" : finished ? "Replay" : "Play"}
         </Button>
         <Button size="sm" variant="ghost" onClick={handleRestart}>
           <RotateCcw data-icon="inline-start" />

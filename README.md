@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Automation Showroom
 
-## Getting Started
+Interactive web app showcasing real automation systems (GoHighLevel, n8n,
+Google Apps Script) rebuilt as sanitized, self-contained demos. Built with
+Next.js 16, TypeScript, Tailwind v4, shadcn/ui, React Flow, and Recharts.
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # runs the confidentiality gate first (prebuild)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site is **fully functional without Supabase** — demos run from bundled
+JSON seeds in `data/seeds/`, and the lead form falls back to a mailto link.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `content/work/*.mdx` — case studies. Adding one is a single file; the
+  frontmatter schema is in `lib/projects.ts`.
+- `components/demos/` — the three interactive demos plus the
+  `WorkflowCanvas` replay engine (`lib/demo-types.ts` defines the
+  definition JSON shape).
+- `data/seeds/` — fictional demo data. Caregiver cert dates are stored as
+  day-offsets so status buckets never drift.
+- `supabase/schema.sql` — full schema + RLS. Run it in the Supabase SQL
+  editor, then fill `.env.local` (see keys below).
+- `scripts/confidentiality-check.mjs` — scans every file for real client
+  identifiers; wired into `prebuild`, so a leak fails the build.
 
-## Learn More
+## Environment variables (`.env.local`)
 
-To learn more about Next.js, take a look at the following resources:
+| Key | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public anon key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only; used by server actions |
+| `RESEND_API_KEY` | Optional — email notification on new leads |
+| `LEAD_NOTIFY_EMAIL` | Optional — where lead notifications go |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy (Vercel)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Push this repo to GitHub and import it in Vercel.
+2. Add the environment variables above in Vercel project settings.
+3. Point the custom domain (e.g. `showroom.artthevaspecialist.space`) at the
+   Vercel project and update `site.url` in `lib/site.ts` if it differs.
+4. Run Lighthouse (mobile) on `/` and one case study — target ≥ 90.
 
-## Deploy on Vercel
+## Before launch — placeholders to fill
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Metrics**: case study frontmatter uses `[METRIC]` placeholders (rendered
+  as "—"). Replace with real outcome numbers — never invented ones.
+- **Booking URL**: `site.bookingUrl` in `lib/site.ts` (Cal.com/Calendly).
+- **Testimonials**: `components/site/testimonials.tsx` placeholder slots.
+- **Demo videos**: `videoUrl` frontmatter per case study (record against the
+  sanitized demos, not real client systems).
