@@ -14,7 +14,7 @@ export function CtaBanner({
         {heading}
       </h2>
       <p className="mx-auto mt-2 max-w-xl text-muted-foreground">{body}</p>
-      <Button size="lg" className="mt-6" render={<Link href="/contact" />}>
+      <Button size="lg" className="mt-6" nativeButton={false} render={<Link href="/contact" />}>
         Book a call
       </Button>
     </section>

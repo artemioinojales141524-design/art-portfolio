@@ -27,10 +27,10 @@ export default function HomePage() {
           Click around, press play, try to break them.
         </p>
         <div className="mt-8 flex justify-center gap-3">
-          <Button size="lg" render={<Link href="/work" />}>
+          <Button size="lg" nativeButton={false} render={<Link href="/work" />}>
             Explore the systems
           </Button>
-          <Button size="lg" variant="outline" render={<Link href="/contact" />}>
+          <Button size="lg" variant="outline" nativeButton={false} render={<Link href="/contact" />}>
             Book a call
           </Button>
         </div>

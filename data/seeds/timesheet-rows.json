@@ -1,0 +1,5 @@
+[
+  { "dayOffset": -3, "clockIn": "08:58", "clockOut": "17:04", "breakMins": 32 },
+  { "dayOffset": -2, "clockIn": "09:03", "clockOut": "17:35", "breakMins": 45 },
+  { "dayOffset": -1, "clockIn": "08:55", "clockOut": "16:58", "breakMins": 30 }
+]

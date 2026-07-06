@@ -50,7 +50,7 @@ export default async function DemoPage({
           <Button
             variant="outline"
             size="sm"
-            render={<Link href={`/work/${project.slug}`} />}
+            nativeButton={false} render={<Link href={`/work/${project.slug}`} />}
           >
             <ArrowLeft data-icon="inline-start" />
             Case study

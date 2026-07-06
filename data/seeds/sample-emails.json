@@ -1,0 +1,44 @@
+[
+  {
+    "id": "calloff",
+    "from": "d.reyes@example.com",
+    "subject": "Can't make my shift today",
+    "body": "Hi, this is Dana. I woke up sick and can't make my 8am shift with Mrs. H today. So sorry for the short notice — can someone cover my shift?"
+  },
+  {
+    "id": "application",
+    "from": "cna.applicant@example.com",
+    "subject": "Applying for the caregiver position",
+    "body": "Hello, I saw your posting for a CNA caregiver position. I have 4 years of home care experience and my resume is attached. I'd love to apply."
+  },
+  {
+    "id": "inquiry",
+    "from": "family.member@example.com",
+    "subject": "Care for my mother",
+    "body": "Hi, I'm looking into home care services for my mother who needs help mornings and evenings. Could you tell me about your rates and availability for a consultation?"
+  },
+  {
+    "id": "scheduling",
+    "from": "j.santos@example.com",
+    "subject": "Schedule change request",
+    "body": "Good morning, I need to reschedule my Thursday visit and update my availability for next week. Can we swap it to Friday afternoon?"
+  },
+  {
+    "id": "billing",
+    "from": "office@example-partner.com",
+    "subject": "Invoice #2214 payment question",
+    "body": "Hello, we received invoice #2214 but the statement balance doesn't match our records. Can you confirm the payment amount and whether insurance was applied?"
+  },
+  {
+    "id": "spam",
+    "from": "deals@example-marketing.net",
+    "subject": "Limited time offer for your business!!!",
+    "body": "Congratulations! You've been selected for our limited time offer — guaranteed ranking on page one with our SEO services. Click now, winner!"
+  },
+  {
+    "id": "unclear",
+    "from": "someone@example.com",
+    "subject": "Question",
+    "body": "Hi, I was talking to someone at your office last week about the thing we discussed. Can you get back to me when you have a chance?"
+  }
+]

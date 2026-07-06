@@ -1,0 +1,26 @@
+{
+  "nodes": [
+    { "id": "trigger", "label": "New email received", "sublabel": "Inbox trigger", "kind": "trigger", "x": 0, "y": 240 },
+    { "id": "parse", "label": "Parse & normalize", "sublabel": "Extract sender, subject, body", "kind": "action", "x": 230, "y": 240 },
+    { "id": "classify", "label": "Keyword engine", "sublabel": "Classify intent", "kind": "condition", "x": 460, "y": 240 },
+    { "id": "route-calloff", "label": "Shift call-off", "sublabel": "Alert on-call coordinator", "kind": "action", "x": 730, "y": 0 },
+    { "id": "route-application", "label": "Job application", "sublabel": "Recruitment pipeline", "kind": "action", "x": 730, "y": 80 },
+    { "id": "route-inquiry", "label": "Client inquiry", "sublabel": "Care coordinator", "kind": "action", "x": 730, "y": 160 },
+    { "id": "route-scheduling", "label": "Scheduling change", "sublabel": "Update visit calendar", "kind": "action", "x": 730, "y": 240 },
+    { "id": "route-billing", "label": "Billing / invoice", "sublabel": "Bookkeeper", "kind": "action", "x": 730, "y": 320 },
+    { "id": "route-spam", "label": "Spam / promo", "sublabel": "Auto-archive", "kind": "action", "x": 730, "y": 400 },
+    { "id": "route-review", "label": "Human review", "sublabel": "Low-confidence queue", "kind": "error", "x": 730, "y": 480 }
+  ],
+  "edges": [
+    { "id": "e-trigger-parse", "source": "trigger", "target": "parse" },
+    { "id": "e-parse-classify", "source": "parse", "target": "classify" },
+    { "id": "e-classify-route-calloff", "source": "classify", "target": "route-calloff" },
+    { "id": "e-classify-route-application", "source": "classify", "target": "route-application" },
+    { "id": "e-classify-route-inquiry", "source": "classify", "target": "route-inquiry" },
+    { "id": "e-classify-route-scheduling", "source": "classify", "target": "route-scheduling" },
+    { "id": "e-classify-route-billing", "source": "classify", "target": "route-billing" },
+    { "id": "e-classify-route-spam", "source": "classify", "target": "route-spam" },
+    { "id": "e-classify-route-review", "source": "classify", "target": "route-review" }
+  ],
+  "steps": []
+}

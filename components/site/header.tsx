@@ -16,12 +16,12 @@ export function Header() {
               variant="ghost"
               size="sm"
               className="hidden sm:inline-flex"
-              render={<Link href={item.href} />}
+              nativeButton={false} render={<Link href={item.href} />}
             >
               {item.label}
             </Button>
           ))}
-          <Button size="sm" render={<Link href="/contact" />}>
+          <Button size="sm" nativeButton={false} render={<Link href="/contact" />}>
             Book a call
           </Button>
         </nav>

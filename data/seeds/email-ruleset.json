@@ -1,0 +1,44 @@
+[
+  {
+    "intent": "calloff",
+    "label": "Shift call-off",
+    "nodeId": "route-calloff",
+    "keywords": ["call off", "calling off", "can't make", "cannot make", "cover my shift", "sick", "call out", "short notice"],
+    "actionText": "URGENT: SMS sent to on-call coordinator · shift flagged for coverage"
+  },
+  {
+    "intent": "application",
+    "label": "Job application",
+    "nodeId": "route-application",
+    "keywords": ["apply", "applying", "application", "resume", "position", "hiring", "cna", "job posting", "caregiver position"],
+    "actionText": "Acknowledgment email sent · candidate added to recruitment pipeline"
+  },
+  {
+    "intent": "inquiry",
+    "label": "Client inquiry",
+    "nodeId": "route-inquiry",
+    "keywords": ["my mother", "my father", "home care services", "rates", "pricing", "consultation", "looking into", "care for"],
+    "actionText": "Forwarded to care coordinator · intake packet queued for send"
+  },
+  {
+    "intent": "scheduling",
+    "label": "Scheduling change",
+    "nodeId": "route-scheduling",
+    "keywords": ["reschedule", "schedule change", "shift change", "swap", "availability", "time off", "cancel my visit"],
+    "actionText": "Scheduler notified · visit calendar updated pending confirmation"
+  },
+  {
+    "intent": "billing",
+    "label": "Billing / invoice",
+    "nodeId": "route-billing",
+    "keywords": ["invoice", "payment", "billing", "statement", "balance", "insurance"],
+    "actionText": "Routed to bookkeeper · logged in accounts receivable tracker"
+  },
+  {
+    "intent": "spam",
+    "label": "Spam / promo",
+    "nodeId": "route-spam",
+    "keywords": ["unsubscribe", "limited time offer", "winner", "guaranteed ranking", "seo services", "click now", "congratulations"],
+    "actionText": "Archived automatically · no human time spent"
+  }
+]

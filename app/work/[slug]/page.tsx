@@ -73,7 +73,7 @@ export default async function CaseStudyPage({
             <Button
               variant="outline"
               size="sm"
-              render={<Link href={`/demos/${project.demoSlug}`} />}
+              nativeButton={false} render={<Link href={`/demos/${project.demoSlug}`} />}
             >
               <Maximize2 data-icon="inline-start" />
               Full screen
