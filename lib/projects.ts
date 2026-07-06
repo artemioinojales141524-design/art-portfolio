@@ -1,0 +1,68 @@
+import fs from "fs";
+import path from "path";
+import matter from "gray-matter";
+
+export interface ProjectMetric {
+  label: string;
+  value: string;
+}
+
+export interface ProjectFrontmatter {
+  title: string;
+  slug: string;
+  client: string;
+  category: "ghl" | "n8n" | "apps_script" | "hybrid";
+  summary: string;
+  problem: string;
+  outcome: string;
+  metrics: ProjectMetric[];
+  stack: string[];
+  demoSlug?: string;
+  videoUrl?: string;
+  featured: boolean;
+  sortOrder: number;
+}
+
+export interface Project extends ProjectFrontmatter {
+  content: string;
+}
+
+const CONTENT_DIR = path.join(process.cwd(), "content", "work");
+
+function parseProjectFile(filePath: string): Project {
+  const raw = fs.readFileSync(filePath, "utf-8");
+  const { data, content } = matter(raw);
+  return {
+    title: data.title,
+    slug: data.slug,
+    client: data.client,
+    category: data.category,
+    summary: data.summary,
+    problem: data.problem,
+    outcome: data.outcome,
+    metrics: data.metrics ?? [],
+    stack: data.stack ?? [],
+    demoSlug: data.demoSlug || undefined,
+    videoUrl: data.videoUrl || undefined,
+    featured: data.featured ?? false,
+    sortOrder: data.sortOrder ?? 0,
+    content,
+  };
+}
+
+export function getProjects(): Project[] {
+  const files = fs
+    .readdirSync(CONTENT_DIR)
+    .filter((f) => f.endsWith(".mdx"));
+  return files
+    .map((f) => parseProjectFile(path.join(CONTENT_DIR, f)))
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+}
+
+export function getProject(slug: string): Project | undefined {
+  return getProjects().find((p) => p.slug === slug);
+}
+
+export function getFeaturedProjects(): Project[] {
+  return getProjects().filter((p) => p.featured);
+}
