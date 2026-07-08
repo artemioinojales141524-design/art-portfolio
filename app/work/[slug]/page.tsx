@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { Maximize2 } from "lucide-react";
+import { ArrowLeft, Maximize2 } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -12,8 +12,11 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CtaBanner } from "@/components/site/cta-banner";
+import { DocLinkButton } from "@/components/site/doc-link-button";
 import { MetricCard } from "@/components/site/metric-card";
+import { ScreenshotCard } from "@/components/site/screenshot-card";
 import { DemoEmbed } from "@/components/demos/demo-embed";
+import { TimeTrackerWorkflows } from "@/components/demos/time-tracker-workflows";
 import { VideoEmbed } from "@/components/site/video-embed";
 import { getProject, getProjects } from "@/lib/projects";
 
@@ -43,6 +46,15 @@ export default async function CaseStudyPage({
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-16">
+      {/* Back to the Work listing */}
+      <Link
+        href="/work"
+        className="mb-6 inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+      >
+        <ArrowLeft className="size-4" />
+        Back to Case Studies
+      </Link>
+
       {/* Outcome-first header */}
       <header>
         <p className="text-sm font-medium text-muted-foreground">
@@ -95,7 +107,10 @@ export default async function CaseStudyPage({
 
       {/* Case study body */}
       <div className="prose prose-neutral dark:prose-invert mt-10 max-w-none">
-        <MDXRemote source={project.content} />
+        <MDXRemote
+          source={project.content}
+          components={{ DocLinkButton, ScreenshotCard, TimeTrackerWorkflows }}
+        />
       </div>
 
       {/* Collapsible tech details */}

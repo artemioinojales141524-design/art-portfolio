@@ -1,18 +1,23 @@
 ---
-title: "Caregiver Compliance Dashboard"
+title: "Comprehensive Dashboard in GoHighLevel"
 slug: "caregiver-compliance-dashboard"
 client: "Sunrise Home Care (name changed)"
 category: "apps_script"
+platforms:
+  - "GoHighLevel"
+  - "n8n"
+  - "Gsheet"
+  - "Cloudflare"
 summary: "A live dashboard that tracks every caregiver certification and flags expirations before they become compliance violations."
 problem: "The agency tracked caregiver certifications in spreadsheets. Expired CPR cards and TB tests were discovered during audits — after the caregiver had already worked shifts non-compliant."
 outcome: "The office now sees every expiring credential 30 days out, color-coded by urgency. Zero surprise expirations since launch."
 metrics:
   - label: "Admin hours saved / month"
-    value: "[METRIC]"
+    value: "10+"
   - label: "Surprise expirations since launch"
     value: "0"
   - label: "Caregivers tracked"
-    value: "[METRIC]"
+    value: "30"
 stack:
   - "Google Apps Script"
   - "Google Sheets"
@@ -23,6 +28,18 @@ videoUrl: ""
 featured: true
 sortOrder: 1
 ---
+
+✅ **See full SOP guide:** <DocLinkButton href="https://docs.google.com/document/d/1G8iBteuA9SX4zRbnp2b1-CXvCUr3so_E9u7qtTYA9Wo/edit?usp=sharing">Click here</DocLinkButton>
+
+✅ **See the actual build:** <DocLinkButton href="https://drive.google.com/drive/folders/1mk5569ibJrq2nyE_PLVk6XvbumZZznlk?usp=sharing">Click here</DocLinkButton>
+
+## How It Works — 5 Steps
+
+1. **Clean and structure the data** — Take the client's raw certification export and organize it into a consistent format the CRM can read.
+2. **Set up the tracking fields** — Create dedicated fields in the CRM so every certification and expiration date has a home.
+3. **Import and auto-classify** — Load the data in and run an automated rule that assigns each caregiver a status — Compliant, Expiring Soon (30 / 7 / 3 days), or Non-Compliant.
+4. **Build the live dashboard** — An automation pulls the latest data, refreshes it daily on its own, and displays it as a color-coded dashboard with charts and status tiers.
+5. **Embed it where the team already works** — The finished dashboard is securely embedded directly inside the CRM — no extra logins, no separate tool to check.
 
 ## The problem
 
@@ -62,3 +79,8 @@ Sheets, recomputes compliance status on a daily trigger via Google Apps Script, 
 serves the dashboard through a Cloudflare Worker so the office can open it like any
 website — no spreadsheet access required. Status thresholds (30/7/3 days) are
 configurable per credential type.
+
+- **Always current** — refreshes automatically every day
+- **See risk instantly** — color-coded tiers surface what's expiring first
+- **Lives in one place** — built into the tools the team already uses
+- **Zero manual upkeep** — no more chasing spreadsheets

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { CtaLink } from "@/components/site/cta-link";
+import { ThemeToggle } from "@/components/site/theme-toggle";
 import { nav, site } from "@/lib/site";
 
 export function Header() {
@@ -22,6 +23,7 @@ export function Header() {
               {item.label}
             </Button>
           ))}
+          <ThemeToggle />
           <CtaLink size="sm">Book a call</CtaLink>
         </nav>
       </div>

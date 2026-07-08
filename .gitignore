@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# flip-card workflow data — maps to real client workflow names (keep out of git)
+/data/source-screens/
+/data/rename-map.json
+/data/workflows-draft.json

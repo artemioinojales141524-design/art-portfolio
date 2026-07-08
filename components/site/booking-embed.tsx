@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+import { CtaLink } from "@/components/site/cta-link";
 import { site } from "@/lib/site";
 
 export function BookingEmbed() {
@@ -19,12 +21,22 @@ export function BookingEmbed() {
     );
   }
 
+  // Google's appointment scheduling pages block iframe embedding, so this
+  // opens the real calendar in a new tab instead of embedding it.
   return (
-    <iframe
-      src={site.bookingUrl}
-      title="Book a call"
-      className="h-[640px] w-full rounded-xl border"
-      loading="lazy"
-    />
+    <div className="flex h-48 flex-col items-center justify-center gap-3 rounded-xl border bg-muted/30 p-6 text-center">
+      <p className="font-medium">Pick a time that works for you</p>
+      <CtaLink size="lg">
+        Open booking calendar
+      </CtaLink>
+      <Button
+        variant="link"
+        size="sm"
+        nativeButton={false}
+        render={<a href={`mailto:${site.email}`} />}
+      >
+        Or email me directly
+      </Button>
+    </div>
   );
 }

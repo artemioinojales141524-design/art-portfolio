@@ -134,6 +134,7 @@ function SortButton({
 export default function ComplianceDashboard() {
   const [sortKey, setSortKey] = useState<SortKey>("days");
   const [sortAsc, setSortAsc] = useState(true);
+  const [filter, setFilter] = useState<Bucket | "all">("all");
 
   const rows: Row[] = useMemo(
     () =>
@@ -165,8 +166,13 @@ export default function ComplianceDashboard() {
     .map((b) => ({ name: buckets[b].label, value: counts[b], color: buckets[b].color }))
     .filter((d) => d.value > 0);
 
+  const filtered = useMemo(
+    () => (filter === "all" ? rows : rows.filter((r) => r.bucket === filter)),
+    [rows, filter]
+  );
+
   const sorted = useMemo(() => {
-    const copy = [...rows];
+    const copy = [...filtered];
     copy.sort((a, b) => {
       let cmp = 0;
       if (sortKey === "name") cmp = a.name.localeCompare(b.name);
@@ -176,7 +182,7 @@ export default function ComplianceDashboard() {
       return sortAsc ? cmp : -cmp;
     });
     return copy;
-  }, [rows, sortKey, sortAsc]);
+  }, [filtered, sortKey, sortAsc]);
 
   function toggleSort(key: SortKey) {
     track("demo_started", { demoSlug: "compliance-dashboard", once: true });
@@ -187,6 +193,11 @@ export default function ComplianceDashboard() {
     }
   }
 
+  function selectFilter(next: Bucket | "all") {
+    track("demo_started", { demoSlug: "compliance-dashboard", once: true });
+    setFilter((current) => (current === next ? "all" : next));
+  }
+
   return (
     <div className="overflow-hidden rounded-xl border">
       <div className="border-b bg-muted/30 px-4 py-3">
@@ -194,17 +205,41 @@ export default function ComplianceDashboard() {
         <p className="text-xs text-muted-foreground">
           Simulated roster · statuses recomputed live from certification dates
         </p>
+        <p className="mt-1 text-xs italic text-muted-foreground">
+          (You will see this feature in GHL via Dashboard Menu)
+        </p>
       </div>
 
-      {/* Status summary cards */}
-      <div className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-5">
+      {/* Status summary cards — click to filter the roster below */}
+      <div className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-6">
+        <button
+          type="button"
+          onClick={() => selectFilter("all")}
+          aria-pressed={filter === "all"}
+          className={cn(
+            "rounded-lg border p-3 text-center transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            filter === "all" && "border-primary ring-2 ring-primary/40"
+          )}
+        >
+          <p className="text-2xl font-semibold">{rows.length}</p>
+          <Badge className="mt-1 bg-primary/10 text-foreground">All</Badge>
+        </button>
         {bucketOrder.map((b) => (
-          <div key={b} className="rounded-lg border p-3 text-center">
+          <button
+            key={b}
+            type="button"
+            onClick={() => selectFilter(b)}
+            aria-pressed={filter === b}
+            className={cn(
+              "rounded-lg border p-3 text-center transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              filter === b && "border-primary ring-2 ring-primary/40"
+            )}
+          >
             <p className="text-2xl font-semibold">{counts[b]}</p>
             <Badge className={cn("mt-1", buckets[b].badgeClass)}>
               {buckets[b].label}
             </Badge>
-          </div>
+          </button>
         ))}
       </div>
 
@@ -250,6 +285,13 @@ export default function ComplianceDashboard() {
             </TableRow>
           </TableHeader>
           <TableBody>
+            {sorted.length === 0 && (
+              <TableRow>
+                <TableCell colSpan={5} className="py-8 text-center text-muted-foreground">
+                  No caregivers in this status.
+                </TableCell>
+              </TableRow>
+            )}
             {sorted.map((row) => (
               <TableRow key={row.id}>
                 <TableCell className="font-medium">{row.name}</TableCell>

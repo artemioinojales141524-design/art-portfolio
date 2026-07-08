@@ -10,24 +10,28 @@ import {
 } from "@/components/ui/card";
 import type { Project } from "@/lib/projects";
 
-const categoryLabels: Record<Project["category"], string> = {
-  ghl: "GoHighLevel",
-  n8n: "n8n",
-  apps_script: "Apps Script",
-  hybrid: "Hybrid stack",
-};
-
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <Link href={`/work/${project.slug}`} className="group block h-full">
       <Card className="h-full transition-shadow group-hover:shadow-md">
         <CardHeader>
-          <Badge variant="secondary">{categoryLabels[project.category]}</Badge>
+          <div className="flex flex-wrap gap-1.5">
+            {project.platforms.map((platform) => (
+              <Badge
+                key={platform}
+                variant="outline"
+                className="uppercase tracking-wide"
+              >
+                {platform}
+              </Badge>
+            ))}
+          </div>
           <CardTitle className="mt-2 text-lg">{project.title}</CardTitle>
           <CardDescription>{project.summary}</CardDescription>
         </CardHeader>
-        <CardContent className="mt-auto">
-          <p className="text-sm font-medium text-muted-foreground">
+        <CardContent>
+          <p className="text-sm font-semibold">Result</p>
+          <p className="mt-1 text-sm font-medium text-muted-foreground">
             {project.outcome}
           </p>
           <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">

@@ -1,0 +1,533 @@
+[
+  {
+    "id": "wf-01",
+    "display_name": "WF-01 — New Lead Form → Booked Call Sequence",
+    "category": "Lead Generation & Nurture",
+    "stack": ["GHL"],
+    "problem": "New enquiries arrived through the website form, but nothing automatically moved them toward booking a call, so follow-up depended on someone noticing in time.",
+    "result": "Every form submission now starts a booking sequence that guides the lead to schedule a call, with no manual chasing.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-02",
+    "display_name": "WF-02 — Lead Reply → Route & Process Response",
+    "category": "Lead Generation & Nurture",
+    "stack": ["GHL"],
+    "problem": "When a lead replied, the message sat until a coordinator manually read and routed it.",
+    "result": "Replies are detected and processed automatically, so the right next step fires the moment a lead engages.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-03",
+    "display_name": "WF-03 — Appointment Link Clicked → Follow-Up Reminder",
+    "category": "Lead Generation & Nurture",
+    "stack": ["GHL"],
+    "problem": "Leads who clicked the scheduling link but didn't finish booking slipped through with no nudge.",
+    "result": "A follow-up reminder now goes out automatically to leads who clicked but didn't book, recovering stalled appointments.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-04",
+    "display_name": "WF-04 — Appointment Booked → Confirmation & Reminder",
+    "category": "Lead Generation & Nurture",
+    "stack": ["GHL"],
+    "problem": "Booked calls were missed because confirmations and reminders were sent by hand, if at all.",
+    "result": "Once a call is booked, confirmation and timed reminders send automatically, reducing no-shows.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-05",
+    "display_name": "WF-05 — Family Inquiry Form → Coordinator Alert",
+    "category": "Lead Generation & Nurture",
+    "stack": ["GHL"],
+    "problem": "Family enquiries could wait unseen until someone happened to check the inbox.",
+    "result": "Each inquiry now instantly alerts a coordinator, so families get a fast human response.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-06",
+    "display_name": "WF-06 — Multi-Month Lead Nurture Email Sequence",
+    "category": "Lead Generation & Nurture",
+    "stack": ["GHL"],
+    "problem": "Leads who weren't ready to buy went cold, because long-term follow-up relied on someone remembering to email them for months.",
+    "result": "Leads receive a consistent multi-month drip of weekly emails automatically, keeping the agency top of mind with zero manual sending.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-07",
+    "display_name": "WF-07 — Email Reply → Smart Auto-Response",
+    "category": "Lead Generation & Nurture",
+    "stack": ["GHL", "n8n"],
+    "problem": "Inbound email replies waited for a person to read and respond, slowing every conversation.",
+    "result": "Incoming replies are read and answered with an appropriate smart response automatically, so leads aren't left waiting.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-08",
+    "display_name": "WF-08 — Prospect Campaign · Multi-Touch Series",
+    "category": "Lead Generation & Nurture",
+    "stack": ["GHL"],
+    "problem": "Prospect outreach was one-and-done, so agencies that didn't respond the first time were never followed up.",
+    "result": "Prospects flow through a structured multi-touch campaign automatically, adding follow-up touches without extra work.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-09",
+    "display_name": "WF-09 — Prospect Campaign · Seasonal Holiday Series",
+    "category": "Lead Generation & Nurture",
+    "stack": ["GHL"],
+    "problem": "Timely seasonal outreach to prospects required manually scheduling a send around each holiday.",
+    "result": "A holiday-timed campaign sequence sends to prospects automatically across the year's key dates.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-10",
+    "display_name": "WF-10 — Missed Call → Instant Text Back",
+    "category": "Missed Call Recovery",
+    "stack": ["GHL"],
+    "problem": "Missed inbound calls often meant a lost lead, because no one called back in time.",
+    "result": "Every missed call triggers an instant text back automatically, re-engaging the caller before they move on.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-11",
+    "display_name": "WF-11 — Lead Reply → Notify Internal Team",
+    "category": "Missed Call Recovery",
+    "stack": ["GHL"],
+    "problem": "When a lead replied, the internal team didn't always find out quickly enough to act.",
+    "result": "Replies now notify the internal team automatically, so someone can jump on hot leads immediately.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-12",
+    "display_name": "WF-12 — AI Call Answered (New Contact) → Route & Notify",
+    "category": "AI Call Handling",
+    "stack": ["GHL", "AI Voice"],
+    "problem": "New inbound calls handled by the AI receptionist still needed a person to log the contact and route it.",
+    "result": "When the AI answers a new caller, the contact is created, placed in the pipeline, and the team notified automatically.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-13",
+    "display_name": "WF-13 — AI Call → Needs Review → Route & Notify",
+    "category": "AI Call Handling",
+    "stack": ["GHL", "AI Voice"],
+    "problem": "Calls that needed human review could sit unassigned with no clear owner.",
+    "result": "Calls flagged for review are routed into a review stage and the team is notified automatically.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-14",
+    "display_name": "WF-14 — AI Call → Qualified / Categorized → Route & Notify",
+    "category": "AI Call Handling",
+    "stack": ["GHL", "AI Voice"],
+    "problem": "Qualified callers weren't consistently categorized or advanced in the pipeline.",
+    "result": "Qualified calls are categorized and moved to the right pipeline stage automatically, with a notification to the team.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-15",
+    "display_name": "WF-15 — AI Call → Follow-Up In Progress → Route & Notify",
+    "category": "AI Call Handling",
+    "stack": ["GHL", "AI Voice"],
+    "problem": "Follow-up calls lacked a tracked status, so it was unclear which were still in progress.",
+    "result": "Calls in follow-up are tagged and tracked automatically, keeping the pipeline status accurate without manual updates.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-16",
+    "display_name": "WF-16 — Authorization Expiry → 30-Day Coordinator Reminder",
+    "category": "Client Authorization Expiry",
+    "stack": ["GHL"],
+    "problem": "Client service authorizations could lapse because no one tracked expiry dates a month ahead.",
+    "result": "Coordinators are reminded automatically 30 days before a client's authorization expires, leaving time to renew.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-17",
+    "display_name": "WF-17 — Authorization Expiry → 14-Day Coordinator Reminder",
+    "category": "Client Authorization Expiry",
+    "stack": ["GHL"],
+    "problem": "Authorizations nearing expiry needed a closer-in reminder that manual tracking often missed.",
+    "result": "A 14-day reminder fires automatically, so renewals don't slip as the deadline approaches.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-18",
+    "display_name": "WF-18 — Authorization Expiry → 7-Day Coordinator Reminder",
+    "category": "Client Authorization Expiry",
+    "stack": ["GHL"],
+    "problem": "The final week before an authorization lapse is critical and easy to miss manually.",
+    "result": "A 7-day reminder is sent automatically as a last safeguard before the authorization expires.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-19",
+    "display_name": "WF-19 — Credential Compliance Monitor (Compliant / Expiring / Non-Compliant)",
+    "category": "Compliance & Credentials",
+    "stack": ["GHL"],
+    "problem": "Knowing which caregivers were compliant, expiring soon, or non-compliant meant manually auditing records.",
+    "result": "Caregiver records are continuously classified as compliant, expiring soon, or non-compliant automatically, so gaps surface instantly.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-20",
+    "display_name": "WF-20 — Credential Expiry → 30-Day Reminder",
+    "category": "Compliance & Credentials",
+    "stack": ["GHL"],
+    "problem": "Caregiver credentials expired because renewals weren't tracked in advance.",
+    "result": "A 30-day credential-expiry reminder is sent automatically, giving caregivers time to renew.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-21",
+    "display_name": "WF-21 — Credential Expiry → 20-Day Reminder",
+    "category": "Compliance & Credentials",
+    "stack": ["GHL"],
+    "problem": "As a credential deadline approached, mid-range reminders were easy to miss manually.",
+    "result": "A 20-day credential-expiry reminder fires automatically to keep renewals on track.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-22",
+    "display_name": "WF-22 — Credential Expiry → 10-Day Reminder",
+    "category": "Compliance & Credentials",
+    "stack": ["GHL"],
+    "problem": "Credentials still lapsed in the final stretch when no closer-in reminder existed.",
+    "result": "A 10-day credential-expiry reminder is sent automatically as the deadline nears.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-23",
+    "display_name": "WF-23 — Credential Expiry → 5-Day Reminder",
+    "category": "Compliance & Credentials",
+    "stack": ["GHL"],
+    "problem": "The last few days before a credential lapse are critical and easy to overlook.",
+    "result": "A 5-day credential-expiry reminder is sent automatically as a final safeguard.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-24",
+    "display_name": "WF-24 — Credential Expired → Update Status",
+    "category": "Compliance & Credentials",
+    "stack": ["GHL"],
+    "problem": "When a credential lapsed, the caregiver's compliance status had to be changed manually.",
+    "result": "An expired credential automatically updates the caregiver's status, so scheduling reflects it immediately.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-25",
+    "display_name": "WF-25 — Credential Renewed → Update Eligibility",
+    "category": "Compliance & Credentials",
+    "stack": ["GHL"],
+    "problem": "After renewing, a caregiver's eligibility had to be manually restored.",
+    "result": "A renewed credential automatically updates eligibility, so the caregiver can be scheduled again without delay.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-26",
+    "display_name": "WF-26 — Custom Date Reminder → Post-Expiry (1 Day After)",
+    "category": "Compliance & Credentials",
+    "stack": ["GHL"],
+    "problem": "Items that expired without renewal had no automatic escalation the day after.",
+    "result": "A post-expiry reminder fires automatically one day after a key date passes, catching anything that slipped through.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-27",
+    "display_name": "WF-27 — Contact Change → Keep Opportunity Record In Sync",
+    "category": "Compliance & Credentials",
+    "stack": ["GHL"],
+    "problem": "When a contact was created or edited, the linked opportunity record had to be updated by hand.",
+    "result": "Contact creation and field changes now sync to the opportunity record automatically, keeping the pipeline accurate.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-28",
+    "display_name": "WF-28 — Applicant Intake · Webform → Tag & Enter Pipeline",
+    "category": "Recruitment & Onboarding",
+    "stack": ["GHL"],
+    "problem": "New applicants submitted a form but had to be manually tagged and added to the hiring pipeline.",
+    "result": "Applicant submissions are tagged and placed into the recruitment pipeline automatically, so no candidate is lost at intake.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-29",
+    "display_name": "WF-29 — Screening Passed → Start Booking Sequence",
+    "category": "Recruitment & Onboarding",
+    "stack": ["GHL"],
+    "problem": "Applicants who passed screening waited on a person to invite them to book an interview.",
+    "result": "Passing screening automatically starts the interview-booking sequence, moving candidates forward without delay.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-30",
+    "display_name": "WF-30 — Interview Booked → Confirmation & Reminders",
+    "category": "Recruitment & Onboarding",
+    "stack": ["GHL"],
+    "problem": "Booked interviews were missed when confirmations and reminders weren't sent manually.",
+    "result": "Interview bookings trigger automatic confirmation and reminders, cutting candidate no-shows.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-31",
+    "display_name": "WF-31 — Interview Attendance → Route Showed / No-Show / Cancelled",
+    "category": "Recruitment & Onboarding",
+    "stack": ["GHL"],
+    "problem": "Tracking who showed, no-showed, or cancelled interviews was a manual, error-prone step.",
+    "result": "Interview attendance is captured and routed automatically by outcome, keeping the pipeline current.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-32",
+    "display_name": "WF-32 — Initial Interview → Route Passed / Failed / Shortlisted",
+    "category": "Recruitment & Onboarding",
+    "stack": ["GHL"],
+    "problem": "Interview outcomes had to be manually recorded and the candidate manually advanced.",
+    "result": "Initial-interview results automatically route candidates to pass, fail, or shortlist paths.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-33",
+    "display_name": "WF-33 — Client Interview → Route Outcome → Start Onboarding",
+    "category": "Recruitment & Onboarding",
+    "stack": ["GHL"],
+    "problem": "After a client interview, moving a passing candidate into onboarding was a manual handoff.",
+    "result": "Client-interview outcomes route automatically, and passing candidates begin onboarding without a manual step.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-34",
+    "display_name": "WF-34 — Re-Screening → Route Passed / Failed",
+    "category": "Recruitment & Onboarding",
+    "stack": ["GHL"],
+    "problem": "Candidates needing re-screening had no automated path back into the process.",
+    "result": "Re-screening outcomes are routed automatically, either advancing candidates or closing them out.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-35",
+    "display_name": "WF-35 — Documentation Pending → Send Paperwork Links",
+    "category": "Recruitment & Onboarding",
+    "stack": ["GHL"],
+    "problem": "Candidates waiting on paperwork had to be manually sent the right document links.",
+    "result": "When documentation is pending, the required paperwork links are sent automatically.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-36",
+    "display_name": "WF-36 — Documentation Sent → Start Completion Follow-Up",
+    "category": "Recruitment & Onboarding",
+    "stack": ["GHL"],
+    "problem": "Sent paperwork often stalled because no one followed up on completion.",
+    "result": "Once paperwork is sent, an automatic follow-up sequence chases completion.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-37",
+    "display_name": "WF-37 — Training In Progress → Send Login Details",
+    "category": "Recruitment & Onboarding",
+    "stack": ["GHL"],
+    "problem": "Candidates starting training needed login details sent manually.",
+    "result": "Entering training automatically delivers the login details a candidate needs to begin.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-38",
+    "display_name": "WF-38 — Training Completed → Update Onboarding Status",
+    "category": "Recruitment & Onboarding",
+    "stack": ["GHL"],
+    "problem": "Completed training had to be manually reflected in the candidate's onboarding status.",
+    "result": "Finishing training automatically advances the candidate's onboarding status.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-39",
+    "display_name": "WF-39 — Onboarding Started → Create Login Credentials",
+    "category": "Recruitment & Onboarding",
+    "stack": ["GHL"],
+    "problem": "Starting onboarding required manually provisioning the new hire's login credentials.",
+    "result": "Onboarding kickoff automatically creates the credentials a new hire needs.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-40",
+    "display_name": "WF-40 — New Hire Onboarding → Welcome Sequence",
+    "category": "Recruitment & Onboarding",
+    "stack": ["GHL"],
+    "problem": "New caregivers didn't always receive a consistent welcome and orientation.",
+    "result": "New hires enter an automated welcome sequence that orients them from day one.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-41",
+    "display_name": "WF-41 — Active Status Reached → Clean Up Temporary Records",
+    "category": "Recruitment & Onboarding",
+    "stack": ["GHL"],
+    "problem": "Once a hire became active, leftover temporary records had to be cleaned up by hand.",
+    "result": "Reaching active status automatically clears temporary onboarding records, keeping data tidy.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-42",
+    "display_name": "WF-42 — Applicant → Start Compliance Review",
+    "category": "Recruitment & Onboarding",
+    "stack": ["GHL"],
+    "problem": "Moving an applicant into compliance review was a manual status change.",
+    "result": "Applicants are automatically advanced into compliance review when they reach that stage.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-43",
+    "display_name": "WF-43 — Re-Hire · Rehirable Tag → Process Status Change",
+    "category": "Recruitment & Onboarding",
+    "stack": ["GHL"],
+    "problem": "Former staff eligible for rehire weren't systematically re-engaged.",
+    "result": "Applying a rehirable tag automatically starts the rehire process and updates status.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-44",
+    "display_name": "WF-44 — Re-Hire → Send Booking Invitation",
+    "category": "Recruitment & Onboarding",
+    "stack": ["GHL"],
+    "problem": "Re-hiring candidates had to be manually invited to book.",
+    "result": "The rehire flow automatically sends a booking invitation to bring people back quickly.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-45",
+    "display_name": "WF-45 — Pipeline Stage Changed → Auto-Create Task & Notify Recruiter",
+    "category": "Recruitment & Onboarding",
+    "stack": ["GHL"],
+    "problem": "When a candidate moved stages, recruiters had to remember to create the next task themselves.",
+    "result": "Stage changes automatically create the recruiter's task and send a notification, so nothing is dropped between stages.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-46",
+    "display_name": "WF-46 — Recruiter Task Pending → Send Reminder",
+    "category": "Recruitment & Onboarding",
+    "stack": ["GHL"],
+    "problem": "Pending recruiter tasks were forgotten without a nudge.",
+    "result": "Outstanding recruiter tasks trigger automatic reminders until they're actioned.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-47",
+    "display_name": "WF-47 — Virtual Assistant Acquisition Outreach",
+    "category": "VA Acquisition",
+    "stack": ["GHL"],
+    "problem": "Sourcing and onboarding virtual assistants for each client account was a repeated, manual outreach effort.",
+    "result": "VA acquisition outreach runs through a reusable automated flow that can be pointed at any client account.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-48",
+    "display_name": "WF-48 — Service Completed → Request Google Review",
+    "category": "Reviews & Reputation",
+    "stack": ["GHL"],
+    "problem": "Happy clients rarely left reviews because no one consistently asked at the right moment.",
+    "result": "Completing a service automatically sends a Google review request while the experience is fresh.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-49",
+    "display_name": "WF-49 — Survey Submitted → Send Confirmation",
+    "category": "Reviews & Reputation",
+    "stack": ["GHL"],
+    "problem": "Clients who submitted feedback got no acknowledgement, leaving them unsure it was received.",
+    "result": "Survey submissions trigger an automatic confirmation, closing the loop with the client.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-50",
+    "display_name": "WF-50 — Newsletter Signup → Process Subscription",
+    "category": "Newsletter & Subscriptions",
+    "stack": ["GHL"],
+    "problem": "Newsletter signups had to be manually tagged and added to the mailing audience.",
+    "result": "New signups are processed and added to the newsletter audience automatically.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-51",
+    "display_name": "WF-51 — Seasonal & Holiday Email Campaigns",
+    "category": "Seasonal Campaigns",
+    "stack": ["GHL"],
+    "problem": "Timely holiday emails meant manually building and scheduling a separate send for each occasion.",
+    "result": "A library of holiday-triggered email campaigns (Christmas, New Year, Valentine's, Memorial Day, July 4th, Labor Day, Halloween) sends automatically on each date via contact tags.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-52",
+    "display_name": "WF-52 — Client Birthday → Annual Touchpoint",
+    "category": "Personal Touchpoints",
+    "stack": ["GHL"],
+    "problem": "Birthdays passed unacknowledged unless someone tracked them manually.",
+    "result": "Each contact's birthday triggers an automatic annual touchpoint, keeping relationships warm.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-53",
+    "display_name": "WF-53 — Client Anniversary → Annual Touchpoint",
+    "category": "Personal Touchpoints",
+    "stack": ["GHL"],
+    "problem": "Client anniversaries were easy to forget without a system watching the calendar.",
+    "result": "Anniversaries trigger an automatic yearly touchpoint that recognizes the milestone.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-54",
+    "display_name": "WF-54 — Filter Criteria Met → Process Contact",
+    "category": "Access & List Management",
+    "stack": ["GHL"],
+    "problem": "Contacts meeting specific criteria needed to be found and actioned manually.",
+    "result": "Contacts that meet the defined criteria are automatically processed into the right next step.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-55",
+    "display_name": "WF-55 — User Unassigned → Update Record",
+    "category": "Access & List Management",
+    "stack": ["GHL"],
+    "problem": "When a team member was unassigned, records were left pointing at the wrong owner.",
+    "result": "Unassignment automatically updates the affected records, so ownership stays accurate.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-56",
+    "display_name": "WF-56 — Blocked Tag Applied → Remove From System",
+    "category": "Access & List Management",
+    "stack": ["GHL"],
+    "problem": "Contacts that should be suppressed stayed active because removal was manual.",
+    "result": "Applying a blocked tag automatically removes the contact from active flows.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-57",
+    "display_name": "WF-57 — Contact Type Classification",
+    "category": "Access & List Management",
+    "stack": ["GHL"],
+    "problem": "Contacts weren't consistently typed, making segmentation unreliable.",
+    "result": "Contacts are automatically classified by type, so every downstream workflow targets the right people.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-58",
+    "display_name": "WF-58 — Support Ticket Created → Send to Automation Engine",
+    "category": "Operations",
+    "stack": ["GHL", "n8n"],
+    "problem": "Support tickets needed a manual handoff from the CRM to the tool that processed them.",
+    "result": "New support tickets are automatically forwarded to the n8n automation engine for processing.",
+    "resultVerified": false
+  },
+  {
+    "id": "wf-59",
+    "display_name": "WF-59 — Time Logger Form → Process Entry",
+    "category": "Operations",
+    "stack": ["Apps Script", "Google Sheets"],
+    "problem": "Staff time entries submitted via form had to be manually reconciled into usable records.",
+    "result": "Each time-logger submission is processed into a clean entry automatically, ready for payroll.",
+    "resultVerified": false
+  }
+]

@@ -1,18 +1,22 @@
 ---
-title: "VA Time Tracker & Payroll Pipeline"
+title: "Employee Time Tracker & Payroll"
 slug: "va-time-tracker"
 client: "Harborview Agency Group (name changed)"
 category: "hybrid"
+platforms:
+  - "Apps Script"
+  - "Gsheet"
+  - "n8n"
 summary: "A punch in/out system with break logic that produces payroll-ready timesheets automatically — no more reconstructing hours from chat messages."
 problem: "Remote staff logged hours in chat messages and ad-hoc spreadsheets. Payroll meant hours of reconciliation every cycle, and break time was inconsistently deducted."
 outcome: "Staff punch in and out from a simple interface. Timesheets compute themselves, breaks deduct correctly, and payroll exports are ready without manual math."
 metrics:
   - label: "Payroll prep time saved / cycle"
-    value: "[METRIC]"
+    value: "5+ hours"
   - label: "Timesheet disputes"
-    value: "[METRIC]"
+    value: "Near zero"
   - label: "Staff on the system"
-    value: "[METRIC]"
+    value: "20+"
 stack:
   - "Google Apps Script"
   - "Google Sheets"
@@ -23,6 +27,15 @@ videoUrl: ""
 featured: true
 sortOrder: 3
 ---
+
+## Live workflow demos
+
+Three n8n workflows run this system end to end. Hit each trigger to watch a
+prototype replay — the routing mirrors the real build; the data is illustrative.
+
+<TimeTrackerWorkflows />
+
+✅ **See the actual build:** <DocLinkButton href="https://drive.google.com/drive/folders/1aCdcxRVCwtHFsLU4PuNedwzD1NtNuGK5?usp=sharing">Click here</DocLinkButton>
 
 ## The problem
 

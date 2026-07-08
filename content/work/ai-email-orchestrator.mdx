@@ -3,16 +3,19 @@ title: "AI Email Orchestrator"
 slug: "ai-email-orchestrator"
 client: "Beacon Care Staffing (name changed)"
 category: "n8n"
+platforms:
+  - "n8n"
+  - "Gmail"
 summary: "An n8n workflow that reads every inbound email, classifies the intent, and routes it to the right person or automated action — before anyone opens the inbox."
 problem: "A shared inbox received applications, client inquiries, scheduling changes, and vendor emails all mixed together. Urgent messages sat unread for hours while staff triaged manually."
 outcome: "Every inbound email is classified and routed within seconds. Urgent scheduling changes ping the right coordinator immediately instead of waiting in a pile."
 metrics:
   - label: "Emails auto-routed / month"
-    value: "[METRIC]"
+    value: "500+"
   - label: "Avg. triage time"
     value: "Seconds, not hours"
   - label: "Manual sorting eliminated"
-    value: "[METRIC]"
+    value: "100%"
 stack:
   - "n8n"
   - "Gmail API"
@@ -23,6 +26,13 @@ videoUrl: ""
 featured: true
 sortOrder: 2
 ---
+
+## Two types of Email Orchestrator built
+
+<div className="not-prose grid gap-4 sm:grid-cols-2">
+  <ScreenshotCard src="/work/email-orchestrator-llm.png" label="Email Orchestrator - LLM Based" />
+  <ScreenshotCard src="/work/email-orchestrator-keyword.png" label="Email Orchestrator - Keyword Based" />
+</div>
 
 ## The problem
 

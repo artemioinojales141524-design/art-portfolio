@@ -12,6 +12,7 @@ export interface ProjectFrontmatter {
   slug: string;
   client: string;
   category: "ghl" | "n8n" | "apps_script" | "hybrid";
+  platforms: string[];
   summary: string;
   problem: string;
   outcome: string;
@@ -37,6 +38,7 @@ function parseProjectFile(filePath: string): Project {
     slug: data.slug,
     client: data.client,
     category: data.category,
+    platforms: data.platforms ?? [],
     summary: data.summary,
     problem: data.problem,
     outcome: data.outcome,
