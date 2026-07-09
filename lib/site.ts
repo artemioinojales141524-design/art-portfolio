@@ -14,6 +14,7 @@ export const nav = [
   { href: "/", label: "Home" },
   { href: "/work", label: "Case Studies" },
   { href: "/workflows", label: "GHL Workflows" },
+  { href: "/apps", label: "Web Apps" },
   { href: "/about", label: "About" },
   { href: "/hire", label: "Hire Me" },
   { href: "/contact", label: "Contact" },

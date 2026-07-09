@@ -17,6 +17,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         url: `${site.url}/demos/${p.demoSlug}`,
         priority: 0.6,
       })),
+    { url: `${site.url}/workflows`, priority: 0.8 },
+    { url: `${site.url}/apps`, priority: 0.7 },
+    { url: `${site.url}/hire`, priority: 0.9 },
     { url: `${site.url}/about`, priority: 0.5 },
     { url: `${site.url}/contact`, priority: 0.9 },
   ];

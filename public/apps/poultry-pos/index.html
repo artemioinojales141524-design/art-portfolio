@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<base href="/apps/poultry-pos/" />
+<title>Poultry Supply — POS &amp; Inventory</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">🐣</div>
+      <div class="brand-name" id="storeBrand">Poultry Supply</div>
+    </div>
+
+    <div class="menu-label">Menu</div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="overview"><span class="nav-ico">▦</span> Overview</button>
+      <button class="nav-item" data-view="pos"><span class="nav-ico">🛒</span> Sale (POS)</button>
+      <button class="nav-item" data-view="inventory"><span class="nav-ico">📦</span> Product Inventory</button>
+      <button class="nav-item" data-view="restock"><span class="nav-ico">🔄</span> Restock History</button>
+      <button class="nav-item" data-view="report"><span class="nav-ico">📈</span> Sales Report</button>
+      <button class="nav-item" data-view="transactions"><span class="nav-ico">🧾</span> Transactions</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="nav-item" id="darkToggle"><span class="nav-ico">🌙</span> <span id="darkLabel">Dark mode</span></button>
+      <div class="license-line" id="licenseLine"></div>
+      <div class="user-row">
+        <div class="avatar" id="userAvatar">?</div>
+        <div class="user-meta"><strong id="userName">—</strong><span id="userRole">Owner</span></div>
+        <button class="signout" id="signOut" title="Sign out">Sign out</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+
+    <!-- ===== OVERVIEW ===== -->
+    <section class="view" id="view-overview">
+      <header class="view-head">
+        <div>
+          <h1>Overview</h1>
+          <p class="sub">Sales, net income, and stock status for your store.</p>
+        </div>
+        <div class="seg" id="periodSeg">
+          <button data-period="today" class="active">Today</button>
+          <button data-period="week">This Week</button>
+          <button data-period="month">This Month</button>
+          <button data-period="year">This Year</button>
+        </div>
+      </header>
+
+      <div class="grid-overview">
+        <div class="card stat-card" id="statSales">
+          <div class="stat-title">Sales <span class="stat-period">Today</span></div>
+          <div class="stat-value" id="salesValue">₱0.00</div>
+          <div class="stat-delta" id="salesDelta"></div>
+          <div class="spark" id="salesSpark"></div>
+        </div>
+        <div class="card stat-card" id="statIncome">
+          <div class="stat-title">Net Income <span class="stat-period">Today</span></div>
+          <div class="stat-value" id="incomeValue">₱0.00</div>
+          <div class="stat-delta" id="incomeDelta"></div>
+          <div class="spark" id="incomeSpark"></div>
+        </div>
+        <div class="card stat-card" id="statTx">
+          <div class="stat-title">Transactions <span class="stat-period">Today</span></div>
+          <div class="stat-value" id="txValue">0</div>
+          <div class="stat-delta" id="txDelta"></div>
+          <div class="spark" id="txSpark"></div>
+        </div>
+
+        <div class="card top-products">
+          <div class="card-head">
+            <div><h3>Top Products</h3><p class="sub">By revenue for the last 30 days</p></div>
+          </div>
+          <div class="donut-wrap">
+            <div id="donut"></div>
+            <ul class="legend" id="donutLegend"></ul>
+          </div>
+        </div>
+
+        <div class="card trend">
+          <div class="card-head">
+            <div><h3>Sales Trend</h3><p class="sub" id="trendSub">Daily sales and net income this month</p></div>
+            <div class="seg seg-sm" id="trendSeg">
+              <button data-range="week">This Week</button>
+              <button data-range="month" class="active">This Month</button>
+              <button data-range="year">This Year</button>
+            </div>
+          </div>
+          <div class="legend-inline">
+            <span><i class="dot dot-sales"></i>Sales</span>
+            <span><i class="dot dot-income"></i>Net income</span>
+          </div>
+          <div id="trendChart" class="trend-chart"></div>
+        </div>
+
+        <div class="card alerts">
+          <div class="card-head">
+            <div><h3>Stock Alerts</h3></div>
+            <button class="link-btn" data-goto="restock">Restock ›</button>
+          </div>
+          <ul class="alert-list" id="alertList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== POS ===== -->
+    <section class="view hidden" id="view-pos">
+      <header class="view-head">
+        <div><h1>Sale (POS)</h1><p class="sub">Tap products to add them to the cart.</p></div>
+        <input type="search" id="posSearch" class="search" placeholder="Search products…" />
+      </header>
+      <div class="pos-layout">
+        <div class="pos-grid" id="posGrid"></div>
+        <div class="card cart">
+          <h3>Current Sale</h3>
+          <ul class="cart-list" id="cartList"><li class="empty">Cart is empty</li></ul>
+          <div class="cart-total"><span>Total</span><strong id="cartTotal">₱0.00</strong></div>
+          <label class="field">Amount received
+            <input type="number" id="amountPaid" min="0" step="0.01" placeholder="0.00" />
+          </label>
+          <div class="cart-change"><span>Change</span><strong id="cartChange">₱0.00</strong></div>
+          <div class="cart-actions">
+            <button class="btn ghost" id="clearCart">Clear</button>
+            <button class="btn primary" id="completeSale" disabled>Complete Sale</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== INVENTORY ===== -->
+    <section class="view hidden" id="view-inventory">
+      <header class="view-head">
+        <div><h1>Product Inventory</h1><p class="sub">Manage products, prices and stock levels.</p></div>
+        <div class="head-actions">
+          <input type="search" id="invSearch" class="search" placeholder="Search products…" />
+          <button class="btn primary" id="addProduct">+ Add Product</button>
+        </div>
+      </header>
+      <div class="card table-card">
+        <table class="table" id="invTable">
+          <thead><tr>
+            <th>Product</th><th>Category</th><th class="num">Cost</th><th class="num">Price</th>
+            <th class="num">Stock</th><th>Status</th><th></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== RESTOCK ===== -->
+    <section class="view hidden" id="view-restock">
+      <header class="view-head">
+        <div><h1>Restock History</h1><p class="sub">Add stock and review past restocks.</p></div>
+      </header>
+      <div class="restock-layout">
+        <div class="card restock-form">
+          <h3>New Restock</h3>
+          <label class="field">Product
+            <select id="restockProduct"></select>
+          </label>
+          <label class="field">Quantity
+            <input type="number" id="restockQty" min="1" step="1" placeholder="0" />
+          </label>
+          <label class="field">Cost per unit (₱)
+            <input type="number" id="restockCost" min="0" step="0.01" placeholder="0.00" />
+          </label>
+          <button class="btn primary" id="saveRestock">Add Stock</button>
+        </div>
+        <div class="card table-card">
+          <table class="table" id="restockTable">
+            <thead><tr><th>Date</th><th>Product</th><th class="num">Qty</th><th class="num">Cost / unit</th><th class="num">Total Cost</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== REPORT ===== -->
+    <section class="view hidden" id="view-report">
+      <header class="view-head">
+        <div><h1>Sales Report</h1><p class="sub">Summary of sales for a date range.</p></div>
+        <div class="head-actions">
+          <label class="field-inline">From <input type="date" id="repFrom" /></label>
+          <label class="field-inline">To <input type="date" id="repTo" /></label>
+        </div>
+      </header>
+      <div class="report-cards">
+        <div class="card mini"><span>Gross Sales</span><strong id="repGross">₱0.00</strong></div>
+        <div class="card mini"><span>Cost of Goods</span><strong id="repCogs">₱0.00</strong></div>
+        <div class="card mini"><span>Net Income</span><strong id="repNet">₱0.00</strong></div>
+        <div class="card mini"><span>Transactions</span><strong id="repCount">0</strong></div>
+      </div>
+      <div class="card table-card">
+        <table class="table" id="repTable">
+          <thead><tr><th>Product</th><th class="num">Qty Sold</th><th class="num">Revenue</th><th class="num">Cost</th><th class="num">Net Income</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== TRANSACTIONS ===== -->
+    <section class="view hidden" id="view-transactions">
+      <header class="view-head">
+        <div><h1>Transactions</h1><p class="sub">Every completed sale, newest first.</p></div>
+        <label class="field-inline">Date <input type="date" id="txDate" /></label>
+      </header>
+      <div class="card table-card">
+        <table class="table" id="txTable">
+          <thead><tr><th>Receipt #</th><th>Date &amp; Time</th><th>Items</th><th class="num">Total</th><th class="num">Paid</th><th class="num">Change</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Product modal -->
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <div class="modal card">
+    <h3 id="modalTitle">Add Product</h3>
+    <label class="field">Name <input type="text" id="mName" /></label>
+    <div class="row2">
+      <label class="field">Category
+        <select id="mCategory">
+          <option>Feeds</option><option>Rice By-products</option><option>Livestock</option>
+          <option>Medicine &amp; Vitamins</option><option>Supplies</option><option>Other</option>
+        </select>
+      </label>
+      <label class="field">Unit <input type="text" id="mUnit" placeholder="kg, sack, pc…" /></label>
+    </div>
+    <div class="row2">
+      <label class="field">Cost (₱) <input type="number" id="mCost" min="0" step="0.01" /></label>
+      <label class="field">Price (₱) <input type="number" id="mPrice" min="0" step="0.01" /></label>
+    </div>
+    <div class="row2">
+      <label class="field">Stock <input type="number" id="mStock" min="0" step="1" /></label>
+      <label class="field">Low-stock alert at <input type="number" id="mLow" min="0" step="1" /></label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="mCancel">Cancel</button>
+      <button class="btn primary" id="mSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<!-- Auth screen (shown before the app) -->
+<div class="auth" id="authScreen">
+  <div class="card auth-card">
+    <div class="auth-logo">🐣</div>
+    <h2 id="authTitle">Welcome back</h2>
+    <p class="sub auth-sub" id="authSub">Sign in to your store</p>
+
+    <form id="loginForm" novalidate>
+      <label class="field">Username <input id="loginUser" autocomplete="username" /></label>
+      <label class="field">Password <input id="loginPass" type="password" autocomplete="current-password" /></label>
+      <label class="check"><input type="checkbox" id="rememberMe" /> Keep me signed in on this device</label>
+      <p class="form-error hidden" id="loginError"></p>
+      <button class="btn primary wide" type="submit">Sign In</button>
+    </form>
+
+    <form id="setupForm" class="hidden" novalidate>
+      <label class="field">Store name <input id="setStore" placeholder="e.g. AikeeDylan Poultry Supply" /></label>
+      <label class="field">Owner name <input id="setName" placeholder="e.g. Patricio" /></label>
+      <div class="row2">
+        <label class="field">Username <input id="setUser" autocomplete="username" /></label>
+        <label class="field">Password <input id="setPass" type="password" autocomplete="new-password" /></label>
+      </div>
+      <label class="field">License key — leave blank for a 14-day free trial
+        <input id="setKey" placeholder="PPOS-XXXXXXXX-XXXXXXXXXX" />
+      </label>
+      <p class="form-error hidden" id="setupError"></p>
+      <button class="btn primary wide" type="submit">Create Store Account</button>
+    </form>
+
+    <form id="renewForm" class="hidden" novalidate>
+      <p class="sub auth-sub" id="renewMsg"></p>
+      <label class="field">New license key <input id="renewKey" placeholder="PPOS-XXXXXXXX-XXXXXXXXXX" /></label>
+      <p class="form-error hidden" id="renewError"></p>
+      <button class="btn primary wide" type="submit">Activate License</button>
+      <button class="btn ghost wide" type="button" id="renewBack">Back to sign in</button>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

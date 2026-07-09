@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { CtaBanner } from "@/components/site/cta-banner";
 import { ProjectCard } from "@/components/site/project-card";
 import { Testimonials } from "@/components/site/testimonials";
+import { webApps } from "@/lib/apps";
 import { getFeaturedProjects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
@@ -88,6 +89,46 @@ export default function HomePage() {
           <div className="mt-6 grid gap-6 md:grid-cols-3">
             {projects.map((p) => (
               <ProjectCard key={p.slug} project={p} />
+            ))}
+          </div>
+        </section>
+
+        {/* Web apps teaser */}
+        <section className="pb-16">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight">
+                Standalone web apps
+              </h2>
+              <p className="mt-1 text-muted-foreground">
+                Full applications built from scratch — each opens in a new tab,
+                ready to drive.
+              </p>
+            </div>
+            <Link
+              href="/apps"
+              className="text-sm font-medium text-primary hover:underline"
+            >
+              About these apps →
+            </Link>
+          </div>
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
+            {webApps.map((app) => (
+              <a
+                key={app.href}
+                href={app.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group rounded-xl border p-5 transition-colors hover:bg-muted/40"
+              >
+                <p className="font-semibold">{app.name}</p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {app.tagline}
+                </p>
+                <span className="mt-3 inline-block text-sm font-medium text-primary">
+                  Launch app ↗
+                </span>
+              </a>
             ))}
           </div>
         </section>
