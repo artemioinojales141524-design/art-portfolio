@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Inter } from "next/font/google";
 import { Button } from "@/components/ui/button";
 import { CtaBanner } from "@/components/site/cta-banner";
-import { CtaLink } from "@/components/site/cta-link";
 import { ProjectCard } from "@/components/site/project-card";
 import { Testimonials } from "@/components/site/testimonials";
 import { getFeaturedProjects } from "@/lib/projects";
@@ -30,15 +29,20 @@ export default function HomePage() {
           <source src="/hero-bg.mp4" type="video/mp4" />
         </video>
         <div className={`mx-auto max-w-3xl px-4 ${inter.className}`}>
-          <h1 className="text-[40px] font-bold uppercase leading-[1.1] tracking-[-1px] text-white text-shadow-lg sm:text-[55px]">
-            {site.tagline}
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-xl font-light text-[rgb(117,136,163)] text-shadow-lg">
-            This isn&apos;t just a portfolio — it&apos;s a showroom. Every system
-            below is a working replica of automation I&apos;ve built for real
-            agencies. Click around, press play, try to break them.
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3ebaf4] text-shadow-lg sm:text-sm">
+            Art Inojales · CRM, Automation &amp; AI Specialist
           </p>
-          <div className="mt-8 flex justify-center gap-3">
+          <h1 className="mt-3 text-[32px] font-bold uppercase leading-[1.1] tracking-[-1px] text-white text-shadow-lg sm:text-[46px]">
+            Automation systems that run a real home care agency — live, and you
+            can drive them.
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-lg font-light text-[rgb(117,136,163)] text-shadow-lg sm:text-xl">
+            This isn&apos;t a portfolio, it&apos;s a showroom. Every system below
+            is a working replica of production automation I built in GoHighLevel,
+            n8n, and Google Apps Script — rebuilt with fictional data so you can
+            click around, press play, and try to break them.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button
               size="lg"
               variant="gradient"
@@ -48,13 +52,26 @@ export default function HomePage() {
             >
               Explore the systems
             </Button>
-            <CtaLink
+            <Button
               size="lg"
-              className="h-auto rounded-xl px-10 py-4 text-base"
+              variant="outline"
+              nativeButton={false}
+              render={<Link href="/hire" />}
+              className="h-auto rounded-xl border-white/40 bg-white/5 px-10 py-4 text-base font-semibold text-white hover:bg-white/15"
             >
-              Book a call
-            </CtaLink>
+              Hiring? Start here
+            </Button>
           </div>
+          <p className="mt-5 text-sm text-white/70 text-shadow-lg">
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-4 hover:text-white hover:underline"
+            >
+              LinkedIn ↗
+            </a>
+          </p>
         </div>
       </section>
 

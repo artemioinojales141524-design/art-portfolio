@@ -206,7 +206,8 @@ export default function ComplianceDashboard() {
           Simulated roster · statuses recomputed live from certification dates
         </p>
         <p className="mt-1 text-xs italic text-muted-foreground">
-          (You will see this feature in GHL via Dashboard Menu)
+          In production, this dashboard embeds directly inside the GHL dashboard
+          menu — no separate login.
         </p>
       </div>
 

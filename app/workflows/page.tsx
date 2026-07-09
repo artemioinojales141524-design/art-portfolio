@@ -25,9 +25,8 @@ export default function WorkflowsPage() {
       </p>
 
       <p className="mt-4">
-        ✅ <strong>See the actual build:</strong>{" "}
         <DocLinkButton href="https://drive.google.com/drive/folders/1gG86928iFOI7N0cw9Tj81v2w7vWIoqp1?usp=sharing">
-          Click here
+          View build screenshots (Drive folder) →
         </DocLinkButton>
       </p>
 
