@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { nav, site } from "@/lib/site";
+import { gmailCompose, nav, site } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -21,7 +21,12 @@ export function Footer() {
               LinkedIn
             </a>
             <span aria-hidden="true">·</span>
-            <a href={`mailto:${site.email}`} className="hover:text-foreground">
+            <a
+              href={gmailCompose("Inquiry — Art Inojales")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-foreground"
+            >
               Email
             </a>
           </p>

@@ -10,6 +10,11 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/artemio-inojales-jr-975497290/",
 } as const;
 
+// Opens Gmail's web compose prefilled — unlike mailto:, this works even when
+// the visitor has no desktop mail app configured.
+export const gmailCompose = (subject: string) =>
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}&su=${encodeURIComponent(subject)}`;
+
 export const nav = [
   { href: "/", label: "Home" },
   { href: "/work", label: "Case Studies" },

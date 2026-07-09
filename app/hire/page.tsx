@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CtaLink } from "@/components/site/cta-link";
-import { site } from "@/lib/site";
+import { gmailCompose, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: "Hire Art Inojales — CRM, Automation & AI Specialist" },
@@ -140,12 +140,22 @@ export default function HirePage() {
             size="lg"
             variant="outline"
             nativeButton={false}
-            render={<a href={`mailto:${site.email}`} />}
+            render={
+              <a
+                href={gmailCompose("Hiring inquiry — Art Inojales")}
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            }
             className="h-auto rounded-xl px-6 py-3 text-base"
           >
             Email me
           </Button>
         </div>
+        <p className="mt-3 text-sm text-muted-foreground">
+          Opens Gmail compose — or write to{" "}
+          <span className="font-medium text-foreground">{site.email}</span>
+        </p>
       </header>
 
       {/* What I'd bring */}
@@ -255,7 +265,13 @@ export default function HirePage() {
             size="lg"
             variant="outline"
             nativeButton={false}
-            render={<a href={`mailto:${site.email}`} />}
+            render={
+              <a
+                href={gmailCompose("Hiring inquiry — Art Inojales")}
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            }
             className="h-auto rounded-xl px-6 py-3 text-base"
           >
             Email me
