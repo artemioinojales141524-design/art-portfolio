@@ -5,6 +5,7 @@ export interface WebApp {
   body: string;
   tryThis: string;
   stack: string[];
+  credentials?: { email: string; password: string };
 }
 
 /** Standalone web apps hosted under public/apps/ — each opens in a new tab. */
@@ -33,5 +34,19 @@ export const webApps: WebApp[] = [
     body: "Draggable, resizable windows, a taskbar, a start-style sidebar, and mini-apps — including MidasBoard embedded as one of the apps. The entire OS is a single hand-written HTML file. Best experienced on a desktop screen.",
     tryThis: "Open a few windows, drag them around, and snap them like a real desktop.",
     stack: ["Single-file HTML/CSS/JS"],
+  },
+  {
+    name: "ClinicFlow — Clinic Management SaaS",
+    href: "https://clinicflow-demo-rust.vercel.app",
+    tagline:
+      "A multi-tenant clinic management system — patients, staff & public booking, invoicing, and a compliance-minded design built for real medical data.",
+    body: "Patient records, a staff + public self-booking calendar, a patient pipeline (kanban), a services catalog, invoicing with manual payment verification, clinical documents, a communication log, and a marketing content board. Built with real multi-tenant row-level security, private document storage, and audit logging — designed for PH Data Privacy Act / HIPAA-style handling of patient data. Log in with the demo account below to see it fully populated, or try the public booking flow with no login at all.",
+    tryThis:
+      "Open the patient pipeline (kanban) and drag a card between stages, or visit /book/sunrise to try the public booking flow.",
+    stack: ["Next.js", "Supabase (Postgres + Auth + Storage + RLS)", "TypeScript", "TanStack Query", "shadcn/ui"],
+    credentials: {
+      email: "artemioinojales141524+clinicdemo@gmail.com",
+      password: "ClinicDemo2026!",
+    },
   },
 ];

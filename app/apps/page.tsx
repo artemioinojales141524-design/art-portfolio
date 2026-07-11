@@ -6,7 +6,7 @@ import { webApps } from "@/lib/apps";
 export const metadata: Metadata = {
   title: "Web Apps",
   description:
-    "Standalone web applications built from scratch — a POS & inventory system, an auto dashboard generator, and a desktop-OS-style showcase. Launch and drive each one.",
+    "Standalone web applications built from scratch — a POS & inventory system, an auto dashboard generator, a desktop-OS-style showcase, and a multi-tenant clinic management SaaS. Launch and drive each one.",
 };
 
 export default function AppsPage() {
@@ -52,6 +52,18 @@ export default function AppsPage() {
               <span className="font-semibold">Try this:</span>{" "}
               <span className="text-muted-foreground">{app.tryThis}</span>
             </p>
+            {app.credentials && (
+              <div className="mt-3 rounded-lg border bg-muted/40 p-3 text-sm">
+                <span className="font-semibold">Demo login:</span>{" "}
+                <code className="rounded bg-background px-1.5 py-0.5">
+                  {app.credentials.email}
+                </code>{" "}
+                /{" "}
+                <code className="rounded bg-background px-1.5 py-0.5">
+                  {app.credentials.password}
+                </code>
+              </div>
+            )}
             <div className="mt-4 flex flex-wrap gap-2">
               {app.stack.map((s) => (
                 <span
@@ -67,8 +79,10 @@ export default function AppsPage() {
       </div>
 
       <p className="mt-10 text-sm text-muted-foreground">
-        All three run fully in your browser — nothing you type or upload is
-        sent to a server, and demo data resets per visitor.
+        Poultry POS, MidasBoard, and Automation OS run fully in your browser —
+        nothing you type or upload is sent to a server. ClinicFlow is a real
+        multi-tenant application with its own live database; the demo account
+        above is pre-loaded with fully synthetic data.
       </p>
     </div>
   );
