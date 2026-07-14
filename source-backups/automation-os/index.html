@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ArtInojales - CRM &amp; Automation Specialist</title>
+<meta name="description" content="A desktop OS-style showcase of custom CRM & automation tools — speed-to-lead ROI, smart lead routing, and more." />
+<style>
+  :root{
+    --bg:#0a0a0b; --card:#161511; --card-2:#1c1a15; --border:#2c2920;
+    --text:#f4efe3; --muted:#9c968a; --brand:#e8b93a; --brand-2:#c69220;
+    --green:#22c98a; --red:#ff5d6c; --amber:#ffb23e;
+    --shadow:0 24px 70px rgba(0,0,0,.55); --radius:14px;
+    --taskbar:52px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    color:var(--text);-webkit-font-smoothing:antialiased;overflow:hidden;
+    background:#060605;user-select:none;
+  }
+  button{font-family:inherit}
+
+  /* ===== WALLPAPER / DESKTOP ===== */
+  #desktop{
+    position:fixed;top:0;left:0;right:0;bottom:var(--taskbar);overflow:hidden;
+    background:
+      radial-gradient(1200px 700px at 80% -10%,rgba(232,185,58,.13),transparent 60%),
+      radial-gradient(1000px 700px at 0% 110%,rgba(198,146,32,.11),transparent 55%),
+      linear-gradient(160deg,#0a0a0b,#100d07 60%,#0a0908);
+  }
+  #desktop::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+    background-size:44px 44px;
+  }
+  .watermark{
+    position:absolute;right:26px;bottom:20px;font-size:13px;color:rgba(255,255,255,.14);
+    font-weight:700;letter-spacing:3px;pointer-events:none;text-transform:uppercase;
+  }
+
+  /* ===== SIDEBAR ===== */
+  #sidebar{
+    position:absolute;top:12px;left:12px;bottom:12px;width:214px;z-index:2;
+    display:flex;flex-direction:column;padding:14px 12px;
+    background:linear-gradient(180deg,rgba(26,24,18,.94),rgba(20,18,13,.94));
+    border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);backdrop-filter:blur(12px);
+  }
+  .sb-brand{display:flex;align-items:center;gap:11px;padding:6px 6px 14px;border-bottom:1px solid var(--border);margin-bottom:12px}
+  .sb-logo{width:42px;height:42px;flex:0 0 42px;border-radius:12px;display:grid;place-items:center;
+    font-weight:800;font-size:16px;letter-spacing:.5px;color:#1c1708;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 6px 16px rgba(232,185,58,.45);overflow:hidden}
+  .sb-logo img,.sm-avatar img,.about-av img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+  .sm-avatar,.about-av{overflow:hidden}
+  .sb-name{font-size:14px;font-weight:800;line-height:1.15}
+  .sb-role{font-size:10.5px;color:var(--muted);line-height:1.25;margin-top:2px}
+  .sb-label{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--muted);padding:0 8px 8px}
+  #sbNav{display:flex;flex-direction:column;gap:3px;overflow-y:auto;flex:1}
+  #sbNav::-webkit-scrollbar{width:6px}#sbNav::-webkit-scrollbar-thumb{background:var(--border);border-radius:6px}
+  .sb-item{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:11px;cursor:pointer;
+    color:#cfc7b4;font-size:13px;font-weight:600;position:relative;transition:.13s;border:1px solid transparent}
+  .sb-item:hover{background:rgba(255,255,255,.05);color:#fff}
+  .sb-item.active{background:rgba(232,185,58,.14);border-color:rgba(232,185,58,.35);color:#fff}
+  .sb-item.active::before{content:"";position:absolute;left:-1px;top:9px;bottom:9px;width:3px;border-radius:3px;background:linear-gradient(var(--brand),var(--brand-2))}
+  .sb-ico{width:26px;height:26px;flex:0 0 26px;border-radius:8px;display:grid;place-items:center;font-size:14px;background:rgba(255,255,255,.05);border:1px solid var(--border)}
+  .sb-item.active .sb-ico{background:rgba(232,185,58,.2);border-color:rgba(232,185,58,.4)}
+  .sb-foot{padding-top:6px}
+  .sb-cta{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 12px;border-radius:10px;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#1c1708;font-weight:800;font-size:11.5px;cursor:pointer;transition:.13s}
+  .sb-cta:hover{filter:brightness(1.09)}
+
+  /* ===== WINDOWS ===== */
+  .window{
+    position:absolute;min-width:300px;min-height:200px;display:flex;flex-direction:column;
+    background:linear-gradient(180deg,var(--card),var(--card-2));
+    border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);
+    overflow:hidden;animation:winOpen .18s ease-out;
+  }
+  @keyframes winOpen{from{opacity:0;transform:scale(.97) translateY(6px)}to{opacity:1;transform:none}}
+  .window.focused{border-color:rgba(232,185,58,.5);box-shadow:0 0 0 1px rgba(232,185,58,.25),var(--shadow)}
+  .window.closing{animation:winClose .15s ease-in forwards}
+  @keyframes winClose{to{opacity:0;transform:scale(.97)}}
+  .titlebar{
+    height:40px;flex:0 0 40px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 6px 0 13px;background:rgba(0,0,0,.22);border-bottom:1px solid var(--border);cursor:grab;
+  }
+  .titlebar:active{cursor:grabbing}
+  .tb-title{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:#f2ecdf;pointer-events:none}
+  .tb-ico{font-size:15px}
+  .tb-controls{display:flex;gap:2px}
+  .tb-btn{
+    width:34px;height:28px;border:none;background:transparent;color:#aab4cf;font-size:14px;
+    border-radius:7px;cursor:pointer;display:grid;place-items:center;transition:.12s;
+  }
+  .tb-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+  .tb-btn.close:hover{background:var(--red);color:#fff}
+  .win-content{flex:1;overflow:auto;padding:20px}
+  /* Embedded (iframe) apps fill the window edge-to-edge */
+  .app-frame{width:100%;height:100%;border:0;display:block;background:var(--bg)}
+  .win-content:has(.app-frame){padding:0;overflow:hidden}
+  .win-content::-webkit-scrollbar{width:10px;height:10px}
+  .win-content::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px}
+
+  /* ===== TASKBAR ===== */
+  #taskbar{
+    position:fixed;left:0;right:0;bottom:0;height:var(--taskbar);z-index:9000;
+    display:flex;align-items:center;gap:6px;padding:0 8px;
+    background:rgba(12,11,8,.82);backdrop-filter:blur(18px);border-top:1px solid var(--border);
+  }
+  #startBtn{
+    display:flex;align-items:center;gap:9px;height:38px;padding:0 15px;border:none;cursor:pointer;
+    border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#1c1708;
+    font-weight:800;font-size:13.5px;box-shadow:0 6px 16px rgba(232,185,58,.4);transition:.15s;
+  }
+  #startBtn:hover{transform:translateY(-1px)}
+  #startBtn .logo{font-size:15px}
+  .tb-apps{display:flex;gap:5px;flex:1;overflow-x:auto;padding:0 4px}
+  .tb-apps::-webkit-scrollbar{display:none}
+  .tb-app{
+    display:flex;align-items:center;gap:8px;height:38px;padding:0 13px;border:1px solid transparent;
+    background:rgba(255,255,255,.04);border-radius:9px;cursor:pointer;color:#dcd4c2;font-size:12.5px;
+    font-weight:600;white-space:nowrap;transition:.12s;max-width:180px;
+  }
+  .tb-app:hover{background:rgba(255,255,255,.09)}
+  .tb-app.active{border-color:rgba(232,185,58,.5);background:rgba(232,185,58,.15);color:#fff}
+  .tb-app .ic{font-size:15px}
+  .tb-app .lbl{overflow:hidden;text-overflow:ellipsis}
+  #tray{display:flex;align-items:center;gap:14px;padding:0 12px 0 6px;color:#cfc7b4}
+  .tray-glyphs{display:flex;gap:11px;font-size:13px;opacity:.75}
+  #clock{text-align:right;line-height:1.15;cursor:default}
+  #clock .t{font-size:13px;font-weight:700}
+  #clock .d{font-size:10.5px;color:var(--muted)}
+
+  /* ===== START MENU ===== */
+  #startMenu{
+    position:fixed;bottom:calc(var(--taskbar) + 8px);left:8px;width:340px;z-index:9500;
+    background:rgba(22,20,15,.97);backdrop-filter:blur(22px);border:1px solid var(--border);
+    border-radius:16px;box-shadow:var(--shadow);padding:16px;display:none;animation:menuUp .16s ease-out;
+  }
+  @keyframes menuUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  #startMenu.show{display:block}
+  .sm-profile{display:flex;align-items:center;gap:12px;padding:6px 6px 14px;border-bottom:1px solid var(--border);margin-bottom:12px}
+  .sm-avatar{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;font-weight:800;font-size:17px;color:#1c1708}
+  .sm-profile .nm{font-size:14.5px;font-weight:800}
+  .sm-profile .rl{font-size:11.5px;color:var(--muted)}
+  .sm-search{width:100%;padding:10px 12px;border-radius:10px;background:#141310;border:1px solid var(--border);color:var(--text);font-size:13px;margin-bottom:12px}
+  .sm-search:focus{outline:none;border-color:var(--brand)}
+  .sm-apps{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .sm-app{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer;font-size:12.5px;font-weight:600;color:#cfc7b4;transition:.12s}
+  .sm-app:hover{background:rgba(232,185,58,.14)}
+  .sm-app .ic{font-size:16px}
+  .sm-cta{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:11px;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#1c1708;font-weight:800;font-size:13px;cursor:pointer}
+  .sm-power{display:flex;justify-content:flex-end;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+  .sm-power button{background:transparent;border:none;color:var(--muted);font-size:12px;cursor:pointer;padding:6px 10px;border-radius:8px;display:flex;gap:6px;align-items:center}
+  .sm-power button:hover{background:rgba(255,255,255,.06);color:var(--text)}
+
+  /* ===== TOASTS ===== */
+  #toasts{position:fixed;right:12px;bottom:calc(var(--taskbar) + 12px);z-index:9800;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+  .toast{
+    display:flex;gap:12px;align-items:flex-start;width:300px;padding:13px 15px;border-radius:13px;
+    background:rgba(26,24,18,.98);border:1px solid var(--border);box-shadow:var(--shadow);
+    animation:toastIn .3s ease-out;
+  }
+  @keyframes toastIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+  .toast.out{animation:toastOut .3s ease-in forwards}
+  @keyframes toastOut{to{opacity:0;transform:translateX(40px)}}
+  .toast .ti{font-size:20px;flex:0 0 auto}
+  .toast .tt{font-size:13px;font-weight:700;margin-bottom:2px}
+  .toast .ts{font-size:12px;color:var(--muted);line-height:1.4}
+
+  /* ===== BOOT ===== */
+  #boot{
+    position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
+    background:radial-gradient(900px 600px at 50% 40%,rgba(232,185,58,.14),transparent 60%),#060605;
+  }
+  #boot.fade{animation:bootFade .6s ease forwards}
+  @keyframes bootFade{to{opacity:0;visibility:hidden}}
+  .boot-logo{font-size:44px;font-weight:800;letter-spacing:-1px;display:flex;align-items:center;gap:14px}
+  .boot-logo .z{background:linear-gradient(135deg,var(--brand),#f6d878);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .boot-bar{width:230px;height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+  .boot-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand-2));animation:bootLoad 1.9s ease forwards}
+  @keyframes bootLoad{to{width:100%}}
+  .boot-tag{font-size:13.5px;color:var(--muted);letter-spacing:.5px}
+  .boot-skip{position:absolute;bottom:26px;right:26px;background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 16px;border-radius:9px;font-size:12px;cursor:pointer}
+  .boot-skip:hover{color:var(--text);border-color:var(--brand)}
+
+  /* ===== SHARED APP UI ===== */
+  .app-head{margin-bottom:16px}
+  .app-head h1{font-size:19px;font-weight:800;letter-spacing:-.3px}
+  .app-head p{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .sample-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+    color:var(--brand);background:rgba(232,185,58,.12);border:1px solid rgba(232,185,58,.34);
+    padding:2px 9px;border-radius:999px;vertical-align:middle;margin-left:9px}
+  .grid2{display:grid;grid-template-columns:1fr 1.05fr;gap:16px;align-items:start}
+  @media (max-width:820px){.grid2{grid-template-columns:1fr}}
+  .panel{background:#141310;border:1px solid var(--border);border-radius:13px;padding:16px}
+  .panel h3{font-size:14px;margin-bottom:3px}
+  .panel .hint{font-size:12px;color:var(--muted);margin-bottom:14px}
+  label{display:block;font-size:12.5px;font-weight:600;margin-bottom:7px;color:#dcd4c2}
+  .lbl-row{display:flex;justify-content:space-between}
+  .val{color:var(--brand);font-weight:700}
+  input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border-radius:10px;background:#100f0c;border:1px solid var(--border);color:var(--text);font-size:13.5px;font-family:inherit}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand)}
+  textarea{resize:vertical;min-height:58px}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;background:var(--border);outline:none;margin:2px 0}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));cursor:pointer;border:3px solid #0a0908;box-shadow:0 2px 8px rgba(232,185,58,.5)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;border:3px solid #0a0908;background:var(--brand);cursor:pointer}
+  .field{margin-bottom:15px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .scale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:5px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:800;color:#1c1708;background:linear-gradient(135deg,var(--brand),var(--brand-2));padding:12px 20px;border-radius:11px;border:none;cursor:pointer;box-shadow:0 10px 26px rgba(232,185,58,.38);transition:.15s;text-decoration:none}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.full{width:100%}
+  .btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+  .btn.mini{font-size:12px;padding:8px 13px;box-shadow:none;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);font-weight:600}
+  .btn.mini:hover{border-color:var(--brand);color:var(--text);transform:none}
+
+  /* ROI */
+  .badge-loss{font-size:11px;font-weight:700;color:var(--red);background:rgba(255,93,108,.12);border:1px solid rgba(255,93,108,.3);padding:4px 10px;border-radius:999px}
+  .big-loss{font-size:44px;font-weight:800;letter-spacing:-1.5px;color:var(--red);margin:10px 0 2px;font-variant-numeric:tabular-nums}
+  .big-loss-lbl{color:var(--muted);font-size:12.5px;margin-bottom:18px}
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  .metric{background:#100f0c;border:1px solid var(--border);border-radius:11px;padding:12px}
+  .metric .ml{font-size:11px;color:var(--muted);margin-bottom:5px}
+  .metric .mv{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+  .metric.good .mv{color:var(--green)} .metric.bad .mv{color:var(--red)}
+  .cmp .row{margin-bottom:12px}
+  .cmp .rt{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:6px}
+  .track{height:12px;border-radius:999px;background:#100f0c;border:1px solid var(--border);overflow:hidden}
+  .fill{height:100%;border-radius:999px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+  .fill.now{background:linear-gradient(90deg,#ff5d6c,#ff8a5d)} .fill.auto{background:linear-gradient(90deg,var(--green),#5de0a8)}
+  .recovered{background:linear-gradient(135deg,rgba(34,201,138,.14),rgba(34,201,138,.04));border:1px solid rgba(34,201,138,.35);border-radius:12px;padding:15px;text-align:center}
+  .recovered .rl{font-size:12px;color:#9fe8c8;font-weight:600;margin-bottom:5px}
+  .recovered .rv{font-size:30px;font-weight:800;color:var(--green);letter-spacing:-1px;font-variant-numeric:tabular-nums}
+  .recovered .rs{font-size:11.5px;color:var(--muted);margin-top:5px}
+
+  /* Router */
+  .samples{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+  .console-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .live{font-size:11px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .live.on{color:var(--green)}
+  .live .d{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+  .live.on .d{background:var(--green);animation:pulse 1.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,201,138,.5)}70%{box-shadow:0 0 0 7px rgba(34,201,138,0)}100%{box-shadow:0 0 0 0 rgba(34,201,138,0)}}
+  .log{display:flex;flex-direction:column;gap:9px}
+  .log-item{display:flex;gap:11px;align-items:flex-start;opacity:0;transform:translateX(-8px);transition:.4s}
+  .log-item.show{opacity:1;transform:none}
+  .log-ico{flex:0 0 30px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(232,185,58,.12);border:1px solid rgba(232,185,58,.28)}
+  .log-ico svg{width:15px;height:15px;stroke:var(--brand)}
+  .log-ico.done{background:rgba(34,201,138,.12);border-color:rgba(34,201,138,.3)}
+  .log-ico.done svg{stroke:var(--green)}
+  .log-body .lt{font-size:13px;font-weight:600}
+  .log-body .ls{font-size:11.5px;color:var(--muted)}
+  .spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+  .score-wrap{display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+  .score-wrap.show{display:block;animation:fade .5s}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .score-top{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+  .gauge{position:relative;width:96px;height:96px;flex:0 0 96px}
+  .gauge svg{transform:rotate(-90deg)}
+  .gauge .num{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+  .grade-pill{display:inline-block;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:7px}
+  .verdict{font-size:12.5px;color:var(--muted)}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  .tag{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;opacity:0;transform:scale(.8);transition:.3s}
+  .tag.show{opacity:1;transform:none}
+  .tag.blue{color:#f0cf85;background:rgba(232,185,58,.12);border:1px solid rgba(232,185,58,.3)}
+  .tag.green{color:#7fe9c0;background:rgba(34,201,138,.12);border:1px solid rgba(34,201,138,.3)}
+  .tag.amber{color:#ffce87;background:rgba(255,178,62,.12);border:1px solid rgba(255,178,62,.3)}
+  .tag.red{color:#ff9aa4;background:rgba(255,93,108,.12);border:1px solid rgba(255,93,108,.3)}
+  .route{background:#100f0c;border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;align-items:center;gap:12px;opacity:0;transform:translateY(8px);transition:.4s}
+  .route.show{opacity:1;transform:none}
+  .avatar{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;flex:0 0 42px}
+  .route .rl{font-size:11px;color:var(--muted)} .route .rn{font-size:15px;font-weight:800} .route .rd{font-size:11.5px;color:var(--muted)}
+  .sla{font-size:10.5px;font-weight:700;padding:5px 10px;border-radius:999px;color:var(--green);background:rgba(34,201,138,.12);border:1px solid rgba(34,201,138,.3);text-align:center}
+  .actions{margin-top:14px;list-style:none}
+  .actions li{margin:5px 0;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);opacity:0;transform:translateX(-6px);transition:.3s}
+  .actions li.show{opacity:1;transform:none}
+  .actions svg{width:13px;height:13px;stroke:var(--green);flex:0 0 13px}
+  .board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+  @media (max-width:700px){.board{grid-template-columns:1fr 1fr}}
+  .col{background:#141310;border:1px solid var(--border);border-radius:12px;padding:11px;min-height:90px}
+  .col-head{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:700;margin-bottom:9px;color:#dcd4c2}
+  .col-head .cnt{font-size:10.5px;color:var(--muted);background:#100f0c;border:1px solid var(--border);padding:1px 7px;border-radius:999px}
+  .dot-s{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px}
+  .lead-card{background:#100f0c;border:1px solid var(--border);border-radius:9px;padding:9px 10px;margin-bottom:7px;font-size:12px;animation:pop .35s}
+  @keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+  .lead-card .lcn{font-weight:700;font-size:12.5px} .lead-card .lcm{color:var(--muted);font-size:11px;margin-top:2px}
+  .lead-card .lcs{float:right;font-weight:800;font-size:12px}
+
+  /* About / Contact */
+  .about-hero{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+  .about-av{width:74px;height:74px;border-radius:20px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;font-size:30px;font-weight:800;color:#1c1708;flex:0 0 74px}
+  .about-hero .nm{font-size:20px;font-weight:800}
+  .about-hero .rl{font-size:13px;color:var(--brand);font-weight:600}
+  .about-bio{font-size:13.5px;color:#cfc7b4;line-height:1.65;margin-bottom:18px}
+  .stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+  .chip{font-size:12px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(232,185,58,.12);border:1px solid rgba(232,185,58,.3);color:#f0cf85}
+  .about-list{list-style:none;margin-top:6px}
+  .about-list li{display:flex;align-items:center;gap:10px;font-size:13px;color:#cfc7b4;padding:7px 0}
+  .about-list svg{width:16px;height:16px;stroke:var(--green);flex:0 0 16px}
+  .contact-next{list-style:none;margin:16px 0}
+  .contact-next li{display:flex;gap:11px;align-items:flex-start;padding:9px 0;font-size:13px;color:#cfc7b4}
+  .contact-next .n{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:rgba(232,185,58,.15);border:1px solid rgba(232,185,58,.35);display:grid;place-items:center;font-size:12px;font-weight:800;color:#f0cf85}
+
+  /* Terminal */
+  .terminal{background:#0a0906;border:1px solid var(--border);border-radius:12px;padding:16px;font-family:'SF Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.75;min-height:280px;color:#cfc7b4}
+  .terminal .prompt{color:var(--green)} .terminal .cmd{color:#f4efe3} .terminal .out{color:#9c968a} .terminal .ok{color:var(--green)} .terminal .hi{color:var(--brand)} .terminal .warn{color:var(--amber)}
+  .cursor{display:inline-block;width:8px;height:15px;background:var(--brand);vertical-align:middle;animation:blink 1s step-end infinite}
+  .terminal .in-line{display:flex;align-items:center}
+  .terminal .term-input{flex:1;min-width:40px;margin-left:6px;background:transparent;border:0;outline:0;padding:0;
+    font:inherit;color:#f4efe3;caret-color:var(--green)}
+
+  /* ---------- AI ASSISTANT (chat) ---------- */
+  .chat{display:flex;flex-direction:column;height:100%}
+  .chat-head{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:8px}
+  .chat-ava{width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;font-size:20px}
+  .chat-name{font-weight:800;font-size:14px}
+  .chat-status{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .cdot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 1.6s infinite}
+  .msgs{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:6px 2px}
+  .msg{display:flex;max-width:86%}
+  .msg.user{align-self:flex-end}
+  .msg.bot{align-self:flex-start}
+  .bubble{padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.55}
+  .msg.bot .bubble{background:var(--card-2);border:1px solid var(--border);border-top-left-radius:4px;color:var(--text)}
+  .msg.user .bubble{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#1c1708;font-weight:600;border-top-right-radius:4px}
+  .bubble b{font-weight:800}
+  .chat-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+  .chat-act{font-size:12px;font-weight:700;padding:6px 11px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--brand);cursor:pointer;transition:.15s}
+  .chat-act:hover{border-color:var(--brand);background:rgba(232,185,58,.1)}
+  .chat-act.book{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#1c1708;border-color:transparent}
+  .typing{display:flex;gap:4px;padding:3px 1px}
+  .typing span{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:tping 1s infinite}
+  .typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+  @keyframes tping{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+  .chat-suggest{display:flex;flex-wrap:wrap;gap:7px;padding:9px 2px 8px}
+  .sug{font-size:11.5px;padding:6px 10px;border-radius:16px;border:1px solid var(--border);background:var(--card-2);color:var(--muted);cursor:pointer;transition:.15s}
+  .sug:hover{border-color:var(--brand);color:var(--brand)}
+  .chat-input-row{display:flex;gap:8px;padding-top:9px;border-top:1px solid var(--border)}
+  .chat-input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:10px 15px;color:var(--text);font-size:13px;outline:none;font-family:inherit}
+  .chat-input:focus{border-color:var(--brand)}
+  .chat-send{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#1c1708;font-size:15px;cursor:pointer;display:grid;place-items:center}
+  .chat-send:hover{filter:brightness(1.08)}
+
+  /* ---------- WORKFLOW BUILDER ---------- */
+  .wf{display:flex;flex-direction:column;height:100%}
+  .wf-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .wf-tab{font-size:12px;font-weight:700;padding:7px 13px;border-radius:20px;border:1px solid var(--border);background:var(--card-2);color:var(--muted);cursor:pointer;transition:.15s}
+  .wf-tab:hover{border-color:var(--brand);color:var(--brand)}
+  .wf-tab.active{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#1c1708;border-color:transparent}
+  .wf-canvas{flex:1;min-height:0;overflow-y:auto;padding:8px 2px}
+  .wf-flow{display:flex;flex-direction:column;align-items:center}
+  .wf-node{width:100%;max-width:430px;background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:11px 13px;display:flex;gap:11px;align-items:flex-start;transition:.25s}
+  .wf-node.active{border-color:var(--brand);box-shadow:0 0 0 2px rgba(232,185,58,.28);transform:translateY(-1px)}
+  .wf-node.done{border-color:rgba(34,201,138,.35)}
+  .wf-ico{width:38px;height:38px;flex:0 0 38px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:var(--card);border:1px solid var(--border)}
+  .wf-ico.t-trigger,.wf-ico.t-goal{color:var(--green);border-color:rgba(34,201,138,.4)}
+  .wf-ico.t-action{color:var(--brand);border-color:rgba(232,185,58,.4)}
+  .wf-ico.t-delay{color:var(--amber);border-color:rgba(255,178,62,.4)}
+  .wf-ico.t-condition{color:#7aa6d6;border-color:rgba(122,166,214,.4)}
+  .wf-body{flex:1;min-width:0}
+  .wf-row{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+  .wf-title{font-weight:700;font-size:13px}
+  .wf-desc{font-size:12px;color:var(--muted);line-height:1.5}
+  .wf-note{font-size:11px;color:#7aa6d6;margin-top:5px}
+  .wf-tag{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:2px 7px;border-radius:10px}
+  .wf-tag.t-trigger,.wf-tag.t-goal{color:var(--green);background:rgba(34,201,138,.12)}
+  .wf-tag.t-action{color:var(--brand);background:rgba(232,185,58,.12)}
+  .wf-tag.t-delay{color:var(--amber);background:rgba(255,178,62,.12)}
+  .wf-tag.t-condition{color:#7aa6d6;background:rgba(122,166,214,.14)}
+  .wf-check{width:20px;height:20px;flex:0 0 20px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;font-size:11px;color:var(--green);align-self:center}
+  .wf-node.done .wf-check{border-color:var(--green);background:rgba(34,201,138,.14)}
+  .wf-conn{width:2px;height:26px;background:var(--border);position:relative;margin:2px 0}
+  .wf-conn span{position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 8px var(--brand);opacity:0}
+  .wf-conn.run span{animation:wfflow .5s linear}
+  .wf-conn.done{background:linear-gradient(var(--brand),var(--brand-2))}
+  @keyframes wfflow{0%{opacity:1;top:-4px}100%{opacity:1;top:22px}}
+  .wf-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--border)}
+  .wf-status{font-size:12px;color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .wf-status.done{color:var(--green);font-weight:700}
+  .wf-book{font-size:12px;font-weight:700;padding:9px 13px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--brand);cursor:pointer;transition:.15s}
+  .wf-book:hover{border-color:var(--brand);background:rgba(232,185,58,.1)}
+
+  /* ---------- LEAD CAPTURE ---------- */
+  .lc{display:flex;flex-direction:column;height:100%}
+  .lc-stat{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px;margin-bottom:10px;min-height:14px}
+  .lc-stat b{color:var(--brand)}
+  .lc-scroll{flex:1;min-height:0;overflow-y:auto;padding-right:2px}
+  .lc-field{margin-bottom:12px}
+  .lc-field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}
+  .lc-field label .req{color:var(--brand)}
+  .lc-input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--text);font-size:13px;font-family:inherit;outline:none;transition:.15s}
+  .lc-input:focus{border-color:var(--brand)}
+  .lc-input.err{border-color:var(--red)}
+  textarea.lc-input{resize:vertical;min-height:62px}
+  select.lc-input{cursor:pointer}
+  .lc-row{display:flex;gap:10px}
+  .lc-row .lc-field{flex:1;min-width:0}
+  .lc-hint{font-size:11px;color:var(--muted);margin-top:10px;text-align:center;line-height:1.5}
+  .lc-hint a{color:var(--brand);text-decoration:none}
+  .lc-done{text-align:center;padding:18px 6px}
+  .lc-done .ic{font-size:46px;margin-bottom:8px}
+  .lc-done h2{font-size:19px;margin-bottom:6px}
+  .lc-done>p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px}
+  .lc-next{text-align:left;max-width:330px;margin:0 auto 18px;padding:0}
+  .lc-next li{font-size:12.5px;color:var(--text);margin-bottom:9px;list-style:none;display:flex;gap:9px;line-height:1.5}
+  .lc-next li .n{width:20px;height:20px;flex:0 0 20px;border-radius:50%;background:rgba(232,185,58,.15);color:var(--brand);display:grid;place-items:center;font-size:11px;font-weight:800}
+  .lc-again{background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline;margin-top:12px}
+  .lc-again:hover{color:var(--brand)}
+  @keyframes blink{50%{opacity:0}}
+
+  /* ---------- SERVICES & PRICING ---------- */
+  .pk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+  .pk-card{position:relative;background:#141310;border:1px solid var(--border);border-radius:14px;padding:20px 16px 16px;display:flex;flex-direction:column;transition:.15s}
+  .pk-card:hover{transform:translateY(-3px);border-color:rgba(232,185,58,.45)}
+  .pk-card.pop{border-color:rgba(232,185,58,.55);box-shadow:0 0 0 1px rgba(232,185,58,.3),0 14px 40px rgba(0,0,0,.4)}
+  .pk-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:3px 11px;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#1c1708;white-space:nowrap}
+  .pk-ico{font-size:24px;margin-bottom:8px}
+  .pk-name{font-size:15px;font-weight:800}
+  .pk-tag{font-size:11.5px;color:var(--muted);margin:2px 0 12px}
+  .pk-price{font-size:26px;font-weight:800;letter-spacing:-.5px;color:var(--brand)}
+  .pk-per{font-size:11px;color:var(--muted);margin-bottom:12px}
+  .pk-feats{list-style:none;margin:0 0 14px;flex:1}
+  .pk-feats li{display:flex;gap:8px;font-size:12.5px;color:#cfc7b4;padding:4px 0;line-height:1.45}
+  .pk-feats li::before{content:"✓";color:var(--green);font-weight:800}
+
+  /* ---------- RESULTS ---------- */
+  .rs-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:640px){.rs-grid{grid-template-columns:1fr}}
+  .rs-card{background:#141310;border:1px solid var(--border);border-radius:13px;padding:15px}
+  .rs-ind{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px;margin-bottom:8px}
+  .rs-big{font-size:26px;font-weight:800;letter-spacing:-.5px;color:var(--green)}
+  .rs-what{font-size:12.5px;color:#cfc7b4;line-height:1.55;margin-top:5px}
+  .rs-bars{margin-top:12px}
+
+  /* Dashboard */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  @media (max-width:640px){.kpis{grid-template-columns:1fr 1fr}}
+  .kpi{background:#141310;border:1px solid var(--border);border-radius:13px;padding:15px}
+  .kpi .kl{font-size:11.5px;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+  .kpi .kv{font-size:25px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;color:var(--brand)}
+  .kpi .kd{font-size:11px;margin-top:5px;font-weight:600}
+  .kpi .kd.up{color:var(--green)} .kpi .kd.down{color:var(--red)}
+  .dash-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,rgba(232,185,58,.14),rgba(198,146,32,.08));border:1px solid rgba(198,146,32,.3);border-radius:14px;padding:16px 18px;margin-top:4px}
+  .dash-cta .dt{font-size:14.5px;font-weight:800} .dash-cta .ds{font-size:12px;color:var(--muted);margin-top:2px}
+  .mini-apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+  .mini-app{background:#141310;border:1px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:.15s}
+  .mini-app:hover{border-color:var(--brand);transform:translateY(-2px)}
+  .mini-app .mi{font-size:22px;margin-bottom:8px} .mini-app .mt{font-size:13px;font-weight:700} .mini-app .md{font-size:11.5px;color:var(--muted);margin-top:3px}
+
+  /* mobile fallback */
+  @media (max-width:760px){
+    #sidebar{position:static;top:auto;left:auto;bottom:auto;width:auto;flex-direction:row;align-items:center;
+      margin:0;padding:8px 10px;gap:8px;border:none;border-bottom:1px solid var(--border);border-radius:0;box-shadow:none;backdrop-filter:none}
+    .sb-brand{border:none;margin:0;padding:0 4px 0 0;flex:0 0 auto}
+    .sb-brand-txt,.sb-label,.sb-foot{display:none}
+    #sbNav{flex-direction:row;gap:6px;overflow-x:auto;flex:1}
+    #sbNav::-webkit-scrollbar{display:none}
+    .sb-item{flex:0 0 auto;padding:7px}
+    .sb-item .sb-lbl{display:none}
+    .sb-item.active::before{display:none}
+    .window{border-radius:0}
+    #startMenu{left:0;right:0;bottom:var(--taskbar);width:auto;border-radius:16px 16px 0 0;max-height:70vh;overflow:auto}
+    .sm-apps{grid-template-columns:1fr}
+    .tb-app .lbl{display:none}
+    .watermark{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- BOOT -->
+<div id="boot">
+  <div class="boot-logo">⚡ <span class="z">AutomationOS</span></div>
+  <div class="boot-bar"><div class="boot-fill"></div></div>
+  <div class="boot-tag">welcome — let's automate your business.</div>
+  <button class="boot-skip" id="bootSkip">Skip →</button>
+</div>
+
+<!-- DESKTOP -->
+<div id="desktop">
+  <aside id="sidebar">
+    <div class="sb-brand">
+      <div class="sb-logo" id="sbLogo">AI</div>
+      <div class="sb-brand-txt">
+        <div class="sb-name" id="sbName">Artemio Inojales</div>
+        <div class="sb-role" id="sbRole">CRM &amp; Automation Specialist</div>
+      </div>
+    </div>
+    <div class="sb-label">MENU</div>
+    <nav id="sbNav"></nav>
+    <div class="sb-foot"><div class="sb-cta" id="sbBook">📅 Book a call</div></div>
+  </aside>
+</div>
+
+<!-- TASKBAR -->
+<div id="taskbar">
+  <button id="startBtn"><span class="logo">⊞</span> Start</button>
+  <div class="tb-apps" id="tbApps"></div>
+  <div id="tray">
+    <div id="clock"><div class="t" id="clockT">--:--</div><div class="d" id="clockD">—</div></div>
+  </div>
+</div>
+
+<!-- START MENU -->
+<div id="startMenu">
+  <div class="sm-profile">
+    <div class="sm-avatar" id="smAvatar">A</div>
+    <div><div class="nm" id="smName">Artemio Inojales</div><div class="rl" id="smRole">CRM &amp; Automation Specialist</div></div>
+  </div>
+  <input class="sm-search" id="smSearch" placeholder="Search apps…" />
+  <div class="sm-apps" id="smApps"></div>
+  <div class="sm-cta" id="smBook">📅 Book a free automation audit</div>
+  <div class="sm-power">
+    <button id="smRestart">🔄 Restart (replay intro)</button>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div id="toasts"></div>
+
+<script>
+/* ============================ CONFIG (edit these) ============================ */
+const CONFIG = {
+  name:  "Art Inojales",
+  role:  "CRM & Automation Specialist",
+  email: "artemioinojales141524@gmail.com",
+  photo: "profile.jpg",           // your headshot in the automation-os folder; falls back to "AI" initials if missing
+  website: "https://artthevaspecialist.space/",  // your portfolio site (opens in a new tab)
+  bookingUrl: "https://calendar.app.google/3mwqEknQYKdgihon9",  // Google Calendar appointment booking page (empty = falls back to email)
+  ghlUrl: "#",                    // optional deep-link to your GoHighLevel work (falls back to website)
+  n8nUrl: "#",                    // optional deep-link to your n8n work (falls back to website)
+  prices: { starter:"$497", growth:"$1,250", scale:"Custom" } // shown in Services & Pricing — swap in your real rates
+};
+const mailto = (subject) => `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}`;
+const bookHref = CONFIG.bookingUrl || mailto("I want to automate my business");
+// Link helpers: external (http) links open in a new tab; mailto/anchors stay in-app
+const isExternal = (u) => /^https?:/i.test(u || "");
+const extAttr = (u) => isExternal(u) ? ' target="_blank" rel="noopener noreferrer"' : '';
+const openHref = (u) => { if(isExternal(u)) window.open(u, "_blank", "noopener"); else location.href = u; };
+const ghlHref = (CONFIG.ghlUrl && CONFIG.ghlUrl !== "#") ? CONFIG.ghlUrl : CONFIG.website;
+const n8nHref = (CONFIG.n8nUrl && CONFIG.n8nUrl !== "#") ? CONFIG.n8nUrl : CONFIG.website;
+const initials = CONFIG.name.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+// Photo avatar with graceful fallback to the "AI" initials if the image is missing
+const avatarHTML = () => CONFIG.photo
+  ? `<img src="${CONFIG.photo}" alt="${CONFIG.name}" onerror="this.replaceWith(document.createTextNode('${initials}'))">`
+  : initials;
+const SIDEBAR_W = 238;
+
+/* ============================ HELPERS ============================ */
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const money = n => "$" + Math.round(n).toLocaleString();
+const isMobile = () => window.matchMedia("(max-width:760px)").matches;
+
+function animateCount(el, to, {prefix="",suffix="",dur=900,dp=0}={}){
+  const from = parseFloat(el.dataset.cur||0), t0=performance.now();
+  (function tick(now){
+    const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3), v=from+(to-from)*e;
+    el.textContent = prefix + (dp? v.toFixed(dp): Math.round(v)).toLocaleString() + suffix;
+    if(p<1) requestAnimationFrame(tick); else el.dataset.cur=to;
+  })(t0);
+}
+
+/* ============================ TOASTS ============================ */
+function showToast(icon, title, msg, ttl=4200){
+  const box=document.getElementById("toasts");
+  const t=document.createElement("div"); t.className="toast";
+  t.innerHTML=`<div class="ti">${icon}</div><div><div class="tt">${title}</div><div class="ts">${msg}</div></div>`;
+  box.appendChild(t);
+  setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),300);}, ttl);
+}
+
+/* ============================ WINDOW MANAGER ============================ */
+const WM = {
+  z: 100, open: {}, cascade: 0,
+  focus(id){
+    const w=this.open[id]; if(!w) return;
+    Object.values(this.open).forEach(o=>o.el.classList.remove("focused"));
+    w.el.classList.add("focused"); w.el.style.zIndex=++this.z;
+    document.querySelectorAll(".tb-app").forEach(b=>b.classList.toggle("active", b.dataset.id===id));
+    document.querySelectorAll(".sb-item").forEach(b=>b.classList.toggle("active", b.dataset.id===id));
+    if(w.min){ w.el.style.display="flex"; w.min=false; }
+  },
+  toggleFromTaskbar(id){
+    const w=this.open[id]; if(!w) return;
+    const focused = w.el.classList.contains("focused") && w.el.style.display!=="none";
+    if(w.min){ this.focus(id); }
+    else if(focused){ w.el.style.display="none"; w.min=true; w.el.classList.remove("focused"); document.querySelector(`.tb-app[data-id="${id}"]`)?.classList.remove("active"); }
+    else { this.focus(id); }
+  },
+  launch(id){
+    if(this.open[id]){ this.focus(id); return; }
+    const app=APPS[id];
+    const el=document.createElement("div"); el.className="window"; el.dataset.id=id;
+    const w=app.width||640, h=app.height||460;
+    el.style.width=w+"px"; el.style.height=h+"px";
+    if(isMobile()){ el.classList.add("maximized"); el.style.cssText+=";top:0;left:0;width:100%;height:100%;border-radius:0;"; }
+    else {
+      const dt=document.getElementById("desktop");
+      const areaL=SIDEBAR_W, areaW=dt.clientWidth-areaL;
+      const off=(this.cascade%6)*26;
+      el.style.left=(areaL+Math.max(8,(areaW-w)/2)+off)+"px";
+      el.style.top=Math.max(8,(dt.clientHeight-h)/2+off-30)+"px";
+      this.cascade++;
+    }
+    el.innerHTML=`
+      <div class="titlebar">
+        <div class="tb-title"><span class="tb-ico">${app.icon}</span> ${app.title}</div>
+        <div class="tb-controls">
+          <button class="tb-btn min" title="Minimize">–</button>
+          <button class="tb-btn max" title="Maximize">▢</button>
+          <button class="tb-btn close" title="Close">✕</button>
+        </div>
+      </div>
+      <div class="win-content"></div>`;
+    el.querySelector(".win-content").innerHTML = app.render();
+    document.getElementById("desktop").appendChild(el);
+    this.open[id]={el, min:false, prev:null};
+
+    // controls
+    el.querySelector(".close").addEventListener("click",()=>this.close(id));
+    el.querySelector(".min").addEventListener("click",()=>this.toggleFromTaskbar(id));
+    el.querySelector(".max").addEventListener("click",()=>this.toggleMax(id));
+    el.addEventListener("mousedown",()=>this.focus(id));
+    this.makeDraggable(el);
+
+    // taskbar button
+    const btn=document.createElement("button"); btn.className="tb-app"; btn.dataset.id=id;
+    btn.innerHTML=`<span class="ic">${app.icon}</span><span class="lbl">${app.title}</span>`;
+    btn.addEventListener("click",()=>this.toggleFromTaskbar(id));
+    document.getElementById("tbApps").appendChild(btn);
+
+    this.focus(id);
+    // CRM Dashboard opens maximized (fills the work area, sidebar stays visible)
+    if(id==="dashboard" && !isMobile() && !el.classList.contains("maximized")) this.toggleMax(id);
+    if(app.init) app.init(el.querySelector(".win-content"));
+  },
+  toggleMax(id){
+    const w=this.open[id]; const el=w.el;
+    if(el.classList.contains("maximized")){
+      el.classList.remove("maximized");
+      if(w.prev){ el.style.cssText=w.prev; }
+    } else {
+      w.prev=el.style.cssText;
+      el.classList.add("maximized");
+      if(isMobile()) el.style.cssText+=";top:0;left:0;width:100%;height:100%;border-radius:0;";
+      else el.style.cssText+=`;top:8px;left:${SIDEBAR_W}px;width:calc(100% - ${SIDEBAR_W+8}px);height:calc(100% - 16px);border-radius:14px;`;
+    }
+  },
+  close(id){
+    const w=this.open[id]; if(!w) return;
+    w.el.classList.add("closing");
+    setTimeout(()=>w.el.remove(),150);
+    document.querySelector(`.tb-app[data-id="${id}"]`)?.remove();
+    document.querySelector(`.sb-item[data-id="${id}"]`)?.classList.remove("active");
+    delete this.open[id];
+  },
+  makeDraggable(el){
+    const bar=el.querySelector(".titlebar");
+    bar.addEventListener("dblclick",(e)=>{ if(!e.target.closest(".tb-btn") && !isMobile()) this.toggleMax(el.dataset.id); });
+    bar.addEventListener("pointerdown",(e)=>{
+      if(isMobile()||el.classList.contains("maximized")) return;
+      if(e.target.closest(".tb-btn")) return;
+      const sx=e.clientX, sy=e.clientY, ox=el.offsetLeft, oy=el.offsetTop;
+      const move=(ev)=>{
+        el.style.left=Math.max(0,ox+ev.clientX-sx)+"px";
+        el.style.top=Math.max(0,oy+ev.clientY-sy)+"px";
+      };
+      const up=()=>{document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",up);};
+      document.addEventListener("pointermove",move);
+      document.addEventListener("pointerup",up);
+    });
+  }
+};
+
+/* ============================ APPS ============================ */
+const APPS = {
+
+  /* ---------- CRM DASHBOARD ---------- */
+  dashboard:{
+    title:"CRM Dashboard", icon:"📊", width:740, height:500,
+    render(){ return `
+      <div class="app-head"><h1>Welcome back 👋 <span class="sample-tag">Sample data</span></h1><p>Illustrative figures showing what smart automation does for a growing business.</p></div>
+      <div class="kpis">
+        <div class="kpi"><div class="kl">🎯 Leads this month</div><div class="kv" id="k1">0</div><div class="kd up" id="k1d">▲ 0%</div></div>
+        <div class="kpi"><div class="kl">⚡ Avg response time</div><div class="kv" id="k2">0</div><div class="kd up">▲ 98% faster</div></div>
+        <div class="kpi"><div class="kl">💰 Pipeline value</div><div class="kv" id="k3">0</div><div class="kd up" id="k3d">▲ 0%</div></div>
+        <div class="kpi"><div class="kl">✅ Deals recovered</div><div class="kv" id="k4">0</div><div class="kd up">▲ vs. manual</div></div>
+      </div>
+      <div class="dash-cta">
+        <div><div class="dt">These numbers aren't luck — they're systems.</div><div class="ds">Explore the tools below, then let's build yours.</div></div>
+        <a class="btn" href="${bookHref}"${extAttr(bookHref)}>📅 Book a free audit</a>
+      </div>
+      <div class="mini-apps">
+        <div class="mini-app" data-open="assistant"><div class="mi">🤖</div><div class="mt">AI Assistant</div><div class="md">Ask what I can automate</div></div>
+        <div class="mini-app" data-open="autodash"><div class="mi">📈</div><div class="mt">Auto Dashboard</div><div class="md">Turn a spreadsheet into charts</div></div>
+        <div class="mini-app" data-open="roi"><div class="mi">⚡</div><div class="mt">Speed-to-Lead ROI</div><div class="md">See revenue you're losing</div></div>
+        <div class="mini-app" data-open="router"><div class="mi">🔀</div><div class="mt">Smart Lead Router</div><div class="md">Score &amp; route leads live</div></div>
+        <div class="mini-app" data-open="workflow"><div class="mi">🧩</div><div class="mt">Workflow Builder</div><div class="md">Watch an automation run</div></div>
+        <div class="mini-app" data-open="services"><div class="mi">💼</div><div class="mt">Services &amp; Pricing</div><div class="md">Packages that fit your stage</div></div>
+        <div class="mini-app" data-open="results"><div class="mi">🏆</div><div class="mt">Results</div><div class="md">Before → after outcomes</div></div>
+        <div class="mini-app" data-open="capture"><div class="mi">📝</div><div class="mt">Get Started</div><div class="md">Send me your details</div></div>
+        <div class="mini-app" data-open="terminal"><div class="mi">▶_</div><div class="mt">Automation Terminal</div><div class="md">Watch a deploy run</div></div>
+      </div>`;
+    },
+    init(root){
+      animateCount(root.querySelector("#k1"),1284,{});
+      animateCount(root.querySelector("#k1d"),42,{prefix:"▲ ",suffix:"%"});
+      root.querySelector("#k2").textContent="47s";
+      animateCount(root.querySelector("#k3"),348000,{prefix:"$"});
+      animateCount(root.querySelector("#k3d"),63,{prefix:"▲ ",suffix:"%"});
+      animateCount(root.querySelector("#k4"),96,{});
+      root.querySelectorAll("[data-open]").forEach(m=>m.addEventListener("click",()=>WM.launch(m.dataset.open)));
+    }
+  },
+
+  /* ---------- AUTO DASHBOARD (embedded app) ---------- */
+  autodash:{
+    title:"Auto Dashboard", icon:"📈", width:960, height:640,
+    render(){ return `<iframe class="app-frame" src="auto-dashboard/index.html" title="MidasBoard — Auto Dashboard Generator" loading="lazy"></iframe>`; }
+  },
+
+  /* ---------- SPEED-TO-LEAD ROI ---------- */
+  roi:{
+    title:"Speed-to-Lead ROI", icon:"⚡", width:780, height:580,
+    render(){ return `
+      <div class="app-head"><h1>Speed-to-Lead ROI Calculator</h1><p>Move the sliders — see the revenue slipping through your pipeline right now.</p></div>
+      <div class="grid2">
+        <div class="panel">
+          <h3>Your numbers</h3><div class="hint">Estimates are fine — it updates live.</div>
+          <div class="field"><div class="lbl-row"><label>New leads / month</label><span class="val" id="roiLeadsV">150</span></div>
+            <input type="range" id="roiLeads" min="10" max="1000" step="10" value="150"></div>
+          <div class="two" style="margin-bottom:15px">
+            <div><label>Avg. deal value</label><input type="number" id="roiDeal" value="1200" min="10" step="50"></div>
+            <div><label>Close rate</label><select id="roiClose">
+              <option value="0.10">10%</option><option value="0.15">15%</option>
+              <option value="0.20" selected>20%</option><option value="0.25">25%</option>
+              <option value="0.30">30%</option><option value="0.40">40%</option></select></div>
+          </div>
+          <div class="field"><div class="lbl-row"><label>Current avg. response time</label><span class="val" id="roiTimeV">3 hours</span></div>
+            <input type="range" id="roiTime" min="0" max="10" step="1" value="6">
+            <div class="scale"><span>Instant</span><span>1h</span><span>1 day</span><span>3d+</span></div></div>
+          <div class="field"><div class="lbl-row"><label>Leads lost to faster competitors</label><span class="val" id="roiStealV">50%</span></div>
+            <input type="range" id="roiSteal" min="20" max="80" step="5" value="50">
+            <div class="scale"><span>Low churn</span><span>High churn</span></div></div>
+        </div>
+        <div class="panel">
+          <span class="badge-loss">REVENUE LEAK</span>
+          <div class="big-loss" id="roiLoss">$0</div>
+          <div class="big-loss-lbl">lost every month to slow lead response</div>
+          <div class="metrics">
+            <div class="metric bad"><div class="ml">📉 Deals lost / mo</div><div class="mv" id="roiDealsLost">0</div></div>
+            <div class="metric good"><div class="ml">📈 Recoverable / mo</div><div class="mv" id="roiDealsGain">0</div></div>
+          </div>
+          <div class="cmp">
+            <div class="row"><div class="rt"><span>Now — manual follow-up</span><span id="roiNow">$0</span></div><div class="track"><div class="fill now" id="roiBarNow"></div></div></div>
+            <div class="row"><div class="rt"><span>With automated instant follow-up</span><span id="roiAuto">$0</span></div><div class="track"><div class="fill auto" id="roiBarAuto"></div></div></div>
+          </div>
+          <div class="recovered"><div class="rl">💰 REVENUE YOU COULD RECOVER</div><div class="rv" id="roiRec">$0 / yr</div><div class="rs" id="roiRecSub">with a 60-second automated response system</div></div>
+          <a class="btn full" style="margin-top:14px" href="${bookHref}"${extAttr(bookHref)}>Fix this leak → book a call</a>
+        </div>
+      </div>`;
+    },
+    init(root){
+      const $=s=>root.querySelector(s);
+      const timeMap=[
+        {label:"Instant (< 1 min)",factor:1.00},{label:"~5 minutes",factor:0.92},
+        {label:"~30 minutes",factor:0.78},{label:"1 hour",factor:0.62},
+        {label:"2 hours",factor:0.50},{label:"3 hours",factor:0.42},
+        {label:"5 hours",factor:0.34},{label:"Same day",factor:0.27},
+        {label:"Next day",factor:0.20},{label:"2 days",factor:0.14},{label:"3+ days",factor:0.10}];
+      function anim(el,to,pre="$",suf=""){
+        const from=parseFloat(el.dataset.cur||0),t0=performance.now();
+        (function tick(now){const p=Math.min(1,(now-t0)/600),e=1-Math.pow(1-p,3),v=from+(to-from)*e;
+          el.textContent=pre+Math.round(v).toLocaleString()+suf;if(p<1)requestAnimationFrame(tick);else el.dataset.cur=to;})(t0);
+      }
+      function calc(){
+        const leads=+$("#roiLeads").value, deal=+$("#roiDeal").value, close=+$("#roiClose").value,
+              t=timeMap[+$("#roiTime").value], steal=+$("#roiSteal").value/100;
+        $("#roiLeadsV").textContent=leads; $("#roiTimeV").textContent=t.label; $("#roiStealV").textContent=Math.round(steal*100)+"%";
+        const bestConv=leads*close, bestRev=bestConv*deal;
+        const curFactor=t.factor*(1-steal*(1-t.factor)*0.6);
+        const curConv=bestConv*curFactor, curRev=curConv*deal;
+        const autoConv=bestConv*0.92, autoRev=autoConv*deal;
+        const loss=Math.max(0,bestRev-curRev), rec=Math.max(0,autoRev-curRev);
+        anim($("#roiLoss"),loss);
+        $("#roiDealsLost").textContent=Math.max(0,bestConv-curConv).toFixed(1);
+        $("#roiDealsGain").textContent="+"+Math.max(0,autoConv-curConv).toFixed(1);
+        anim($("#roiNow"),curRev); anim($("#roiAuto"),autoRev);
+        anim($("#roiRec"),rec*12,"$"," / yr");
+        $("#roiRecSub").textContent=money(rec)+"/mo recovered with a 60-second response system";
+        const max=Math.max(bestRev,autoRev,1);
+        $("#roiBarNow").style.width=(curRev/max*100)+"%"; $("#roiBarAuto").style.width=(autoRev/max*100)+"%";
+      }
+      ["roiLeads","roiDeal","roiClose","roiTime","roiSteal"].forEach(id=>$("#"+id).addEventListener("input",calc));
+      calc();
+    }
+  },
+
+  /* ---------- SMART LEAD ROUTER ---------- */
+  router:{
+    title:"Smart Lead Router", icon:"🔀", width:880, height:620,
+    render(){ return `
+      <div class="app-head"><h1>Smart Lead Qualifier &amp; Router</h1><p>Submit a lead — watch it get scored, tagged, routed &amp; followed-up in real time.</p></div>
+      <div class="grid2">
+        <div class="panel">
+          <h3>New inquiry</h3><div class="hint">Fill it in — or load a sample.</div>
+          <div class="samples">
+            <button class="btn mini" data-sample="hot">🔥 Hot lead</button>
+            <button class="btn mini" data-sample="warm">🌤 Warm lead</button>
+            <button class="btn mini" data-sample="cold">❄️ Cold lead</button>
+          </div>
+          <div class="field"><label>Full name</label><input type="text" id="lrName" placeholder="e.g. Jordan Michaels"></div>
+          <div class="two" style="margin-bottom:12px">
+            <div><label>Company size</label><select id="lrSize"><option value="1">Solo</option><option value="2" selected>2–10</option><option value="3">11–50</option><option value="4">51–200</option><option value="5">200+</option></select></div>
+            <div><label>Budget</label><select id="lrBudget"><option value="1">Under $500</option><option value="2" selected>$500–2k</option><option value="3">$2k–10k</option><option value="4">$10k+</option></select></div>
+          </div>
+          <div class="two" style="margin-bottom:12px">
+            <div><label>Timeline</label><select id="lrTime"><option value="4">ASAP</option><option value="3" selected>This month</option><option value="2">This quarter</option><option value="1">Researching</option></select></div>
+            <div><label>Source</label><select id="lrSource"><option value="4">Referral</option><option value="3" selected>Paid ad</option><option value="2">Organic</option><option value="1">Cold list</option></select></div>
+          </div>
+          <div class="field"><label>What do they need?</label><textarea id="lrMsg" placeholder="e.g. Losing deals to slow response — need CRM + automated follow-up ASAP."></textarea></div>
+          <button class="btn full" id="lrRun">⚡ Qualify &amp; route</button>
+        </div>
+        <div class="panel">
+          <div class="console-head"><h3>Automation engine</h3><span class="live" id="lrLive"><span class="d"></span> idle</span></div>
+          <div class="log" id="lrLog"></div>
+          <div class="score-wrap" id="lrScore">
+            <div class="score-top">
+              <div class="gauge"><svg width="96" height="96" viewBox="0 0 96 96">
+                <circle cx="48" cy="48" r="40" fill="none" stroke="#100f0c" stroke-width="9"/>
+                <circle id="lrArc" cx="48" cy="48" r="40" fill="none" stroke="var(--brand)" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" style="transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1),stroke .5s"/>
+              </svg><div class="num" id="lrNum">0</div></div>
+              <div><span class="grade-pill" id="lrGrade">—</span><div class="verdict" id="lrVerdict"></div></div>
+            </div>
+            <div class="tags" id="lrTags"></div>
+            <div class="route" id="lrRoute">
+              <div class="avatar" id="lrAv">?</div>
+              <div style="flex:1"><div class="rl">ROUTED TO</div><div class="rn" id="lrRep">—</div><div class="rd" id="lrRepD"></div></div>
+              <div class="sla" id="lrSla">SLA</div>
+            </div>
+            <ul class="actions" id="lrActions"></ul>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:6px">
+        <div class="board">
+          <div class="col"><div class="col-head"><span><span class="dot-s" style="background:var(--red)"></span>Priority</span><span class="cnt" id="lrC1">0</span></div><div id="lrL1"></div></div>
+          <div class="col"><div class="col-head"><span><span class="dot-s" style="background:var(--amber)"></span>Warm</span><span class="cnt" id="lrC2">0</span></div><div id="lrL2"></div></div>
+          <div class="col"><div class="col-head"><span><span class="dot-s" style="background:var(--brand)"></span>Long-term</span><span class="cnt" id="lrC3">0</span></div><div id="lrL3"></div></div>
+          <div class="col"><div class="col-head"><span><span class="dot-s" style="background:var(--muted)"></span>Disqualified</span><span class="cnt" id="lrC4">0</span></div><div id="lrL4"></div></div>
+        </div>
+      </div>`;
+    },
+    init(root){
+      const $=s=>root.querySelector(s);
+      const reps={
+        priority:{name:"Alex Rivera",desc:"Senior Closer • Enterprise",color:"#e8b93a",av:"AR",sla:"Call in 5 min"},
+        warm:{name:"Sam Okafor",desc:"Account Exec • SMB",color:"#22c98a",av:"SO",sla:"Reply in 1 hr"},
+        longterm:{name:"Nurture Sequence",desc:"Automated drip • 30 days",color:"#c69220",av:"⟳",sla:"Auto-nurture"},
+        dq:{name:"Self-serve funnel",desc:"No rep assigned",color:"#9c968a",av:"—",sla:"Auto-reply"}};
+      const samples={
+        hot:{name:"Jordan Michaels",size:"4",budget:"4",time:"4",source:"4",msg:"Losing deals to slow follow-up. Need a CRM + automated lead response ASAP. Budget isn't the issue."},
+        warm:{name:"Priya Sharma",size:"2",budget:"2",time:"3",source:"3",msg:"Want to automate booking reminders this month. Small team, keen to see pricing."},
+        cold:{name:"Chris Lee",size:"1",budget:"1",time:"1",source:"1",msg:"Just browsing, curious what automation costs. No rush."}};
+      root.querySelectorAll("[data-sample]").forEach(b=>b.addEventListener("click",()=>{
+        const s=samples[b.dataset.sample];
+        $("#lrName").value=s.name;$("#lrSize").value=s.size;$("#lrBudget").value=s.budget;
+        $("#lrTime").value=s.time;$("#lrSource").value=s.source;$("#lrMsg").value=s.msg;
+      }));
+      const laneCount={1:0,2:0,3:0,4:0}; let running=false;
+      const steps=[
+        {t:"Lead received",s:"Captured from web form → pushed to CRM",ic:'<path d="M4 4h16v12H4z"/><path d="M4 4l8 7 8-7"/>'},
+        {t:"Enriching & scoring",s:"Weighing budget, timeline, size, source & intent",ic:'<path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/>'},
+        {t:"Applying tags",s:"Auto-tagging for segmentation",ic:'<path d="M3 6h18M7 12h10M11 18h2"/>'},
+        {t:"Routing to rep",s:"Matching to the right owner",ic:'<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>'},
+        {t:"Firing follow-up",s:"Triggering SMS, email & tasks",ic:'<path d="M13 2L3 14h7l-1 8 10-12h-7z"/>'}];
+      function scoreLead(){
+        const size=+$("#lrSize").value,budget=+$("#lrBudget").value,time=+$("#lrTime").value,source=+$("#lrSource").value,msg=$("#lrMsg").value.toLowerCase();
+        let raw=(budget/4)*30+(time/4)*28+(size/5)*17+(source/4)*15;
+        const hot=['asap','urgent','now','losing','immediately','ready','need it','this week'];
+        const bonus=hot.some(k=>msg.includes(k))?10:(msg.length>40?4:0);
+        return {score:Math.round(Math.min(100,raw+bonus)),size,budget,time,source};
+      }
+      function grade(sc){
+        if(sc>=75)return{g:"HOT LEAD",color:"var(--red)",bg:"rgba(255,93,108,.15)",tc:"#ff9aa4",lane:1,rep:"priority",v:"High budget, urgent timeline — route to a closer immediately."};
+        if(sc>=50)return{g:"WARM",color:"var(--amber)",bg:"rgba(255,178,62,.15)",tc:"#ffce87",lane:2,rep:"warm",v:"Good fit, needs nurturing. Assign to an AE with a fast SLA."};
+        if(sc>=30)return{g:"LONG-TERM",color:"var(--brand)",bg:"rgba(232,185,58,.15)",tc:"#f0cf85",lane:3,rep:"longterm",v:"Early stage — drop into an automated nurture sequence."};
+        return{g:"DISQUALIFIED",color:"var(--muted)",bg:"rgba(138,151,181,.15)",tc:"#b6c0d6",lane:4,rep:"dq",v:"Low intent / budget — send to self-serve, don't burn rep time."};
+      }
+      function buildTags(d,g){
+        const t=[];
+        t.push(['budget: '+['<$500','$500-2k','$2k-10k','$10k+'][d.budget-1],d.budget>=3?'green':'blue']);
+        t.push(['timeline: '+['researching','quarter','this month','ASAP'][d.time-1],d.time>=3?'green':'amber']);
+        t.push(['size: '+['solo','2-10','11-50','51-200','200+'][d.size-1],'blue']);
+        if(g.lane===1)t.push(['🔥 sales-ready','red']);
+        if(g.lane===4)t.push(['low-priority','amber']);
+        if(d.source===4)t.push(['referral ⭐','green']);
+        return t;
+      }
+      async function run(){
+        if(running)return; running=true; $("#lrRun").disabled=true;
+        if(!$("#lrName").value.trim())$("#lrName").value="New Lead";
+        $("#lrScore").classList.remove("show"); $("#lrLog").innerHTML=""; $("#lrTags").innerHTML=""; $("#lrActions").innerHTML="";
+        $("#lrRoute").classList.remove("show");
+        $("#lrLive").className="live on"; $("#lrLive").innerHTML='<span class="d"></span> processing…';
+        const data=scoreLead(), g=grade(data.score), logEl=$("#lrLog");
+        for(let i=0;i<steps.length;i++){
+          const el=document.createElement("div"); el.className="log-item";
+          el.innerHTML=`<div class="log-ico"><svg class="spin" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.2-8.5"/></svg></div><div class="log-body"><div class="lt">${steps[i].t}</div><div class="ls">${steps[i].s}</div></div>`;
+          logEl.appendChild(el); await sleep(50); el.classList.add("show"); await sleep(520);
+          const ic=el.querySelector(".log-ico"); ic.classList.add("done");
+          ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+        }
+        $("#lrScore").classList.add("show");
+        const arc=$("#lrArc"),C=251.3; arc.style.stroke=g.color; arc.style.strokeDashoffset=C-(data.score/100)*C;
+        const gp=$("#lrGrade"); gp.textContent=g.g; gp.style.color=g.tc; gp.style.background=g.bg;
+        $("#lrVerdict").textContent=g.v;
+        const numEl=$("#lrNum"),t0=performance.now();
+        (function tick(now){const p=Math.min(1,(now-t0)/900);numEl.textContent=Math.round(data.score*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick);})(t0);
+        await sleep(350);
+        for(const [txt,cls] of buildTags(data,g)){const s=document.createElement("span");s.className="tag "+cls;s.textContent=txt;$("#lrTags").appendChild(s);await sleep(110);s.classList.add("show");}
+        await sleep(280);
+        const rep=reps[g.rep];
+        $("#lrAv").textContent=rep.av; $("#lrAv").style.background=rep.color;
+        $("#lrRep").textContent=rep.name; $("#lrRepD").textContent=rep.desc; $("#lrSla").textContent=rep.sla;
+        $("#lrRoute").classList.add("show");
+        await sleep(280);
+        const acts={1:['SMS sent in &lt;60 sec','Slack alert to Alex + calendar hold','Deal created in "Priority" stage'],
+          2:['Welcome email + booking link sent','Task for Sam (1 hr SLA)','Added to 7-day warm sequence'],
+          3:['Enrolled in 30-day nurture drip','Tagged for quarterly re-score','Zero rep time spent'],
+          4:['Auto-reply with self-serve resources','Kept in DB for re-engagement','Zero manual work']}[g.lane];
+        for(const a of acts){const li=document.createElement("li");li.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> ${a}`;$("#lrActions").appendChild(li);await sleep(150);li.classList.add("show");}
+        // pipeline + OS toast
+        laneCount[g.lane]++; $("#lrC"+g.lane).textContent=laneCount[g.lane];
+        const card=document.createElement("div"); card.className="lead-card";
+        const meta=['Priority','Warm','Long-term','Disqualified'][g.lane-1];
+        card.innerHTML=`<span class="lcs" style="color:${g.color}">${data.score}</span><div class="lcn">${$("#lrName").value}</div><div class="lcm">${meta} • just now</div>`;
+        $("#lrL"+g.lane).prepend(card);
+        showToast("🔔","Lead routed",`${$("#lrName").value} → ${rep.name} (${g.g})`);
+        $("#lrLive").innerHTML='<span class="d"></span> done';
+        setTimeout(()=>{$("#lrLive").className="live";$("#lrLive").innerHTML='<span class="d"></span> idle';},1600);
+        $("#lrRun").disabled=false; running=false;
+      }
+      $("#lrRun").addEventListener("click",run);
+    }
+  },
+
+  /* ---------- ABOUT ---------- */
+  about:{
+    title:"About Me", icon:"👤", width:560, height:540,
+    render(){ return `
+      <div class="about-hero">
+        <div class="about-av">${avatarHTML()}</div>
+        <div><div class="nm">${CONFIG.name}</div><div class="rl">${CONFIG.role}</div></div>
+      </div>
+      <p class="about-bio">I help small-to-medium businesses stop leaking revenue in their operations. I design and build CRM &amp; automation systems that respond to leads instantly, route them to the right person, and follow up automatically — so nothing slips through the cracks and your team focuses on closing, not chasing.</p>
+      <h3 style="font-size:14px;margin-bottom:10px">My stack</h3>
+      <div class="stack">
+        <span class="chip">GoHighLevel</span><span class="chip">n8n</span>
+        <span class="chip">Custom Code</span><span class="chip">API Integrations</span><span class="chip">Workflow Design</span>
+      </div>
+      <h3 style="font-size:14px;margin:18px 0 6px">What I build</h3>
+      <ul class="about-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Speed-to-lead &amp; instant follow-up systems</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Lead scoring, tagging &amp; smart routing</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Appointment reminders &amp; no-show recovery</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Client onboarding &amp; back-office automation</li>
+      </ul>
+      <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+        <a class="btn mini" href="${ghlHref}"${extAttr(ghlHref)}>GoHighLevel work →</a>
+        <a class="btn mini" href="${n8nHref}"${extAttr(n8nHref)}>n8n work →</a>
+        <button class="btn mini" onclick="WM.launch('results')">🏆 See results</button>
+        <a class="btn" href="${bookHref}"${extAttr(bookHref)}>Work with me</a>
+      </div>`;
+    }
+  },
+
+  /* ---------- CONTACT ---------- */
+  contact:{
+    title:"Contact", icon:"✉️", width:520, height:500,
+    render(){ return `
+      <div class="app-head"><h1>Let's automate your business 🚀</h1><p>Book a free audit and I'll map the systems that plug your biggest revenue leaks.</p></div>
+      <ol class="contact-next">
+        <li><span class="n">1</span><div><b>Book a free 20-min audit</b><br><span style="color:var(--muted);font-size:12px">We review your current lead flow &amp; ops.</span></div></li>
+        <li><span class="n">2</span><div><b>Get a custom automation map</b><br><span style="color:var(--muted);font-size:12px">You'll see exactly what to fix first — no obligation.</span></div></li>
+        <li><span class="n">3</span><div><b>I build it in GHL / n8n</b><br><span style="color:var(--muted);font-size:12px">Done-for-you, tested, and handed over.</span></div></li>
+      </ol>
+      <a class="btn full" href="${bookHref}"${extAttr(bookHref)}>📅 Book a free automation audit</a>
+      <a class="btn full mini" style="margin-top:10px" href="${CONFIG.website}" target="_blank" rel="noopener noreferrer">🌐 View my Website Portfolio</a>
+      <a class="btn full mini" style="margin-top:10px" href="${mailto('Quick question about automation')}">✉️ Or send me an email</a>
+      <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:16px">${CONFIG.email}</p>`;
+    }
+  },
+
+  /* ---------- AI ASSISTANT ---------- */
+  assistant:{
+    title:"AI Assistant", icon:"🤖", width:440, height:580,
+    render(){
+      const first=CONFIG.name.trim().split(/\s+/)[0];
+      return `
+      <div class="chat">
+        <div class="chat-head">
+          <div class="chat-ava">🤖</div>
+          <div>
+            <div class="chat-name">${first}'s AI Assistant</div>
+            <div class="chat-status"><span class="cdot"></span> Online · here to help</div>
+          </div>
+        </div>
+        <div class="msgs" id="asMsgs"></div>
+        <div class="chat-suggest" id="asSuggest"></div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="asInput" placeholder="Ask what I can automate…" autocomplete="off" spellcheck="false" aria-label="Message">
+          <button class="chat-send" id="asSend" aria-label="Send">➤</button>
+        </div>
+      </div>`;
+    },
+    init(root){
+      const first=CONFIG.name.trim().split(/\s+/)[0];
+      const msgs=root.querySelector('#asMsgs'), input=root.querySelector('#asInput');
+      const sendBtn=root.querySelector('#asSend'), sugWrap=root.querySelector('#asSuggest');
+      const escq=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+      const down=()=>{ msgs.scrollTop=msgs.scrollHeight; };
+
+      function bubble(role, html, actions){
+        const m=document.createElement('div'); m.className='msg '+role;
+        let inner='<div class="bubble">'+html;
+        if(actions&&actions.length) inner+='<div class="chat-actions">'+actions.map((a,i)=>`<button class="chat-act${a.book?' book':''}" data-a="${i}">${a.label}</button>`).join('')+'</div>';
+        inner+='</div>'; m.innerHTML=inner; msgs.appendChild(m);
+        if(actions&&actions.length) m.querySelectorAll('.chat-act').forEach(btn=>btn.addEventListener('click',()=>{
+          const a=actions[+btn.dataset.a];
+          if(a.book) openHref(bookHref); else if(a.app) WM.launch(a.app);
+        }));
+        down(); return m;
+      }
+      function typing(){
+        const m=document.createElement('div'); m.className='msg bot';
+        m.innerHTML='<div class="bubble"><div class="typing"><span></span><span></span><span></span></div></div>';
+        msgs.appendChild(m); down(); return m;
+      }
+      function botReply(text){
+        const t=typing();
+        setTimeout(()=>{ t.remove(); const r=reply(text); bubble('bot', r.text, r.actions); }, 520+Math.random()*420);
+      }
+      function send(text){
+        text=(text!==undefined?text:input.value).trim(); if(!text) return;
+        bubble('user', escq(text)); input.value=''; botReply(text);
+      }
+      sendBtn.addEventListener('click',()=>send());
+      input.addEventListener('keydown',e=>{ if(e.key==='Enter') send(); });
+
+      const sugs=['What can you automate for me?','I lose leads to slow follow-up','How much does it cost?','Cut my no-shows'];
+      sugWrap.innerHTML=sugs.map(s=>`<button class="sug">${s}</button>`).join('');
+      sugWrap.querySelectorAll('.sug').forEach(b=>b.addEventListener('click',()=>send(b.textContent)));
+
+      bubble('bot', `Hi! I'm ${first}'s automation assistant 🤖 Tell me what your business does or what's slowing you down, and I'll show you exactly what we can automate — and what it'd be worth. What do you do?`);
+
+      function reply(raw){
+        const t=raw.toLowerCase();
+        const has=(...k)=>k.some(x=>t.includes(x));
+        const BOOK={label:'📅 Book a free audit',book:true};
+
+        if(/^\s*(hi|hello|hey|yo|hiya|sup|howdy|good (morning|afternoon|evening))\b/.test(t))
+          return {text:`Hey! 👋 What kind of business are you running? Tell me your biggest time-sink and I'll show you how to automate it.`};
+
+        if(has('price','pricing','cost','how much','rate','charge','budget','fee','expensive'))
+          return {text:`Fair question. I don't do one-size pricing — it depends how much we're automating. Most clients start in one of three lanes:<br><br>• <b>Speed-to-lead setup</b> — instant follow-up<br>• <b>Lead routing system</b> — scoring + assignment<br>• <b>Done-for-you automation</b> — full CRM build<br><br>Fastest way to a real number is a quick audit of your setup.`, actions:[{label:'💼 See packages',app:'services'},BOOK]};
+
+        if(has('lead','respond','response','speed','slow','follow up','follow-up','followup','miss','inbox'))
+          return {text:`This is my bread and butter ⚡ Leads contacted within 5 minutes convert up to <b>21× better</b>. I wire up instant SMS + email the moment a lead hits your form, so none go cold. Want to see what slow replies are costing you?`, actions:[{label:'⚡ Open ROI Calculator',app:'roi'},BOOK]};
+
+        if(has('no show','no-show','noshow','reminder','remind','appointment','cancel','reschedul'))
+          return {text:`No-shows quietly drain revenue. I set up automated reminder sequences (SMS + email) before every appointment, plus win-back flows for the ones who ghost. Clients usually see no-shows drop fast.`, actions:[BOOK]};
+
+        if(has('route','routing','assign','round robin','distribute','sales team',' rep'))
+          return {text:`Nice — routing matters once you have volume. I score each lead by budget, intent and timeline, then auto-assign to the right rep instantly. Want to watch it work?`, actions:[{label:'🔀 Open Lead Router',app:'router'},BOOK]};
+
+        if(has('gohighlevel','ghl','high level','crm'))
+          return {text:`Yep — GoHighLevel is one of my main tools. I build pipelines, triggers, calendars and multi-step follow-up right inside GHL so your funnel runs on autopilot. What CRM are you on today?`, actions:[BOOK]};
+
+        if(has('n8n','zapier','make.com','integrat','api','connect','sync','webhook'))
+          return {text:`Love this stuff. With n8n (plus APIs/webhooks) I connect tools that don't talk to each other — CRM, calendar, sheets, payments — so data flows automatically instead of copy-paste. What are you trying to connect?`, actions:[BOOK]};
+
+        if(has('onboard','welcome','new client','intake'))
+          return {text:`Client onboarding is a perfect automation. New client signs → contract, welcome email, intake form, folder and first tasks all fire automatically. Saves hours per client and looks incredibly professional.`, actions:[BOOK]};
+
+        if(has('dashboard','report','spreadsheet','excel','metrics','analytics'))
+          return {text:`I can turn messy spreadsheets into a live dashboard automatically — KPIs, trends and breakdowns, no manual work. There's even one built into this OS you can try right now.`, actions:[{label:'📈 Open Auto Dashboard',app:'autodash'},BOOK]};
+
+        if(has('dental','dentist','clinic','patient','medical','doctor','chiro'))
+          return {text:`For clinics I automate the whole patient journey: instant reply to new enquiries, appointment reminders to cut no-shows, recall for lapsed patients, and review requests after visits. Want a quick audit of your front-desk flow?`, actions:[BOOK]};
+        if(has('real estate','realtor','property','listing','broker'))
+          return {text:`Real estate lives and dies on speed. I set up instant lead response, automated listing follow-up, nurture for buyers who aren't ready yet, and reminders so no deal slips. Want to see the numbers?`, actions:[{label:'⚡ Open ROI Calculator',app:'roi'},BOOK]};
+        if(has('gym','fitness','trainer','studio','yoga','pilates'))
+          return {text:`For fitness businesses I automate trial-to-member follow-up, class reminders, win-back for cancelled members, and review requests — keeps your calendar full without you chasing anyone.`, actions:[BOOK]};
+        if(has('salon','spa','barber','beauty','nail'))
+          return {text:`Salons & spas: I automate booking confirmations, reminders to cut no-shows, rebooking prompts, and birthday/win-back offers — all hands-off. Want to map it to your setup?`, actions:[BOOK]};
+        if(has('ecommerce','e-commerce','store','shopify','online shop'))
+          return {text:`For ecommerce I automate abandoned-cart recovery, post-purchase follow-up, review requests and back-in-stock alerts — plus syncing orders across your tools. What platform are you on?`, actions:[BOOK]};
+        if(has('agency','freelanc','consultant'))
+          return {text:`For agencies & consultants I automate lead intake, proposal follow-up, onboarding and client reporting — so you spend time delivering, not chasing admin. Where's your biggest bottleneck?`, actions:[BOOK]};
+        if(has('restaurant','cafe','food','catering'))
+          return {text:`For food businesses I automate reservation confirmations, reminders, review requests and win-back offers to bring guests back. Want ideas tailored to your spot?`, actions:[BOOK]};
+        if(has('contractor','plumber','roofer','hvac','electrician','home service','landscap','cleaning'))
+          return {text:`Home services win on fast response and follow-up. I set up instant reply to new job requests, quote follow-up, appointment reminders and review requests. Missed calls = missed jobs — I fix that.`, actions:[{label:'⚡ Open ROI Calculator',app:'roi'},BOOK]};
+        if(has('law','attorney','legal','lawyer'))
+          return {text:`For law firms I automate intake, consultation scheduling + reminders, and status-update follow-ups — professional, compliant and hands-off. Want to review your intake flow?`, actions:[BOOK]};
+
+        if(has('proof','testimonial','result','case stud','track record','does it work','worth it'))
+          return {text:`Fair — you should see outcomes before you commit. Typical results from these systems: <b>9× faster</b> lead response, <b>−63%</b> no-shows, <b>12 hrs/week</b> of admin back. Take a look, then let's map yours.`, actions:[{label:'🏆 See results',app:'results'},BOOK]};
+
+        if(has('what can you','what do you','services','help me','automate','can you do','offer','what kind'))
+          return {text:`Short version: I help businesses stop leaking time and leads. The big wins — ⚡ instant lead follow-up, 🔀 smart lead routing, 🔔 reminders & no-show recovery, and 🧩 connecting your tools so data flows on its own. What does your business do? I'll get specific.`, actions:[{label:'⚡ ROI Calculator',app:'roi'},{label:'🔀 Lead Router',app:'router'}]};
+
+        if(has('book','call','talk','contact','audit','schedule','meeting','speak','demo'))
+          return {text:`Let's do it 🙌 Grab a free 20-minute audit — I'll map the 1–2 automations that'll pay off fastest for you, no obligation.`, actions:[BOOK]};
+
+        if(has('who are you','your name','about you','are you human','are you real','are you a bot','are you ai','a robot'))
+          return {text:`I'm ${first}'s automation assistant — a live demo of the instant, helpful follow-up I build for clients. ${first} personally reviews every project. Want to talk to the real thing?`, actions:[BOOK]};
+
+        if(has('thank','thanks','cool','awesome','great','nice'))
+          return {text:`Anytime! 🙌 If you want, I'll have ${first} map this out for your exact business on a quick call.`, actions:[BOOK]};
+
+        return {text:`Good question — the honest answer is "it depends on your setup", and that's exactly what a free audit is for. Tell me what your business does, or book a 20-min call and ${first} will map it out for you.`, actions:[BOOK]};
+      }
+    }
+  },
+
+  /* ---------- WORKFLOW BUILDER ---------- */
+  workflow:{
+    title:"Workflow Builder", icon:"🧩", width:560, height:600,
+    render(){ return `
+      <div class="wf">
+        <div class="app-head" style="margin-bottom:10px"><h1>Automation Workflow Builder</h1><p>Pick a workflow and press run — watch it fire step by step, exactly like it does for a real client.</p></div>
+        <div class="wf-tabs" id="wfTabs"></div>
+        <div class="wf-canvas"><div class="wf-flow" id="wfFlow"></div></div>
+        <div class="wf-foot">
+          <div class="wf-status" id="wfStatus">Ready to run.</div>
+          <button class="wf-book" id="wfBook">📅 Book a call</button>
+          <button class="btn" id="wfRun">▶ Run workflow</button>
+        </div>
+      </div>`;
+    },
+    init(root){
+      const TYPE={trigger:'Trigger',action:'Action',delay:'Delay',condition:'Logic',goal:'Goal'};
+      const TPL={
+        speed:{name:'⚡ Speed-to-Lead', steps:[
+          {type:'trigger',icon:'🎯',title:'New lead submitted',desc:'Website form or ad captures a new lead'},
+          {type:'action',icon:'💬',title:'Send instant SMS',desc:'“Hi {name}, thanks for reaching out — I’ll help you right away.”'},
+          {type:'action',icon:'✉️',title:'Send welcome email',desc:'Personalized intro + what happens next'},
+          {type:'delay',icon:'⏱',title:'Wait 5 minutes',desc:'Give them a moment to respond'},
+          {type:'condition',icon:'🔀',title:'Did the lead reply?',desc:'Branch on engagement',note:'No reply → send a gentle follow-up SMS'},
+          {type:'action',icon:'🔔',title:'Notify sales rep',desc:'Assign and alert the right person instantly'},
+          {type:'goal',icon:'📅',title:'Book the call',desc:'Lead lands on your calendar'}
+        ]},
+        noshow:{name:'🔔 No-Show Recovery', steps:[
+          {type:'trigger',icon:'📅',title:'Appointment booked',desc:'A new booking hits your calendar'},
+          {type:'delay',icon:'⏱',title:'Wait until 24h before',desc:'Timed to the appointment'},
+          {type:'action',icon:'💬',title:'Send reminder SMS + email',desc:'Confirm date, time and location'},
+          {type:'delay',icon:'⏱',title:'Wait until 1h before',desc:'Final nudge window'},
+          {type:'action',icon:'📲',title:'Send final reminder',desc:'One-tap confirm or reschedule link'},
+          {type:'condition',icon:'🔀',title:'Did they attend?',desc:'Branch on outcome',note:'No-show → fire a win-back offer automatically'},
+          {type:'action',icon:'⭐',title:'Send thank-you + review request',desc:'Turn the visit into a 5-star review'},
+          {type:'goal',icon:'✅',title:'Retained / rebooked',desc:'Fewer gaps, more kept appointments'}
+        ]},
+        nurture:{name:'🌱 Lead Nurture', steps:[
+          {type:'trigger',icon:'🏷',title:'Lead tagged “not ready”',desc:'A warm lead who isn’t ready to buy yet'},
+          {type:'action',icon:'➕',title:'Add to nurture sequence',desc:'Enroll in the long-game follow-up'},
+          {type:'delay',icon:'⏱',title:'Wait 2 days',desc:'Space it out naturally'},
+          {type:'action',icon:'✉️',title:'Send value email #1',desc:'A helpful tip — no pitch'},
+          {type:'delay',icon:'⏱',title:'Wait 3 days',desc:'Keep the rhythm going'},
+          {type:'action',icon:'📎',title:'Send a case study',desc:'Proof it works for people like them'},
+          {type:'condition',icon:'🔀',title:'Clicked or engaged?',desc:'Watch for buying signals',note:'Not yet → keep nurturing on a longer cadence'},
+          {type:'action',icon:'🔥',title:'Move to hot list → notify rep',desc:'Strike while interest is high'},
+          {type:'goal',icon:'📈',title:'Converted to a call',desc:'A nurtured lead becomes a booking'}
+        ]}
+      };
+      const flow=root.querySelector('#wfFlow'), tabs=root.querySelector('#wfTabs');
+      const runBtn=root.querySelector('#wfRun'), status=root.querySelector('#wfStatus');
+      let current='speed', running=false;
+
+      tabs.innerHTML=Object.keys(TPL).map(k=>`<button class="wf-tab${k==='speed'?' active':''}" data-k="${k}">${TPL[k].name}</button>`).join('');
+      tabs.querySelectorAll('.wf-tab').forEach(b=>b.addEventListener('click',()=>{
+        if(running) return;
+        current=b.dataset.k;
+        tabs.querySelectorAll('.wf-tab').forEach(x=>x.classList.toggle('active',x===b));
+        build();
+      }));
+      root.querySelector('#wfBook').addEventListener('click',()=>openHref(bookHref));
+
+      function nodeHTML(n,last){
+        return `<div class="wf-node" data-title="${n.title}">
+          <div class="wf-ico t-${n.type}">${n.icon}</div>
+          <div class="wf-body">
+            <div class="wf-row"><span class="wf-title">${n.title}</span><span class="wf-tag t-${n.type}">${TYPE[n.type]}</span></div>
+            <div class="wf-desc">${n.desc}</div>
+            ${n.note?`<div class="wf-note">↳ ${n.note}</div>`:''}
+          </div>
+          <div class="wf-check"></div>
+        </div>${last?'':'<div class="wf-conn"><span></span></div>'}`;
+      }
+      function build(){
+        const steps=TPL[current].steps;
+        flow.innerHTML=steps.map((n,i)=>nodeHTML(n,i===steps.length-1)).join('');
+        status.className='wf-status'; status.textContent=`Ready to run · ${steps.length} steps`;
+        runBtn.textContent='▶ Run workflow';
+      }
+      async function run(){
+        if(running) return; running=true;
+        runBtn.disabled=true; runBtn.textContent='● Running…';
+        build();
+        const nodes=[...flow.querySelectorAll('.wf-node')], conns=[...flow.querySelectorAll('.wf-conn')];
+        for(let i=0;i<nodes.length;i++){
+          const n=nodes[i];
+          n.classList.add('active'); n.scrollIntoView({block:'nearest'});
+          status.className='wf-status'; status.textContent='▶ '+n.dataset.title+'…';
+          await sleep(680);
+          n.classList.remove('active'); n.classList.add('done');
+          n.querySelector('.wf-check').textContent='✔';
+          if(conns[i]){ conns[i].classList.add('run'); await sleep(470); conns[i].classList.remove('run'); conns[i].classList.add('done'); }
+        }
+        status.className='wf-status done'; status.textContent='✔ Workflow complete — this runs 24/7 without you.';
+        if(typeof showToast==='function') showToast('🧩','Workflow finished',TPL[current].name.replace(/^[^ ]+ /,'')+' ran end to end');
+        runBtn.disabled=false; runBtn.textContent='▶ Run again'; running=false;
+      }
+      runBtn.addEventListener('click',run);
+      build();
+    }
+  },
+
+  /* ---------- LEAD CAPTURE ---------- */
+  capture:{
+    title:"Get Started", icon:"📝", width:460, height:640,
+    render(){ return `
+      <div class="lc">
+        <div class="app-head"><h1>Start your automation plan</h1><p>Tell me about your business — I'll map the fastest wins and send you a plan. Takes 30 seconds.</p></div>
+        <div class="lc-stat" id="lcStat"></div>
+        <div class="lc-scroll" id="lcMain"></div>
+      </div>`;
+    },
+    init(root){
+      const main=root.querySelector('#lcMain'), statEl=root.querySelector('#lcStat');
+      const KEY='aios_leads';
+      const escq=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+      const load=()=>{ try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]} };
+      const save=a=>{ try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){} };
+      const INDUSTRIES=['General / Not sure','Dental / Clinic','Real estate','Fitness / Gym','Salon / Spa','Ecommerce','Agency / Consultant','Home services','Restaurant / Food','Law firm','Other'];
+
+      function updateStat(){
+        const n=load().length;
+        statEl.innerHTML = n ? `<span class="cdot"></span> <b>${n}</b> lead${n>1?'s':''} captured on this device` : '';
+      }
+
+      function renderForm(){
+        main.innerHTML=`
+          <form id="lcForm" novalidate>
+            <div class="lc-field"><label>Full name <span class="req">*</span></label><input class="lc-input" name="name" placeholder="Jane Smith" autocomplete="name"></div>
+            <div class="lc-field"><label>Email <span class="req">*</span></label><input class="lc-input" name="email" type="email" placeholder="jane@business.com" autocomplete="email"></div>
+            <div class="lc-row">
+              <div class="lc-field"><label>Business name</label><input class="lc-input" name="business" placeholder="Acme Co"></div>
+              <div class="lc-field"><label>Phone / WhatsApp</label><input class="lc-input" name="phone" placeholder="+1 …" autocomplete="tel"></div>
+            </div>
+            <div class="lc-field"><label>Industry</label><select class="lc-input" name="industry">${INDUSTRIES.map(i=>`<option>${i}</option>`).join('')}</select></div>
+            <div class="lc-field"><label>What do you want to automate?</label><textarea class="lc-input" name="need" placeholder="e.g. follow up with new leads instantly, cut no-shows, onboard clients…"></textarea></div>
+            <div class="lc-field"><label>Roughly how many leads / month?</label><select class="lc-input" name="volume"><option value="">—</option><option>Under 50</option><option>50–200</option><option>200–1,000</option><option>1,000+</option></select></div>
+            <button type="submit" class="btn full" style="margin-top:4px">📨 Get my free automation plan</button>
+            <div class="lc-hint">No spam — this goes straight to ${escq(CONFIG.name)}. Prefer to talk? <a href="${bookHref}"${extAttr(bookHref)}>Book a call now</a>.</div>
+          </form>`;
+        const form=main.querySelector('#lcForm');
+        form.addEventListener('submit',e=>{
+          e.preventDefault();
+          const nameI=form.querySelector('[name="name"]'), emailI=form.querySelector('[name="email"]');
+          let ok=true; [nameI,emailI].forEach(i=>i.classList.remove('err'));
+          if(!nameI.value.trim()){ nameI.classList.add('err'); ok=false; }
+          if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(emailI.value.trim())){ emailI.classList.add('err'); ok=false; }
+          if(!ok){ (nameI.classList.contains('err')?nameI:emailI).focus(); return; }
+
+          const data=Object.fromEntries(new FormData(form).entries());
+          const lead={...data, at:new Date().toISOString()};
+          const arr=load(); arr.unshift(lead); save(arr);
+
+          if(typeof showToast==='function') showToast('🔔','New lead captured', lead.name + (lead.business?' · '+lead.business:''));
+
+          const body=`New lead from your Automation OS:\n\nName: ${lead.name}\nEmail: ${lead.email}\nBusiness: ${lead.business||'—'}\nPhone: ${lead.phone||'—'}\nIndustry: ${lead.industry||'—'}\nMonthly leads: ${lead.volume||'—'}\n\nWants to automate:\n${lead.need||'—'}`;
+          const murl=`mailto:${CONFIG.email}?subject=${encodeURIComponent('New lead: '+lead.name)}&body=${encodeURIComponent(body)}`;
+          try{ const a=document.createElement('a'); a.href=murl; a.style.display='none'; document.body.appendChild(a); a.click(); a.remove(); }catch(err){ location.href=murl; }
+
+          showDone(lead); updateStat();
+        });
+      }
+
+      function showDone(lead){
+        const first=escq(String(lead.name).trim().split(/\s+/)[0]);
+        main.innerHTML=`
+          <div class="lc-done">
+            <div class="ic">✅</div>
+            <h2>You're in, ${first}!</h2>
+            <p>Your details are captured and an email to ${escq(CONFIG.name)} just opened. Here's what happens next:</p>
+            <ul class="lc-next">
+              <li><span class="n">1</span> ${escq(CONFIG.name)} reviews your setup and spots the fastest wins.</li>
+              <li><span class="n">2</span> You get a short, no-obligation automation plan.</li>
+              <li><span class="n">3</span> Book a 20-min call to walk through it live.</li>
+            </ul>
+            <button class="btn full" id="lcBook">📅 Book my free call now</button>
+            <div><button class="lc-again" id="lcAgain">Capture another lead</button></div>
+          </div>`;
+        main.querySelector('#lcBook').addEventListener('click',()=>openHref(bookHref));
+        main.querySelector('#lcAgain').addEventListener('click',renderForm);
+      }
+
+      updateStat();
+      renderForm();
+    }
+  },
+
+  /* ---------- SERVICES & PRICING ---------- */
+  services:{
+    title:"Services & Pricing", icon:"💼", width:780, height:580,
+    render(){
+      const P=CONFIG.prices;
+      return `
+      <div class="app-head"><h1>Services &amp; Packages</h1><p>Clear scope, fixed builds, no surprise retainers. Every package starts with a free 20-min audit.</p></div>
+      <div class="pk-grid">
+        <div class="pk-card">
+          <div class="pk-ico">⚡</div><div class="pk-name">Quick Win</div><div class="pk-tag">One automation, live fast</div>
+          <div class="pk-price">${P.starter}</div><div class="pk-per">one-time build</div>
+          <ul class="pk-feats">
+            <li>One high-impact automation (e.g. speed-to-lead)</li>
+            <li>Built in GoHighLevel or n8n</li>
+            <li>Tested &amp; live within days</li>
+            <li>Video walkthrough included</li>
+          </ul>
+          <a class="btn full" href="${bookHref}"${extAttr(bookHref)}>Start here</a>
+        </div>
+        <div class="pk-card pop">
+          <div class="pk-badge">Most popular</div>
+          <div class="pk-ico">🚀</div><div class="pk-name">Growth System</div><div class="pk-tag">Your core follow-up engine</div>
+          <div class="pk-price">${P.growth}</div><div class="pk-per">one-time build</div>
+          <ul class="pk-feats">
+            <li>Speed-to-lead + smart lead routing</li>
+            <li>Reminders &amp; no-show recovery</li>
+            <li>Pipeline &amp; tagging setup in your CRM</li>
+            <li>2 weeks of post-launch support</li>
+          </ul>
+          <a class="btn full" href="${bookHref}"${extAttr(bookHref)}>Book my audit</a>
+        </div>
+        <div class="pk-card">
+          <div class="pk-ico">🏗️</div><div class="pk-name">Full Build</div><div class="pk-tag">End-to-end operations</div>
+          <div class="pk-price">${P.scale}</div><div class="pk-per">scoped per project</div>
+          <ul class="pk-feats">
+            <li>Everything in Growth System</li>
+            <li>Client onboarding &amp; back-office automation</li>
+            <li>Custom integrations (APIs, webhooks)</li>
+            <li>Live dashboard + team handover</li>
+          </ul>
+          <a class="btn full" href="${bookHref}"${extAttr(bookHref)}>Let's scope it</a>
+        </div>
+      </div>
+      <p style="text-align:center;color:var(--muted);font-size:12px">Not sure which fits? The free audit tells you exactly — no obligation.</p>`;
+    }
+  },
+
+  /* ---------- RESULTS ---------- */
+  results:{
+    title:"Results", icon:"🏆", width:700, height:580,
+    render(){ return `
+      <div class="app-head"><h1>What these systems deliver <span class="sample-tag">Illustrative</span></h1><p>Typical before → after outcomes from the automations you can try in this OS.</p></div>
+      <div class="rs-grid">
+        <div class="rs-card">
+          <div class="rs-ind">🏠 Real estate team</div>
+          <div class="rs-big">9× faster response</div>
+          <div class="rs-what">Instant SMS + email fires the second a lead comes in — no more "we'll call you back."</div>
+          <div class="rs-bars cmp">
+            <div class="row"><div class="rt"><span>Before</span><span>3h 12m</span></div><div class="track"><div class="fill now" data-w="88"></div></div></div>
+            <div class="row"><div class="rt"><span>After</span><span>47s</span></div><div class="track"><div class="fill auto" data-w="9"></div></div></div>
+          </div>
+        </div>
+        <div class="rs-card">
+          <div class="rs-ind">🦷 Dental clinic</div>
+          <div class="rs-big">−63% no-shows</div>
+          <div class="rs-what">Automated reminders with one-tap confirm, plus win-back flows for the ones who ghost.</div>
+          <div class="rs-bars cmp">
+            <div class="row"><div class="rt"><span>Before</span><span>19% no-show</span></div><div class="track"><div class="fill now" data-w="76"></div></div></div>
+            <div class="row"><div class="rt"><span>After</span><span>7%</span></div><div class="track"><div class="fill auto" data-w="28"></div></div></div>
+          </div>
+        </div>
+        <div class="rs-card">
+          <div class="rs-ind">🧰 Home services</div>
+          <div class="rs-big">+31% booked jobs</div>
+          <div class="rs-what">Missed-call text-back and automatic quote follow-up — jobs stop slipping away.</div>
+          <div class="rs-bars cmp">
+            <div class="row"><div class="rt"><span>Before</span><span>42 jobs/mo</span></div><div class="track"><div class="fill now" data-w="55"></div></div></div>
+            <div class="row"><div class="rt"><span>After</span><span>55 jobs/mo</span></div><div class="track"><div class="fill auto" data-w="72"></div></div></div>
+          </div>
+        </div>
+        <div class="rs-card">
+          <div class="rs-ind">💼 Agency</div>
+          <div class="rs-big">12 hrs/week saved</div>
+          <div class="rs-what">Onboarding, intake and client reporting run themselves — time goes back into delivery.</div>
+          <div class="rs-bars cmp">
+            <div class="row"><div class="rt"><span>Before</span><span>15 hrs admin</span></div><div class="track"><div class="fill now" data-w="83"></div></div></div>
+            <div class="row"><div class="rt"><span>After</span><span>3 hrs</span></div><div class="track"><div class="fill auto" data-w="17"></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="dash-cta" style="margin-top:14px">
+        <div><div class="dt">Want numbers like these with your name on them?</div><div class="ds">The free audit maps which system pays off first.</div></div>
+        <a class="btn" href="${bookHref}"${extAttr(bookHref)}>📅 Book a free audit</a>
+      </div>`;
+    },
+    init(root){
+      setTimeout(()=>{ root.querySelectorAll(".rs-bars .fill").forEach(f=>f.style.width=f.dataset.w+"%"); },150);
+    }
+  },
+
+  /* ---------- TERMINAL ---------- */
+  terminal:{
+    title:"Automation Terminal", icon:"▶_", width:660, height:440,
+    render(){ return `<div class="terminal" id="term"></div>`; },
+    init(root){
+      const term=root.querySelector("#term");
+      const promptHTML='<span class="prompt">artemio@automation-os</span>:<span class="hi">~</span>$ ';
+      const scroll=()=>{ term.scrollTop=term.scrollHeight; const wc=term.closest(".win-content"); if(wc) wc.scrollTop=wc.scrollHeight; };
+      const write=(html)=>{ const d=document.createElement("div"); d.className="out"; d.innerHTML=html; term.appendChild(d); scroll(); return d; };
+      const lines=[
+        {c:'automation --version',out:['AutomationOS CLI v2.4  •  by '+CONFIG.name]},
+        {c:'deploy speed-to-lead --client "Acme Co"',out:['<span class="ok">✔</span> Trigger built: new lead → instant SMS + email','<span class="ok">✔</span> Response time: <span class="hi">3h 12m → 47s</span>','<span class="ok">✔</span> Live in production']},
+        {c:'run lead-router --smart-scoring',out:['<span class="ok">✔</span> Scoring 1,284 leads by budget · intent · timeline','<span class="ok">✔</span> Routed: <span class="hi">Priority 214</span> · Warm 502 · Nurture 431','<span class="ok">✔</span> 0 leads left sitting in a shared inbox']},
+        {c:'report roi --last-90-days',out:['  Leads captured .......... <span class="hi">1,284</span>','  Avg. response time ...... <span class="hi">47s</span>','  Deals recovered ......... <span class="hi">96</span>','  Revenue recovered ....... <span class="ok">$348,000</span>']},
+        {c:'echo "your business could be next"',out:['<span class="warn">your business could be next.</span>','','Type <span class="hi">help</span> to explore, or <span class="hi">book</span> to grab a free audit ↴']}
+      ];
+
+      // ---- interactive command handler ----
+      function handleCommand(raw){
+        const cmd=(raw||"").trim(); if(!cmd) return;
+        const word=cmd.toLowerCase().split(/\s+/)[0];
+        switch(word){
+          case 'help': case '?':
+            write('Available commands:');
+            write('  <span class="hi">book</span>       open my booking calendar (free 20-min audit)');
+            write('  <span class="hi">roi</span>        open the Speed-to-Lead ROI calculator');
+            write('  <span class="hi">router</span>     open the Smart Lead Router');
+            write('  <span class="hi">dashboard</span>  open the CRM dashboard');
+            write('  <span class="hi">autodash</span>   open the Auto Dashboard generator');
+            write('  <span class="hi">assistant</span>  chat with my AI assistant');
+            write('  <span class="hi">workflow</span>   watch an automation run step by step');
+            write('  <span class="hi">pricing</span>    see services &amp; packages');
+            write('  <span class="hi">results</span>    see before → after outcomes');
+            write('  <span class="hi">start</span>      send me your details (lead form)');
+            write('  <span class="hi">about</span>      who is '+CONFIG.name);
+            write('  <span class="hi">website</span>    open my portfolio site');
+            write('  <span class="hi">apps</span>       list everything in this OS');
+            write('  <span class="hi">replay</span>     replay the intro demo');
+            write('  <span class="hi">clear</span>      clear the screen');
+            break;
+          case 'book': case 'contact': case 'call': case 'audit':
+            write('<span class="ok">✔</span> Opening your free audit booking page…'); WM.launch('contact'); openHref(bookHref); break;
+          case 'roi': write('<span class="ok">✔</span> Launching Speed-to-Lead ROI…'); WM.launch('roi'); break;
+          case 'router': case 'leads': write('<span class="ok">✔</span> Launching Smart Lead Router…'); WM.launch('router'); break;
+          case 'dashboard': case 'crm': write('<span class="ok">✔</span> Launching CRM Dashboard…'); WM.launch('dashboard'); break;
+          case 'autodash': case 'chart': case 'charts': write('<span class="ok">✔</span> Launching Auto Dashboard…'); WM.launch('autodash'); break;
+          case 'assistant': case 'chat': case 'ai': write('<span class="ok">✔</span> Launching AI Assistant…'); WM.launch('assistant'); break;
+          case 'workflow': case 'workflows': write('<span class="ok">✔</span> Launching Workflow Builder…'); WM.launch('workflow'); break;
+          case 'pricing': case 'services': case 'packages': case 'price': write('<span class="ok">✔</span> Launching Services &amp; Pricing…'); WM.launch('services'); break;
+          case 'results': case 'wins': case 'proof': write('<span class="ok">✔</span> Launching Results…'); WM.launch('results'); break;
+          case 'start': case 'getstarted': case 'signup': write('<span class="ok">✔</span> Launching Get Started…'); WM.launch('capture'); break;
+          case 'about': case 'whoami':
+            write(CONFIG.name+' — '+CONFIG.role+'.');
+            write('I build CRM &amp; automation systems that respond to leads instantly and follow up on autopilot.');
+            write('Type <span class="hi">book</span> to grab a free audit.'); break;
+          case 'website': case 'portfolio': write('<span class="ok">✔</span> Opening '+CONFIG.website+' …'); openHref(CONFIG.website); break;
+          case 'apps': case 'ls': write('dashboard  assistant  autodash  roi  router  workflow  services  results  start  terminal  about  contact'); break;
+          case 'echo': write(cmd.slice(4).trim().replace(/^["']|["']$/g,'')||'&nbsp;'); break;
+          case 'clear': case 'cls': term.innerHTML=''; return;
+          case 'replay': term.innerHTML=''; runIntro(); return;
+          default:
+            write('command not found: <span class="warn">'+cmd.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))+'</span> — type <span class="hi">help</span> for options.');
+        }
+      }
+
+      // ---- live input prompt ----
+      function newPrompt(){
+        const line=document.createElement("div"); line.className="in-line";
+        line.innerHTML=promptHTML+'<input class="term-input" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="terminal input">';
+        term.appendChild(line);
+        const input=line.querySelector("input"); input.focus(); scroll();
+        input.addEventListener("keydown",(e)=>{
+          if(e.key!=="Enter") return;
+          const val=input.value;
+          line.classList.remove("in-line");
+          line.innerHTML=promptHTML+'<span class="cmd"></span>';
+          line.querySelector(".cmd").textContent=val;
+          handleCommand(val);
+          newPrompt();
+        });
+      }
+      // clicking anywhere in the terminal refocuses the live input
+      term.addEventListener("mousedown",(e)=>{ if(e.target.tagName!=="INPUT"){ const i=term.querySelector(".in-line input"); if(i){ setTimeout(()=>i.focus(),0); } } });
+
+      // ---- scripted intro, then hand over to the live prompt ----
+      async function runIntro(){
+        for(const ln of lines){
+          const p=document.createElement("div");
+          p.innerHTML=promptHTML+'<span class="cmd"></span><span class="cursor"></span>';
+          term.appendChild(p);
+          const cmdEl=p.querySelector(".cmd"), cur=p.querySelector(".cursor");
+          for(const ch of ln.c){ cmdEl.textContent+=ch; scroll(); await sleep(28); }
+          cur.remove(); await sleep(240);
+          for(const o of ln.out){ write(o); await sleep(120); }
+          await sleep(360);
+        }
+        newPrompt();
+      }
+      runIntro();
+    }
+  }
+};
+
+/* ============================ DESKTOP / START / TASKBAR WIRING ============================ */
+const APP_ORDER=["dashboard","assistant","autodash","roi","router","workflow","services","results","capture","terminal","about","contact"];
+
+function buildSidebar(){
+  document.getElementById("sbLogo").innerHTML=avatarHTML();
+  document.getElementById("sbName").textContent=CONFIG.name;
+  document.getElementById("sbRole").textContent=CONFIG.role;
+  const nav=document.getElementById("sbNav");
+  APP_ORDER.forEach(id=>{
+    const a=APPS[id];
+    const el=document.createElement("div"); el.className="sb-item"; el.dataset.id=id;
+    el.innerHTML=`<span class="sb-ico">${a.icon}</span><span class="sb-lbl">${a.title}</span>`;
+    el.addEventListener("click",()=>WM.launch(id));
+    nav.appendChild(el);
+  });
+  document.getElementById("sbBook").addEventListener("click",()=>openHref(bookHref));
+}
+function buildStartMenu(){
+  document.getElementById("smAvatar").innerHTML=avatarHTML();
+  document.getElementById("smName").textContent=CONFIG.name;
+  document.getElementById("smRole").textContent=CONFIG.role;
+  const box=document.getElementById("smApps");
+  APP_ORDER.forEach(id=>{
+    const a=APPS[id];
+    const el=document.createElement("div"); el.className="sm-app"; el.dataset.name=a.title.toLowerCase();
+    el.innerHTML=`<span class="ic">${a.icon}</span> ${a.title}`;
+    el.addEventListener("click",()=>{WM.launch(id);toggleStart(false);});
+    box.appendChild(el);
+  });
+}
+function toggleStart(force){
+  const m=document.getElementById("startMenu");
+  const show = force!==undefined ? force : !m.classList.contains("show");
+  m.classList.toggle("show",show);
+  if(show){ const s=document.getElementById("smSearch"); s.value=""; filterApps(""); setTimeout(()=>s.focus(),50); }
+}
+function filterApps(q){
+  document.querySelectorAll("#smApps .sm-app").forEach(el=>{
+    el.style.display = el.dataset.name.includes(q.toLowerCase())?"flex":"none";
+  });
+}
+function tickClock(){
+  const d=new Date();
+  document.getElementById("clockT").textContent=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+  document.getElementById("clockD").textContent=d.toLocaleDateString([],{month:"short",day:"numeric"});
+}
+
+document.getElementById("startBtn").addEventListener("click",e=>{e.stopPropagation();toggleStart();});
+document.getElementById("smSearch").addEventListener("input",e=>filterApps(e.target.value));
+document.getElementById("smBook").addEventListener("click",()=>openHref(bookHref));
+document.getElementById("smRestart").addEventListener("click",()=>{sessionStorage.removeItem("booted");location.reload();});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") toggleStart(false); });
+document.addEventListener("click",e=>{
+  const m=document.getElementById("startMenu");
+  if(m.classList.contains("show") && !m.contains(e.target) && e.target.id!=="startBtn") toggleStart(false);
+});
+
+/* ============================ BOOT ============================ */
+function startDesktop(){
+  buildSidebar(); buildStartMenu(); tickClock(); setInterval(tickClock,1000);
+  setTimeout(()=>{ WM.launch("dashboard"); },300);
+}
+function finishBoot(){
+  const boot=document.getElementById("boot");
+  boot.classList.add("fade");
+  setTimeout(()=>boot.style.display="none",600);
+  sessionStorage.setItem("booted","1");
+  startDesktop();
+}
+document.getElementById("bootSkip").addEventListener("click",finishBoot);
+if(sessionStorage.getItem("booted")){
+  document.getElementById("boot").style.display="none";
+  startDesktop();
+}else{
+  setTimeout(finishBoot,2100);
+}
+</script>
+</body>
+</html>

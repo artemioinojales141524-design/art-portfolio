@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MidasBoard — Auto Dashboard Generator</title>
+<script src="vendor/chart.umd.min.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<style>
+  :root{
+    --black:#0a0a0b;
+    --panel:#141416;
+    --panel-2:#1c1c1f;
+    --line:#2a2a2e;
+    --gold:#d4af37;
+    --gold-2:#f4d160;
+    --gold-soft:rgba(212,175,55,.12);
+    --text:#f5f3ec;
+    --muted:#9a978c;
+    --radius:16px;
+    --shadow:0 10px 40px rgba(0,0,0,.55);
+    --green:#3ecf8e;
+    --red:#f26d6d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%,rgba(212,175,55,.10),transparent 60%),var(--black);
+    color:var(--text);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:var(--black)}
+  ::-webkit-scrollbar-thumb{background:#2f2f34;border-radius:8px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+
+  /* ---------- Header ---------- */
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,10,11,.85);backdrop-filter:blur(12px);
+  }
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{
+    width:44px;height:44px;border-radius:12px;
+    background:linear-gradient(145deg,var(--gold-2),var(--gold));
+    display:grid;place-items:center;font-weight:800;color:#141416;font-size:22px;
+    box-shadow:0 6px 20px rgba(212,175,55,.35);
+  }
+  .brand h1{font-size:20px;letter-spacing:.5px;font-weight:700}
+  .brand h1 span{color:var(--gold)}
+  .brand p{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+  .head-actions{display:flex;gap:10px;align-items:center}
+  .btn{
+    border:1px solid var(--line);background:var(--panel-2);color:var(--text);
+    padding:10px 16px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;
+    transition:.2s;display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn:hover{border-color:var(--gold);color:var(--gold)}
+  .btn.gold{background:linear-gradient(145deg,var(--gold-2),var(--gold));color:#141416;border:none}
+  .btn.gold:hover{filter:brightness(1.08);color:#141416}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+
+  main{max-width:1400px;margin:0 auto;padding:32px}
+
+  /* ---------- Dropzone ---------- */
+  .drop{
+    border:2px dashed #3a3a40;border-radius:var(--radius);
+    padding:70px 30px;text-align:center;transition:.25s;cursor:pointer;
+    background:linear-gradient(180deg,var(--panel),rgba(20,20,22,.4));
+  }
+  .drop.drag{border-color:var(--gold);background:var(--gold-soft);transform:scale(1.005)}
+  .drop .ic{font-size:56px;margin-bottom:16px}
+  .drop h2{font-size:24px;margin-bottom:8px}
+  .drop p{color:var(--muted);font-size:14px;margin-bottom:20px}
+  .formats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .chip{font-size:11px;padding:5px 11px;border-radius:20px;background:var(--panel-2);border:1px solid var(--line);color:var(--muted)}
+
+  .hidden{display:none!important}
+
+  /* ---------- KPI ---------- */
+  .section-title{display:flex;align-items:center;gap:10px;margin:30px 0 16px;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+  .section-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .kpi{
+    background:linear-gradient(160deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+    position:relative;overflow:hidden;
+  }
+  .kpi::before{content:"";position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--gold-2),var(--gold))}
+  .kpi .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+  .kpi .value{font-size:28px;font-weight:800;color:var(--gold)}
+  .kpi .sub{font-size:12px;color:var(--muted);margin-top:4px}
+
+  /* ---------- Interactive buttons ---------- */
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .pill{
+    border:1px solid var(--line);background:var(--panel-2);color:var(--text);
+    padding:11px 18px;border-radius:30px;cursor:pointer;font-size:13px;font-weight:600;
+    transition:.2s;display:inline-flex;align-items:center;gap:8px;
+  }
+  .pill:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+  .pill.active{background:linear-gradient(145deg,var(--gold-2),var(--gold));color:#141416;border-color:transparent;box-shadow:0 6px 18px rgba(212,175,55,.3)}
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .pill.active .dot{background:#141416}
+
+  /* ---------- Panels ---------- */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{
+    background:linear-gradient(160deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);
+    animation:fade .35s ease;
+  }
+  .card.full{grid-column:1/-1}
+  .card h3{font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .card h3 .badge{font-size:11px;color:var(--muted);font-weight:400;margin-left:auto}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .chart-wrap{position:relative;height:320px}
+
+  /* ---------- Table ---------- */
+  .table-tools{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+  .search{
+    flex:1;min-width:180px;background:var(--black);border:1px solid var(--line);border-radius:10px;
+    padding:10px 14px;color:var(--text);font-size:13px;
+  }
+  .search:focus{outline:none;border-color:var(--gold)}
+  .table-scroll{overflow:auto;max-height:460px;border-radius:12px;border:1px solid var(--line)}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  thead th{
+    position:sticky;top:0;background:var(--panel-2);color:var(--gold);text-align:left;
+    padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none;
+  }
+  thead th:hover{background:#242428}
+  tbody td{padding:10px 14px;border-bottom:1px solid rgba(42,42,46,.6);white-space:nowrap}
+  tbody tr:hover{background:var(--gold-soft)}
+  tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
+
+  .field-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .field{background:var(--black);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .field .fn{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .field .ft{font-size:10px;padding:2px 8px;border-radius:10px;background:var(--gold-soft);color:var(--gold);text-transform:uppercase;letter-spacing:.5px}
+  .field .fmeta{font-size:12px;color:var(--muted);line-height:1.6}
+
+  /* ---------- Header selector ---------- */
+  .sel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+  .selbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .select-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .col-card{display:flex;gap:12px;align-items:flex-start;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:.18s}
+  .col-card:hover{border-color:var(--gold)}
+  .col-card.selected{border-color:var(--gold);background:linear-gradient(160deg,rgba(212,175,55,.10),var(--panel-2))}
+  .col-card input{width:18px;height:18px;accent-color:var(--gold);margin-top:2px;cursor:pointer;flex-shrink:0}
+  .col-card .fn{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .col-card .fmeta{font-size:12px;color:var(--muted);line-height:1.6}
+  .col-card .samp{color:#7d7a70}
+  .ft{font-size:10px;padding:2px 8px;border-radius:10px;background:var(--gold-soft);color:var(--gold);text-transform:uppercase;letter-spacing:.5px}
+  .dash-actions{display:flex;justify-content:flex-end;margin-top:22px}
+
+  .preview-box{background:var(--black);border:1px solid var(--line);border-radius:12px;padding:16px;max-height:500px;overflow:auto;font-family:"Consolas",monospace;font-size:12px;white-space:pre-wrap;word-break:break-word;color:#cfc9b6}
+  .empty-note{color:var(--muted);font-size:13px;text-align:center;padding:30px}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
+  footer span{color:var(--gold)}
+  .toast{position:fixed;bottom:24px;right:24px;background:var(--panel-2);border:1px solid var(--gold);color:var(--text);padding:14px 20px;border-radius:12px;box-shadow:var(--shadow);z-index:100;animation:fade .3s}
+
+  /* ---------- Analytics dashboard layout ---------- */
+  .mini-select{background:var(--panel-2);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer}
+  .mini-select:focus{outline:none;border-color:var(--gold)}
+  .dash-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:6px 0 18px}
+  .dash-top-actions{display:flex;gap:10px;align-items:center}
+  .live-badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--green);background:rgba(62,207,142,.10);border:1px solid rgba(62,207,142,.3);padding:8px 13px;border-radius:20px}
+  .live-badge .ld{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,207,142,.5)}70%{box-shadow:0 0 0 7px rgba(62,207,142,0)}100%{box-shadow:0 0 0 0 rgba(62,207,142,0)}}
+
+  .kpi.stat .statrow{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .delta{font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap}
+  .delta.up{color:var(--green);background:rgba(62,207,142,.12)}
+  .delta.down{color:var(--red);background:rgba(242,109,109,.12)}
+
+  .dash-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:18px}
+  .dash-grid.two{grid-template-columns:1fr 1fr}
+  @media(max-width:900px){.dash-grid,.dash-grid.two{grid-template-columns:1fr}}
+
+  .activity-list{display:flex;flex-direction:column;gap:14px;margin-top:4px}
+  .act-row{display:flex;align-items:center;gap:12px}
+  .act-row .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#141416;flex-shrink:0}
+  .act-main{flex:1;min-width:0}
+  .act-top{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:5px}
+  .act-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .act-count{color:var(--gold);font-weight:700}
+  .act-bar{height:6px;background:var(--panel-2);border-radius:6px;overflow:hidden}
+  .act-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2));border-radius:6px}
+
+  .badge-pill{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:capitalize;white-space:nowrap}
+  .badge-pill.ok{color:var(--green);background:rgba(62,207,142,.12)}
+  .badge-pill.warn{color:var(--gold);background:var(--gold-soft)}
+  .badge-pill.bad{color:var(--red);background:rgba(242,109,109,.12)}
+  .badge-pill.neutral{color:var(--muted);background:var(--panel-2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">M</div>
+    <div>
+      <h1>Midas<span>Board</span></h1>
+      <p>Auto Dashboard Generator</p>
+    </div>
+  </div>
+  <div class="head-actions">
+    <span class="live-badge"><span class="ld"></span> Live</span>
+    <button class="btn" id="sampleBtn">✨ Try sample data</button>
+    <button class="btn" id="resetBtn" disabled>↺ New file</button>
+  </div>
+</header>
+
+<main>
+  <!-- Upload -->
+  <section id="uploader">
+    <div class="drop" id="drop">
+      <div class="ic">📂</div>
+      <h2>Drop a file to turn it into gold</h2>
+      <p>Upload any file and MidasBoard builds an interactive dashboard automatically</p>
+      <button class="btn gold" id="pickBtn">Choose a file</button>
+      <input type="file" id="fileInput" class="hidden" />
+      <div class="formats">
+        <span class="chip">CSV</span><span class="chip">TSV</span><span class="chip">Excel .xlsx / .xls</span>
+        <span class="chip">JSON</span><span class="chip">TXT</span><span class="chip">Any file → metadata</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Header selection -->
+  <section id="selector" class="hidden">
+    <div class="section-title" id="selMeta">Choose headers</div>
+    <div class="sel-head">
+      <div>
+        <h2 style="font-size:20px">Select the headers to include</h2>
+        <p style="color:var(--muted);font-size:13px;margin-top:4px">Only the fields you tick will appear in the dashboard. Untick anything you don't need.</p>
+      </div>
+      <div class="selbar">
+        <span class="badge" id="selCount" style="color:var(--gold);font-weight:600"></span>
+        <button class="btn" onclick="selectAllCols(true)">Select all</button>
+        <button class="btn" onclick="selectAllCols(false)">Clear</button>
+        <button class="btn gold" id="genBtn" onclick="confirmSelection()">Generate Dashboard →</button>
+      </div>
+    </div>
+    <div class="select-grid" id="selGrid"></div>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="dashboard" class="hidden">
+    <div class="dash-top">
+      <div class="section-title" id="fileMeta" style="margin:0">Overview</div>
+      <div class="dash-top-actions">
+        <select id="ovRange" class="mini-select"></select>
+        <button class="btn" onclick="showSelector()">⚙ Change headers</button>
+      </div>
+    </div>
+
+    <div class="kpis" id="ovKpis"></div>
+
+    <div class="dash-grid" id="ovGrid1">
+      <div class="card lg" id="ovChartCard">
+        <h3 id="ovChartTitle">Overview</h3>
+        <div class="chart-wrap" style="height:300px"><canvas id="ovMain"></canvas></div>
+      </div>
+      <div class="card" id="ovActivityCard">
+        <h3 id="ovActTitle">Activity</h3>
+        <div id="ovActivity" class="activity-list"></div>
+      </div>
+    </div>
+
+    <div class="dash-grid two" id="ovGrid2">
+      <div class="card" id="ovRecentCard">
+        <h3>Recent records <span class="badge" id="ovRecentSub"></span></h3>
+        <div class="table-scroll" style="max-height:320px"><table id="ovRecent"><thead></thead><tbody></tbody></table></div>
+      </div>
+      <div class="card" id="ovBreakCard">
+        <h3 id="ovBreakTitle">Breakdown</h3>
+        <div class="chart-wrap" style="height:260px"><canvas id="ovBreak"></canvas></div>
+      </div>
+    </div>
+
+    <div class="section-title">Explore by header · click to drill down</div>
+    <div class="btn-row" id="viewButtons"></div>
+    <div id="viewArea"></div>
+  </section>
+</main>
+
+<footer>Built with <span>MidasBoard</span> · everything you drop turns to gold</footer>
+
+<script>
+/* ============================================================
+   MidasBoard — client-side auto dashboard generator
+   ============================================================ */
+const GOLD = '#d4af37', GOLD2='#f4d160', MUTED='#9a978c';
+const PALETTE = ['#d4af37','#f4d160','#b8860b','#e6c34a','#8a6d1f','#f0d97a','#a67c00','#ffe08a','#c9a227','#7a5c12'];
+
+let STATE = { rows:[], columns:[], allColumns:[], file:null, fileName:'', fileType:'', raw:null, activeView:null, charts:[], sortCol:null, sortDir:1 };
+
+const $ = s => document.querySelector(s);
+const drop = $('#drop'), fileInput = $('#fileInput');
+
+/* ---------- File intake ---------- */
+$('#pickBtn').onclick = () => fileInput.click();
+drop.onclick = e => { if(e.target.id==='drop'||e.target.classList.contains('ic')||e.target.tagName==='H2'||e.target.tagName==='P') fileInput.click(); };
+fileInput.onchange = e => e.target.files[0] && handleFile(e.target.files[0]);
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)handleFile(f)});
+$('#resetBtn').onclick = () => location.reload();
+$('#sampleBtn').onclick = loadSample;
+
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3200);}
+
+function handleFile(file){
+  STATE.fileName = file.name;
+  const ext = (file.name.split('.').pop()||'').toLowerCase();
+  STATE.fileType = ext;
+  const reader = new FileReader();
+
+  if(ext==='xlsx'||ext==='xls'){
+    reader.onload = e => {
+      try{
+        const wb = XLSX.read(new Uint8Array(e.target.result),{type:'array'});
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        const json = XLSX.utils.sheet_to_json(ws,{defval:null});
+        buildFromRecords(json, file);
+      }catch(err){ showRawText('Could not parse spreadsheet: '+err.message, file); }
+    };
+    reader.readAsArrayBuffer(file);
+  } else {
+    reader.onload = e => {
+      const text = e.target.result;
+      try{
+        if(ext==='json'){
+          const data = JSON.parse(text);
+          const arr = Array.isArray(data) ? data : (findFirstArray(data) || [data]);
+          buildFromRecords(arr, file);
+        } else if(ext==='csv'||ext==='tsv'||ext==='txt'){
+          const delim = ext==='tsv' ? '\t' : detectDelim(text);
+          const rows = parseDelimited(text, delim);
+          if(rows.length>1 && rows[0].length>1){ buildFromMatrix(rows, file); }
+          else { showRawText(text, file); }
+        } else {
+          showRawText(text, file);
+        }
+      }catch(err){ showRawText(text, file); }
+    };
+    reader.readAsText(file);
+  }
+}
+
+/* ---------- Parsers ---------- */
+function detectDelim(text){
+  const line = text.split(/\r?\n/)[0]||'';
+  const counts = {',':(line.match(/,/g)||[]).length, ';':(line.match(/;/g)||[]).length, '\t':(line.match(/\t/g)||[]).length};
+  return Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+}
+function parseDelimited(text, delim){
+  const rows=[]; let row=[], cur='', q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i], n=text[i+1];
+    if(q){
+      if(c==='"'&&n==='"'){cur+='"';i++;}
+      else if(c==='"'){q=false;}
+      else cur+=c;
+    } else {
+      if(c==='"')q=true;
+      else if(c===delim){row.push(cur);cur='';}
+      else if(c==='\n'){row.push(cur);rows.push(row);row=[];cur='';}
+      else if(c==='\r'){}
+      else cur+=c;
+    }
+  }
+  if(cur.length||row.length){row.push(cur);rows.push(row);}
+  return rows.filter(r=>r.some(c=>String(c).trim()!==''));
+}
+function findFirstArray(obj){
+  if(Array.isArray(obj))return obj;
+  if(obj&&typeof obj==='object')for(const k in obj){const r=findFirstArray(obj[k]);if(r&&r.length)return r;}
+  return null;
+}
+function buildFromMatrix(matrix, file){
+  const headers = matrix[0].map((h,i)=> String(h).trim() || ('Column '+(i+1)));
+  const records = matrix.slice(1).map(r=>{const o={};headers.forEach((h,i)=>o[h]=r[i]!==undefined?r[i]:null);return o;});
+  buildFromRecords(records, file);
+}
+
+/* ---------- Core build ---------- */
+function buildFromRecords(records, file){
+  if(!records || !records.length){ showRawText('File contained no tabular records.', file); return; }
+  records = records.map(r=> (r && typeof r==='object' && !Array.isArray(r)) ? r : {value:r});
+  const colSet = [];
+  records.forEach(r=>Object.keys(r).forEach(k=>{if(!colSet.includes(k))colSet.push(k);}));
+
+  const columns = colSet.map(name=>{
+    const vals = records.map(r=>r[name]).filter(v=>v!==null&&v!==undefined&&v!=='');
+    const nums = vals.map(toNum).filter(v=>v!==null);
+    const isNumeric = vals.length>0 && nums.length/vals.length >= 0.7;
+    const uniq = new Set(vals.map(String));
+    const looksDate = !isNumeric && vals.length>0 && vals.filter(v=>isDateish(v)).length/vals.length>=0.7;
+    return {
+      name,
+      type: isNumeric?'number':(looksDate?'date':'text'),
+      values: records.map(r=>r[name]),
+      nonNull: vals.length,
+      unique: uniq.size,
+      nums
+    };
+  });
+
+  STATE.rows = records; STATE.allColumns = columns; STATE.columns = []; STATE.raw = null; STATE.file = file;
+  showSelector();
+}
+
+/* ---------- Header selection step ---------- */
+function showSelector(){
+  $('#uploader').classList.add('hidden');
+  $('#dashboard').classList.add('hidden');
+  $('#selector').classList.remove('hidden');
+  $('#resetBtn').disabled = false;
+
+  const f = STATE.file;
+  const sizeKB = f ? (f.size/1024).toFixed(1)+' KB' : '—';
+  $('#selMeta').textContent = `${STATE.fileName} · ${STATE.rows.length} rows · ${STATE.allColumns.length} fields detected · ${sizeKB}`;
+
+  const firstTime = STATE.columns.length === 0;
+  const cards = STATE.allColumns.map((c,i)=>{
+    const checked = firstTime || STATE.columns.includes(c);
+    const sample = c.values.find(v=>v!==null&&v!==undefined&&v!=='');
+    const meta = c.type==='number' ? `${c.nonNull} filled · numeric` : `${c.unique} unique · ${c.nonNull} filled`;
+    return `<label class="col-card${checked?' selected':''}">
+      <input type="checkbox" ${checked?'checked':''} data-idx="${i}"/>
+      <div class="cc-body">
+        <div class="fn">${esc(c.name)} <span class="ft">${c.type}</span></div>
+        <div class="fmeta">${meta}<br><span class="samp">e.g. ${sample!==undefined?esc(String(sample).slice(0,40)):'—'}</span></div>
+      </div>
+    </label>`;
+  }).join('');
+  $('#selGrid').innerHTML = cards;
+  document.querySelectorAll('.col-card input').forEach(cb=>cb.onchange=()=>{
+    cb.closest('.col-card').classList.toggle('selected',cb.checked);
+    updateSelCount();
+  });
+  updateSelCount();
+}
+function updateSelCount(){
+  const n = document.querySelectorAll('.col-card input:checked').length;
+  $('#selCount').textContent = n+' selected';
+  $('#genBtn').disabled = n===0;
+}
+function selectAllCols(v){
+  document.querySelectorAll('.col-card input').forEach(cb=>{cb.checked=v;cb.closest('.col-card').classList.toggle('selected',v);});
+  updateSelCount();
+}
+function confirmSelection(){
+  const idxs = [...document.querySelectorAll('.col-card input:checked')].map(cb=>+cb.dataset.idx);
+  STATE.columns = idxs.map(i=>STATE.allColumns[i]);
+  $('#selector').classList.add('hidden');
+  renderDashboard(STATE.file);
+}
+
+function toNum(v){
+  if(typeof v==='number')return isFinite(v)?v:null;
+  if(v===null||v===undefined)return null;
+  const s=String(v).replace(/[$€£,%\s]/g,'');
+  if(s==='')return null;
+  const n=Number(s);
+  return isFinite(n)?n:null;
+}
+function isDateish(v){ if(v instanceof Date)return true; const s=String(v); return /^\d{4}[-/]\d{1,2}([-/]\d{1,2})?/.test(s)||/^\d{1,2}[-/]\d{1,2}[-/]\d{2,4}/.test(s)||!isNaN(Date.parse(s))&&/[-/:]/.test(s); }
+function fmt(n){ if(n===null||n===undefined)return '—'; if(typeof n!=='number')return n; if(Math.abs(n)>=1e6)return (n/1e6).toFixed(2)+'M'; if(Math.abs(n)>=1e3)return (n/1e3).toFixed(1)+'K'; return Number.isInteger(n)?n.toLocaleString():n.toFixed(2); }
+
+/* ---------- Render: dashboard shell ---------- */
+function renderDashboard(file){
+  file = file || STATE.file;
+  $('#uploader').classList.add('hidden');
+  $('#selector').classList.add('hidden');
+  $('#dashboard').classList.remove('hidden');
+  $('#resetBtn').disabled = false;
+
+  const sizeKB = file? (file.size/1024).toFixed(1)+' KB':'—';
+  $('#fileMeta').textContent = `${STATE.fileName}  ·  ${STATE.rows.length} rows  ·  ${STATE.columns.length} of ${STATE.allColumns.length} fields  ·  ${sizeKB}`;
+
+  fillRange();
+  renderOverview();
+  renderViewButtons();
+  toast('Dashboard generated ✨');
+}
+
+/* ---------- Overview (analytics-style landing) ---------- */
+function destroyOverviewCharts(){ ['mainChart','breakChart'].forEach(k=>{ if(STATE[k]){ STATE[k].destroy(); STATE[k]=null; } }); }
+
+function renderOverview(){
+  destroyOverviewCharts();
+  ['#ovGrid1','#ovGrid2','#ovRange'].forEach(s=>$(s).classList.remove('hidden'));
+  renderKpiStats();
+  renderMain();
+  renderActivity();
+  renderRecent();
+  renderBreak();
+}
+
+// % change between first and second half of a numeric series (data-driven trend chip)
+function trend(nums){
+  if(!nums || nums.length<4) return null;
+  const h=Math.floor(nums.length/2);
+  const a=nums.slice(0,h), b=nums.slice(h);
+  const sa=a.reduce((x,y)=>x+y,0)/(a.length||1), sb=b.reduce((x,y)=>x+y,0)/(b.length||1);
+  if(sa===0) return null;
+  const d=((sb-sa)/Math.abs(sa))*100;
+  return isFinite(d) ? Math.max(-999,Math.min(999,d)) : null;
+}
+
+function renderKpiStats(){
+  const numCols = STATE.columns.filter(c=>c.type==='number');
+  const catCols = STATE.columns.filter(c=>c.type==='text');
+  const cards = [];
+  cards.push({label:'Total Records', value:STATE.rows.length.toLocaleString(), delta:null, sub:'rows in dataset'});
+  numCols.slice(0,2).forEach(c=>{
+    const sum=c.nums.reduce((a,b)=>a+b,0);
+    cards.push({label:c.name, value:fmt(sum), delta:trend(c.nums), sub:'total · avg '+fmt(sum/(c.nums.length||1))});
+  });
+  if(catCols[0]){
+    const top = topCounts(catCols[0].values,1)[0];
+    cards.push({label:'Top '+catCols[0].name, value:top?top.key:'—', delta:null, sub:top?top.count+' of '+STATE.rows.length:''});
+  }
+  $('#ovKpis').innerHTML = cards.slice(0,4).map(k=>{
+    const chip = k.delta==null ? '' : `<span class="delta ${k.delta>=0?'up':'down'}">${k.delta>=0?'▲':'▼'} ${Math.abs(k.delta).toFixed(1)}%</span>`;
+    return `<div class="kpi stat"><div class="label">${esc(k.label)}</div><div class="statrow"><div class="value">${esc(String(k.value))}</div>${chip}</div><div class="sub">${esc(k.sub||'')}</div></div>`;
+  }).join('');
+}
+
+// Build the main series: sum of the primary numeric column, by date if available, else by record order
+function overviewSeries(range){
+  const numCol = STATE.columns.filter(c=>c.type==='number')[0];
+  const dateCol = STATE.columns.filter(c=>c.type==='date')[0];
+  if(!numCol) return null;
+  let labels=[], data=[];
+  if(dateCol){
+    const m={};
+    STATE.rows.forEach(r=>{
+      const d=r[dateCol.name], v=toNum(r[numCol.name]);
+      if(d==null||d===''||v==null) return;
+      const key=String(d); m[key]=(m[key]||0)+v;
+    });
+    const keys=Object.keys(m).sort((a,b)=>{const da=Date.parse(a),db=Date.parse(b); if(!isNaN(da)&&!isNaN(db))return da-db; return a.localeCompare(b);});
+    labels=keys; data=keys.map(k=>m[k]);
+  } else {
+    data=numCol.nums.slice(); labels=data.map((_,i)=>i+1);
+  }
+  if(range>0 && labels.length>range){ labels=labels.slice(-range); data=data.slice(-range); }
+  return {labels,data,name:numCol.name,byDate:!!dateCol};
+}
+
+function renderMain(){
+  if(STATE.mainChart){ STATE.mainChart.destroy(); STATE.mainChart=null; }
+  const range = +(($('#ovRange')&&$('#ovRange').value)||0);
+  const s = overviewSeries(range);
+  const card = $('#ovChartCard');
+  if(!s){ card.classList.add('hidden'); return; }
+  card.classList.remove('hidden');
+  $('#ovChartTitle').innerHTML = `${esc(s.name)} overview <span class="badge">${s.byDate?'summed by date':'by record order'}</span>`;
+  const el = document.getElementById('ovMain'); if(!el) return;
+  const ctx = el.getContext('2d');
+  const g = ctx.createLinearGradient(0,0,0,300);
+  g.addColorStop(0,'rgba(212,175,55,.38)'); g.addColorStop(1,'rgba(212,175,55,0)');
+  STATE.mainChart = new Chart(el,{type:'line',data:{labels:s.labels,datasets:[{label:s.name,data:s.data,borderColor:GOLD2,backgroundColor:g,fill:true,tension:.4,pointRadius:0,pointHoverRadius:4,borderWidth:2}]},options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{intersect:false,mode:'index'}},
+    scales:{x:{ticks:{color:MUTED,maxTicksLimit:8,maxRotation:0,autoSkip:true},grid:{display:false}},y:{ticks:{color:MUTED},grid:{color:'rgba(255,255,255,.04)'}}}
+  }});
+}
+
+function renderActivity(){
+  const cat = STATE.columns.filter(c=>c.type==='text')[0];
+  const card = $('#ovActivityCard');
+  if(!cat){ card.classList.add('hidden'); return; }
+  card.classList.remove('hidden');
+  $('#ovActTitle').innerHTML = `Top ${esc(cat.name)} <span class="badge">${cat.unique} unique</span>`;
+  const tc = topCounts(cat.values,6);
+  const max = tc[0]?tc[0].count:1;
+  $('#ovActivity').innerHTML = tc.map((t,i)=>`
+    <div class="act-row">
+      <div class="av" style="background:${PALETTE[i%PALETTE.length]}">${esc(String(t.key).replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase()||'—')}</div>
+      <div class="act-main">
+        <div class="act-top"><span class="act-name">${esc(t.key)}</span><span class="act-count">${t.count}</span></div>
+        <div class="act-bar"><span style="width:${(t.count/max*100).toFixed(0)}%"></span></div>
+      </div>
+    </div>`).join('');
+}
+
+function badgeClass(v){
+  const s=String(v).toLowerCase();
+  if(/(active|won|success|complete|done|paid|hot|approved|open|yes|true|delivered)/.test(s)) return 'ok';
+  if(/(pending|progress|warm|review|hold|new|waiting|maybe)/.test(s)) return 'warn';
+  if(/(closed|lost|fail|cancel|reject|cold|inactive|churn|no|false|overdue)/.test(s)) return 'bad';
+  return 'neutral';
+}
+
+function renderRecent(){
+  const cols = STATE.columns.slice(0,6);
+  const statusCol = STATE.columns.find(c=>c.type==='text' && c.unique>=2 && c.unique<=6);
+  const rows = STATE.rows.slice(-8).reverse();
+  $('#ovRecentSub').textContent = 'last '+rows.length;
+  const t = $('#ovRecent');
+  t.querySelector('thead').innerHTML = `<tr>${cols.map(c=>`<th>${esc(c.name)}</th>`).join('')}</tr>`;
+  t.querySelector('tbody').innerHTML = rows.map(r=>`<tr>${cols.map(c=>{
+    const v=r[c.name];
+    if(statusCol && c.name===statusCol.name && v!=null && v!==''){
+      return `<td><span class="badge-pill ${badgeClass(v)}">${esc(String(v))}</span></td>`;
+    }
+    return `<td>${esc(fmtCell(v))}</td>`;
+  }).join('')}</tr>`).join('');
+}
+
+function renderBreak(){
+  if(STATE.breakChart){ STATE.breakChart.destroy(); STATE.breakChart=null; }
+  const cat = STATE.columns.filter(c=>c.type==='text')[0];
+  const num = STATE.columns.filter(c=>c.type==='number')[0];
+  const card = $('#ovBreakCard');
+  card.classList.remove('hidden');
+  if(cat){
+    $('#ovBreakTitle').innerHTML = `${esc(cat.name)} breakdown <span class="badge">top ${Math.min(cat.unique,6)}</span>`;
+    const tc = topCounts(cat.values,6);
+    STATE.breakChart = new Chart(document.getElementById('ovBreak'),{type:'doughnut',data:{labels:tc.map(t=>t.key),datasets:[{data:tc.map(t=>t.count),backgroundColor:PALETTE,borderColor:'#141416',borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:true,position:'right',labels:{boxWidth:12,padding:10,color:'#cfc9b6'}}}}});
+  } else if(num){
+    $('#ovBreakTitle').innerHTML = `${esc(num.name)} distribution <span class="badge">histogram</span>`;
+    const h = histogram(num.nums,8);
+    STATE.breakChart = new Chart(document.getElementById('ovBreak'),{type:'bar',data:{labels:h.labels,datasets:[{label:'count',data:h.counts,backgroundColor:GOLD,borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:MUTED,maxRotation:45},grid:{display:false}},y:{ticks:{color:MUTED},grid:{color:'rgba(255,255,255,.04)'}}}}});
+  } else {
+    card.classList.add('hidden');
+  }
+}
+
+function fillRange(){
+  const sel = $('#ovRange'); if(!sel) return;
+  const hasDate = STATE.columns.some(c=>c.type==='date');
+  const opts = hasDate ? [[0,'All time'],[7,'Last 7'],[30,'Last 30'],[90,'Last 90']]
+                       : [[0,'All records'],[10,'Last 10'],[25,'Last 25'],[50,'Last 50']];
+  sel.innerHTML = opts.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+  sel.value = '0';
+  sel.onchange = () => renderMain();
+}
+
+function topCounts(values, n){
+  const m={};values.forEach(v=>{if(v===null||v===undefined||v==='')return;const k=String(v);m[k]=(m[k]||0)+1;});
+  return Object.keys(m).map(k=>({key:k,count:m[k]})).sort((a,b)=>b.count-a.count).slice(0,n);
+}
+
+/* ---------- Interactive view buttons (per chosen header) ---------- */
+function renderViewButtons(){
+  const cols = STATE.columns;
+  const pills = cols.map((c,i)=>{
+    const icon = c.type==='number'?'📈':(c.type==='date'?'📅':'📊');
+    return `<button class="pill" data-view="col:${i}"><span class="dot"></span>${icon} ${esc(c.name)}</button>`;
+  });
+  pills.push(`<button class="pill" data-view="table"><span class="dot"></span>🗂 Data Table</button>`);
+  $('#viewButtons').innerHTML = pills.join('');
+  document.querySelectorAll('.pill').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+  switchView(cols.length ? 'col:0' : 'table');
+}
+
+function switchView(id){
+  STATE.activeView=id;
+  document.querySelectorAll('.pill').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
+  destroyCharts();
+  const area=$('#viewArea');
+  if(id==='table'){ area.innerHTML=viewTable(); wireTable(); }
+  else { renderColumnView(STATE.columns[+id.split(':')[1]]); }
+}
+
+/* ---------- Per-header view ---------- */
+function renderColumnView(col){
+  const area=$('#viewArea');
+  if(!col){ area.innerHTML='<div class="card"><div class="empty-note">Nothing to show.</div></div>'; return; }
+
+  if(col.type==='number'){
+    const s=stats(col.nums);
+    const statCards=[['Min',s.min],['Max',s.max],['Average',s.avg],['Median',s.median],['Sum',s.sum],['Std Dev',s.std]]
+      .map(([l,v])=>`<div class="kpi"><div class="label">${l}</div><div class="value">${fmt(v)}</div></div>`).join('');
+    area.innerHTML=`<div class="kpis" style="margin-bottom:18px">${statCards}</div>
+      <div class="grid">
+        <div class="card"><h3>${esc(col.name)} distribution<span class="badge">histogram</span></h3><div class="chart-wrap"><canvas id="vcol_hist"></canvas></div></div>
+        <div class="card"><h3>${esc(col.name)} sequence<span class="badge">in file order</span></h3><div class="chart-wrap"><canvas id="vcol_line"></canvas></div></div>
+      </div>`;
+    const h=histogram(col.nums,10);
+    makeChart('vcol_hist','bar',{labels:h.labels,datasets:[{label:'count',data:h.counts,backgroundColor:GOLD,borderRadius:5}]});
+    makeChart('vcol_line','line',{labels:col.nums.map((_,i)=>i+1),datasets:[{label:col.name,data:col.nums,borderColor:GOLD2,backgroundColor:'rgba(212,175,55,.12)',fill:true,tension:.3,pointRadius:0}]});
+  } else {
+    const tc=topCounts(col.values,12);
+    const total=col.values.filter(v=>v!==null&&v!==undefined&&v!=='').length||1;
+    const rows=tc.map(t=>`<tr><td style="color:var(--gold);font-weight:600">${esc(t.key)}</td><td>${t.count}</td><td>${((t.count/total)*100).toFixed(1)}%</td></tr>`).join('');
+    area.innerHTML=`<div class="kpis" style="margin-bottom:18px">
+        <div class="kpi"><div class="label">Unique Values</div><div class="value">${col.unique}</div></div>
+        <div class="kpi"><div class="label">Filled</div><div class="value">${col.nonNull}</div><div class="sub">${STATE.rows.length-col.nonNull} empty</div></div>
+        <div class="kpi"><div class="label">Most Common</div><div class="value">${tc[0]?esc(tc[0].key):'—'}</div><div class="sub">${tc[0]?tc[0].count+' times':''}</div></div>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>${esc(col.name)} breakdown<span class="badge">top 12</span></h3><div class="chart-wrap"><canvas id="vcol_dist"></canvas></div></div>
+        <div class="card"><h3>Value counts<span class="badge">${tc.length} shown</span></h3><div class="table-scroll" style="max-height:320px"><table><thead><tr><th>Value</th><th>Count</th><th>Share</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+      </div>`;
+    const small = col.unique<=6;
+    makeChart('vcol_dist', small?'doughnut':'bar', small
+      ? {labels:tc.map(t=>t.key),datasets:[{data:tc.map(t=>t.count),backgroundColor:PALETTE,borderColor:'#141416',borderWidth:2}]}
+      : {labels:tc.map(t=>t.key),datasets:[{label:'count',data:tc.map(t=>t.count),backgroundColor:GOLD,borderRadius:5}]});
+  }
+}
+
+function viewTable(){
+  const cols=STATE.columns.map(c=>c.name);
+  return `<div class="card full">
+    <div class="table-tools">
+      <input class="search" id="tblSearch" placeholder="🔍 Search all rows..."/>
+      <span class="badge" style="color:var(--muted);font-size:12px" id="rowCount"></span>
+    </div>
+    <div class="table-scroll"><table id="dataTable">
+      <thead><tr>${cols.map(c=>`<th data-col="${esc(c)}">${esc(c)} ⇅</th>`).join('')}</tr></thead>
+      <tbody></tbody>
+    </table></div></div>`;
+}
+function wireTable(){
+  const search=$('#tblSearch');
+  search.oninput=()=>renderRows(search.value);
+  document.querySelectorAll('#dataTable thead th').forEach(th=>th.onclick=()=>{
+    const col=th.dataset.col;
+    STATE.sortDir = (STATE.sortCol===col)? -STATE.sortDir : 1;
+    STATE.sortCol=col; renderRows(search.value);
+  });
+  renderRows('');
+}
+function renderRows(q){
+  const cols=STATE.columns.map(c=>c.name);
+  let rows=STATE.rows;
+  if(q){const ql=q.toLowerCase();rows=rows.filter(r=>cols.some(c=>String(r[c]??'').toLowerCase().includes(ql)));}
+  if(STATE.sortCol){
+    const col=STATE.columns.find(c=>c.name===STATE.sortCol);
+    rows=[...rows].sort((a,b)=>{
+      let x=a[STATE.sortCol],y=b[STATE.sortCol];
+      if(col&&col.type==='number'){x=toNum(x)??-Infinity;y=toNum(y)??-Infinity;return (x-y)*STATE.sortDir;}
+      return String(x??'').localeCompare(String(y??''))*STATE.sortDir;
+    });
+  }
+  const shown=rows.slice(0,500);
+  $('#dataTable tbody').innerHTML=shown.map(r=>`<tr>${cols.map(c=>`<td>${esc(fmtCell(r[c]))}</td>`).join('')}</tr>`).join('');
+  $('#rowCount').textContent=`showing ${shown.length} of ${rows.length}${rows.length>500?' (capped at 500)':''}`;
+}
+function fmtCell(v){if(v===null||v===undefined||v==='')return '—';if(typeof v==='number')return fmt(v);return String(v);}
+
+/* ---------- Stats helpers ---------- */
+function stats(nums){
+  if(!nums.length)return {min:null,max:null,avg:null,median:null,sum:null,std:null};
+  const s=[...nums].sort((a,b)=>a-b);const sum=nums.reduce((a,b)=>a+b,0);const avg=sum/nums.length;
+  const median=s.length%2?s[(s.length-1)/2]:(s[s.length/2-1]+s[s.length/2])/2;
+  const std=Math.sqrt(nums.reduce((a,b)=>a+(b-avg)**2,0)/nums.length);
+  return {min:s[0],max:s[s.length-1],avg,median,sum,std};
+}
+function aggregate(keys, vals, mode){
+  const m={};keys.forEach((k,i)=>{if(k===null||k===undefined||k==='')return;const key=String(k);const v=toNum(vals[i]);if(v===null)return;if(!m[key])m[key]={sum:0,n:0};m[key].sum+=v;m[key].n++;});
+  return Object.keys(m).map(k=>({key:k,val:mode==='avg'?m[k].sum/m[k].n:m[k].sum})).sort((a,b)=>b.val-a.val);
+}
+function histogram(nums,bins){
+  if(!nums.length)return {labels:[],counts:[]};
+  const min=Math.min(...nums),max=Math.max(...nums);const step=(max-min)/bins||1;
+  const counts=new Array(bins).fill(0);
+  nums.forEach(n=>{let idx=Math.floor((n-min)/step);if(idx>=bins)idx=bins-1;if(idx<0)idx=0;counts[idx]++;});
+  const labels=counts.map((_,i)=>`${fmt(min+i*step)}–${fmt(min+(i+1)*step)}`);
+  return {labels,counts};
+}
+
+/* ---------- Chart factory ---------- */
+Chart.defaults.color=MUTED;Chart.defaults.borderColor='rgba(255,255,255,.05)';Chart.defaults.font.family='Segoe UI';
+function makeChart(id,type,data){
+  const el=document.getElementById(id);if(!el)return;
+  const legend = (type==='doughnut'||type==='pie');
+  const ch=new Chart(el,{type,data,options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:legend,position:'right',labels:{boxWidth:12,padding:10,color:'#cfc9b6'}}},
+    scales:legend?{}:{x:{ticks:{color:MUTED,maxRotation:45,minRotation:0},grid:{display:false}},y:{ticks:{color:MUTED},grid:{color:'rgba(255,255,255,.04)'}}}
+  }});
+  STATE.charts.push(ch);
+}
+function destroyCharts(){STATE.charts.forEach(c=>c.destroy());STATE.charts=[];}
+
+/* ---------- Raw / non-tabular files ---------- */
+function showRawText(text, file){
+  STATE.rows=[];STATE.columns=[];STATE.raw=text;
+  $('#uploader').classList.add('hidden');$('#dashboard').classList.remove('hidden');$('#resetBtn').disabled=false;
+  ['#ovGrid1','#ovGrid2','#ovRange'].forEach(s=>$(s).classList.add('hidden'));
+  const sizeKB=file?(file.size/1024).toFixed(1)+' KB':'—';
+  $('#fileMeta').textContent=`${STATE.fileName} · ${sizeKB} · non-tabular file`;
+  const lines=(text.match(/\n/g)||[]).length+1;const words=(text.trim().match(/\S+/g)||[]).length;
+  $('#ovKpis').innerHTML=[
+    {label:'File Type',value:(STATE.fileType||'?').toUpperCase(),sub:'detected'},
+    {label:'Size',value:sizeKB,sub:'on disk'},
+    {label:'Lines',value:lines.toLocaleString(),sub:'in file'},
+    {label:'Words',value:words.toLocaleString(),sub:'approx'},
+    {label:'Characters',value:text.length.toLocaleString(),sub:''}
+  ].map(k=>`<div class="kpi"><div class="label">${k.label}</div><div class="value">${k.value}</div><div class="sub">${k.sub}</div></div>`).join('');
+  $('#viewButtons').innerHTML='';
+  $('#viewArea').innerHTML=`<div class="card full"><h3>Content Preview<span class="badge">first 20,000 chars</span></h3><div class="preview-box">${esc(text.slice(0,20000))}</div></div>`;
+}
+
+/* ---------- Utility ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+/* ---------- Sample data ---------- */
+function loadSample(){
+  const regions=['North','South','East','West','Central'];
+  const products=['Aurum','Obsidian','Regal','Vega','Nova'];
+  const recs=[];
+  for(let i=0;i<120;i++){
+    recs.push({
+      OrderID:1000+i,
+      Region:regions[i%regions.length],
+      Product:products[Math.floor(Math.random()*products.length)],
+      Units:Math.floor(Math.random()*90)+5,
+      Revenue:Math.round((Math.random()*4800+200)*100)/100,
+      Rating:Math.round((Math.random()*4+1)*10)/10,
+      Date:`2026-${String((i%12)+1).padStart(2,'0')}-15`
+    });
+  }
+  STATE.fileName='sample_sales.csv';STATE.fileType='csv';
+  buildFromRecords(recs,{size:recs.length*64,name:'sample_sales.csv'});
+}
+</script>
+</body>
+</html>
