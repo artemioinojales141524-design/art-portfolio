@@ -5,7 +5,7 @@ import { LeadForm } from "@/components/site/lead-form";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Book a call or send a message — tell me about the process you want automated.",
+    "Book a call or send a message, and tell me about the process you want automated.",
 };
 
 export default function ContactPage() {
@@ -16,7 +16,7 @@ export default function ContactPage() {
       </h1>
       <p className="mt-2 max-w-xl text-muted-foreground">
         Bring your messiest process. In 30 minutes I&apos;ll tell you exactly
-        how I&apos;d automate it — and whether it&apos;s worth automating at
+        how I&apos;d automate it, and whether it&apos;s worth automating at
         all.
       </p>
 

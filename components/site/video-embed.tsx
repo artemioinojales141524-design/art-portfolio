@@ -13,7 +13,7 @@ export function VideoEmbed({ url, title }: { url: string; title: string }) {
       <div className="aspect-video overflow-hidden rounded-xl border">
         <iframe
           src={youTubeSrc}
-          title={`${title} — video walkthrough`}
+          title={`${title} - video walkthrough`}
           className="h-full w-full"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen

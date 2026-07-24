@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Art Inojales builds automation systems for home care and service agencies — GoHighLevel, n8n, and Google Apps Script.",
+    "Art Inojales builds automation systems for home care and service agencies, using GoHighLevel, n8n, and Google Apps Script.",
 };
 
 const stack = [
@@ -25,7 +25,7 @@ const process = [
   {
     step: "1. Map the process",
     detail:
-      "We walk through how the work happens today — who touches it, where it breaks, what it costs when it does.",
+      "We walk through how the work happens today: who touches it, where it breaks, what it costs when it does.",
   },
   {
     step: "2. Automate the bottleneck",
@@ -35,7 +35,7 @@ const process = [
   {
     step: "3. Harden and hand off",
     detail:
-      "Error handling, edge cases, documentation, and a walkthrough so your team owns the system — not me.",
+      "Error handling, edge cases, documentation, and a walkthrough so your team owns the system, not me.",
   },
 ];
 
@@ -72,14 +72,14 @@ export default function AboutPage() {
           </h1>
           <div className="prose prose-neutral dark:prose-invert mt-4 max-w-none">
             <p>
-              I build automation systems for home care and service agencies —
+              I build automation systems for home care and service agencies:
               the unglamorous, mission-critical plumbing that keeps caregivers
               compliant, inboxes triaged, and payroll accurate.
             </p>
             <p>
               I started as a virtual assistant doing this work manually. That
               matters: I automate processes I&apos;ve personally run, so I know
-              where the edge cases hide — the caregiver whose certification
+              where the edge cases hide: the caregiver whose certification
               expires mid-shift, the call-off email at 6 AM, the break that
               spans a timesheet boundary.
             </p>

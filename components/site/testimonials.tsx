@@ -12,19 +12,19 @@ interface Testimonial {
 // with fewer than three is fine.
 const testimonials: Testimonial[] = [
   {
-    quote: "[TESTIMONIAL — pending]",
+    quote: "[TESTIMONIAL - pending]",
     author: "Agency operations lead",
     role: "Home care agency",
     placeholder: true,
   },
   {
-    quote: "[TESTIMONIAL — pending]",
+    quote: "[TESTIMONIAL - pending]",
     author: "Agency owner",
     role: "Home care agency",
     placeholder: true,
   },
   {
-    quote: "[TESTIMONIAL — pending]",
+    quote: "[TESTIMONIAL - pending]",
     author: "Colleague",
     role: "Operations team",
     placeholder: true,

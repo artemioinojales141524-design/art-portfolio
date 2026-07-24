@@ -26,7 +26,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProjects().find((p) => p.demoSlug === slug);
   return {
-    title: project ? `${project.title} — Demo` : "Demo",
+    title: project ? `${project.title} - Demo` : "Demo",
     description: project?.summary,
   };
 }
@@ -48,7 +48,7 @@ export default async function DemoPage({
             {project?.title ?? "Demo"}
           </h1>
           <p className="text-sm text-muted-foreground">
-            Simulated data — the logic is the real thing.
+            Simulated data, the logic is the real thing.
           </p>
         </div>
         {project && (

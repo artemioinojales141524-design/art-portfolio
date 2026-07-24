@@ -3,7 +3,7 @@ export const site = {
   brand: "Art The VA Specialist",
   tagline: "I build automation systems that run home care agencies",
   description:
-    "Art Inojales — CRM, Automation & AI Specialist. An interactive showroom of production automation: GoHighLevel workflows, n8n AI email routing, compliance dashboards, and payroll automation. Working replicas you can drive yourself.",
+    "Art Inojales - CRM, Automation & AI Specialist. An interactive showroom of production automation: GoHighLevel workflows, n8n AI email routing, compliance dashboards, and payroll automation. Working replicas you can drive yourself.",
   url: "https://artthevaspecialist.space",
   email: "artemioinojales141524@gmail.com",
   bookingUrl: "https://calendar.app.google/ogJ8XDdEYKstkCfw7",

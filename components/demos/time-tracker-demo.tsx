@@ -157,7 +157,7 @@ export default function TimeTrackerDemo() {
     ]);
     setState("clocked_out");
     setLastAction(
-      `Punched out at ${hhmm(new Date(now))}. Timesheet row written — no manual math.`
+      `Punched out at ${hhmm(new Date(now))}. Timesheet row written, no manual math.`
     );
   }
 
@@ -187,7 +187,7 @@ export default function TimeTrackerDemo() {
       <div className="border-b bg-muted/30 px-4 py-3">
         <p className="font-medium">VA Time Tracker</p>
         <p className="text-xs text-muted-foreground">
-          A state machine that makes invalid punches impossible — try it.
+          A state machine that makes invalid punches impossible, so try it.
         </p>
       </div>
 
@@ -240,7 +240,7 @@ export default function TimeTrackerDemo() {
 
           {state === "on_break" && (
             <p className="mt-2 text-xs text-amber-600 dark:text-amber-400">
-              Punch-out is disabled during a break — end the break first.
+              Punch-out is disabled during a break, so end the break first.
             </p>
           )}
 

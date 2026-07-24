@@ -6,7 +6,7 @@ import { getProjects } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Case studies of automation systems built for home care and service agencies — each with an interactive demo.",
+    "Case studies of automation systems built for home care and service agencies, each with an interactive demo.",
 };
 
 export default function WorkPage() {

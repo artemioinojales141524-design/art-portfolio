@@ -6,7 +6,7 @@ import { webApps } from "@/lib/apps";
 export const metadata: Metadata = {
   title: "Web Apps",
   description:
-    "Standalone web applications built from scratch — a POS & inventory system, an auto dashboard generator, a desktop-OS-style showcase, and a multi-tenant clinic management SaaS. Launch and drive each one.",
+    "Standalone web applications built from scratch: a POS & inventory system, an auto dashboard generator, a desktop-OS-style showcase, and a multi-tenant clinic management SaaS. Launch and drive each one.",
 };
 
 export default function AppsPage() {
@@ -20,7 +20,7 @@ export default function AppsPage() {
           Web Apps
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          Beyond CRM automation, I build full applications — no platform, no
+          Beyond CRM automation, I build full applications, no platform, no
           builder, just code. Each one below is the real, working app. Click
           Launch and it opens in a new tab; drive it as hard as you like.
         </p>
@@ -79,7 +79,7 @@ export default function AppsPage() {
       </div>
 
       <p className="mt-10 text-sm text-muted-foreground">
-        Poultry POS, MidasBoard, and Automation OS run fully in your browser —
+        Poultry POS, MidasBoard, and Automation OS run fully in your browser,
         nothing you type or upload is sent to a server. ClinicFlow is a real
         multi-tenant application with its own live database; the demo account
         above is pre-loaded with fully synthetic data.

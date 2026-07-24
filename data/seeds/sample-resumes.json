@@ -2,12 +2,12 @@
   {
     "id": "logistics-lead",
     "name": "Candidate A",
-    "headline": "Operations & hiring lead — logistics background",
+    "headline": "Operations & hiring lead - logistics background",
     "fileType": "PDF · text layer",
-    "extractNote": "Text-based PDF — read directly, no OCR needed.",
+    "extractNote": "Text-based PDF - read directly, no OCR needed.",
     "summary": "Six years in freight logistics. Ran an end-to-end hiring desk for a 20-driver team and owned the weekly shift calendar. No healthcare experience.",
     "scores": [
-      { "role": "Recruiter", "score": 3, "why": "Led end-to-end hiring for a 20-person team — sourcing to onboarding." },
+      { "role": "Recruiter", "score": 3, "why": "Led end-to-end hiring for a 20-person team, from sourcing to onboarding." },
       { "role": "Scheduler", "score": 2, "why": "Two years owning driver shift calendars and coverage." },
       { "role": "Admin", "score": 2, "why": "Maintained records, reports, and internal documentation." },
       { "role": "Customer Support", "score": 2, "why": "Handled dispatcher and client escalations daily." },
@@ -20,9 +20,9 @@
   {
     "id": "medical-office",
     "name": "Candidate B",
-    "headline": "Medical office assistant — clinic background",
+    "headline": "Medical office assistant - clinic background",
     "fileType": "Word .docx",
-    "extractNote": "Word file — converted to Google Doc, exported as text.",
+    "extractNote": "Word file - converted to Google Doc, exported as text.",
     "summary": "Four years in a multi-provider clinic: patient intake, insurance claims, and billing. Strong healthcare exposure, lighter on recruiting.",
     "scores": [
       { "role": "Recruiter", "score": 0, "why": "No hiring or sourcing responsibilities shown." },
@@ -38,10 +38,10 @@
   {
     "id": "scanned-support",
     "name": "Candidate C",
-    "headline": "Customer support specialist — scanned résumé",
+    "headline": "Customer support specialist - scanned résumé",
     "fileType": "PDF · scanned (image)",
-    "extractNote": "Image-based PDF — routed through Google OCR before scoring.",
-    "summary": "Five years in BPO customer support and quality evaluation. Résumé submitted as a phone photo — no text layer, OCR required.",
+    "extractNote": "Image-based PDF - routed through Google OCR before scoring.",
+    "summary": "Five years in BPO customer support and quality evaluation. Résumé submitted as a phone photo, no text layer, OCR required.",
     "scores": [
       { "role": "Recruiter", "score": 0, "why": "No recruiting responsibilities shown." },
       { "role": "Scheduler", "score": 1, "why": "Managed own shift bids; no team scheduling." },

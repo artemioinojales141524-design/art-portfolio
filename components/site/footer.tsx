@@ -22,7 +22,7 @@ export function Footer() {
             </a>
             <span aria-hidden="true">·</span>
             <a
-              href={gmailCompose("Inquiry — Art Inojales")}
+              href={gmailCompose("Inquiry - Art Inojales")}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-foreground"

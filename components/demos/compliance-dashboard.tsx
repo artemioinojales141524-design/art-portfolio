@@ -201,13 +201,13 @@ export default function ComplianceDashboard() {
   return (
     <div className="overflow-hidden rounded-xl border">
       <div className="border-b bg-muted/30 px-4 py-3">
-        <p className="font-medium">Caregiver Compliance — Sunrise Home Care</p>
+        <p className="font-medium">Caregiver Compliance - Sunrise Home Care</p>
         <p className="text-xs text-muted-foreground">
           Simulated roster · statuses recomputed live from certification dates
         </p>
         <p className="mt-1 text-xs italic text-muted-foreground">
           In production, this dashboard embeds directly inside the GHL dashboard
-          menu — no separate login.
+          menu, no separate login.
         </p>
       </div>
 

@@ -6,15 +6,15 @@ import { CtaLink } from "@/components/site/cta-link";
 import { gmailCompose, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Hire Art Inojales — CRM, Automation & AI Specialist" },
+  title: { absolute: "Hire Art Inojales - CRM, Automation & AI Specialist" },
   description:
-    "Hire Art Inojales — CRM, Automation & AI Specialist. 59 production GoHighLevel workflows, an AI email orchestrator, a compliance dashboard, and payroll automation, all running in a live home care operation.",
+    "Hire Art Inojales - CRM, Automation & AI Specialist. 59 production GoHighLevel workflows, an AI email orchestrator, a compliance dashboard, and payroll automation, all running in a live home care operation.",
 };
 
 const bring = [
   {
     lead: "I ship working systems, not configurations.",
-    body: "Every flagship on this site went from “manual process someone forgets” to “system that cannot forget” — scoped, built, hardened, and documented by me end to end.",
+    body: "Every flagship on this site went from “manual process someone forgets” to “system that cannot forget”, scoped, built, hardened, and documented by me end to end.",
   },
   {
     lead: "I automate processes I’ve personally run.",
@@ -22,7 +22,7 @@ const bring = [
   },
   {
     lead: "I write it down.",
-    body: "Every system ships with an SOP and a handoff walkthrough. Your team owns the system — not me.",
+    body: "Every system ships with an SOP and a handoff walkthrough. Your team owns the system, not me.",
   },
   {
     lead: "I work outcome-first.",
@@ -97,11 +97,11 @@ const faq = [
   },
   {
     q: "Role types",
-    a: "Full-time remote — CRM Specialist, Automation Specialist, GHL Specialist, AI Operations.",
+    a: "Full-time remote: CRM Specialist, Automation Specialist, GHL Specialist, AI Operations.",
   },
   {
     q: "Can I see a real build, not a replica?",
-    a: "Yes — sanitized screenshots and SOPs are linked from each case study, and I’m happy to do a live screen-share walkthrough of production systems (client data redacted) in an interview.",
+    a: "Yes, sanitized screenshots and SOPs are linked from each case study, and I’m happy to do a live screen-share walkthrough of production systems (client data redacted) in an interview.",
   },
   {
     q: "References",
@@ -122,7 +122,7 @@ export default function HirePage() {
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
           I&apos;m Art Inojales. I design, build, and maintain the automation
-          layer of a home care staffing operation — 59 production GoHighLevel
+          layer of a home care staffing operation, 59 production GoHighLevel
           workflows, an AI email orchestrator, a compliance dashboard, and a
           payroll time tracker, all running in a live business today. This page
           is the short version for hiring managers. The rest of the site is the
@@ -142,7 +142,7 @@ export default function HirePage() {
             nativeButton={false}
             render={
               <a
-                href={gmailCompose("Hiring inquiry — Art Inojales")}
+                href={gmailCompose("Hiring inquiry - Art Inojales")}
                 target="_blank"
                 rel="noopener noreferrer"
               />
@@ -153,7 +153,7 @@ export default function HirePage() {
           </Button>
         </div>
         <p className="mt-3 text-sm text-muted-foreground">
-          Opens Gmail compose — or write to{" "}
+          Opens Gmail compose, or write to{" "}
           <span className="font-medium text-foreground">{site.email}</span>
         </p>
       </header>
@@ -203,7 +203,7 @@ export default function HirePage() {
         </div>
         <p className="mt-4 text-sm text-muted-foreground">
           Plus 59 production GHL workflows across recruiting, compliance, lead
-          nurture, and operations —{" "}
+          nurture, and operations,{" "}
           <Link
             href="/workflows"
             className="font-medium text-primary hover:underline"
@@ -267,7 +267,7 @@ export default function HirePage() {
             nativeButton={false}
             render={
               <a
-                href={gmailCompose("Hiring inquiry — Art Inojales")}
+                href={gmailCompose("Hiring inquiry - Art Inojales")}
                 target="_blank"
                 rel="noopener noreferrer"
               />

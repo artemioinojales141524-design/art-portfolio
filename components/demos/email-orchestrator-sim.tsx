@@ -73,7 +73,7 @@ function buildReplay(subject: string, body: string): DemoDefinition {
       activeNodeId: "classify",
       edgeId: "e-parse-classify",
       outputText: rule
-        ? `Intent detected: ${routeLabel} — matched ${matched
+        ? `Intent detected: ${routeLabel}, matched ${matched
             .slice(0, 3)
             .map((m) => `"${m}"`)
             .join(", ")}`

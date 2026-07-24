@@ -42,7 +42,7 @@ export function WorkflowDemo({
         <div className="mt-3">
           <Button onClick={run}>
             <Play data-icon="inline-start" />
-            {runKey ? `${buttonLabel} — run again` : buttonLabel}
+            {runKey ? `${buttonLabel} - run again` : buttonLabel}
           </Button>
         </div>
       </div>

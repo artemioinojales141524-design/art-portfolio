@@ -20,7 +20,7 @@ export function LeadForm({ sourcePage = "/contact" }: { sourcePage?: string }) {
     return (
       <div className="rounded-lg border bg-accent p-6 text-center">
         <p className="font-medium text-accent-foreground">
-          Got it — I&apos;ll reply within one business day.
+          Got it, I&apos;ll reply within one business day.
         </p>
         <p className="mt-1 text-sm text-muted-foreground">
           Want to skip the wait? Grab a time on the calendar.

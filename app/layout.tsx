@@ -19,12 +19,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.brand} — Automation Showroom`,
-    template: `%s — ${site.brand}`,
+    default: `${site.brand} - Automation Showroom`,
+    template: `%s - ${site.brand}`,
   },
   description: site.description,
   openGraph: {
-    title: `${site.brand} — Automation Showroom`,
+    title: `${site.brand} - Automation Showroom`,
     description: site.description,
     url: site.url,
     siteName: site.brand,

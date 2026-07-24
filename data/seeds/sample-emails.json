@@ -3,7 +3,7 @@
     "id": "calloff",
     "from": "d.reyes@example.com",
     "subject": "Can't make my shift today",
-    "body": "Hi, this is Dana. I woke up sick and can't make my 8am shift with Mrs. H today. So sorry for the short notice — can someone cover my shift?"
+    "body": "Hi, this is Dana. I woke up sick and can't make my 8am shift with Mrs. H today. So sorry for the short notice, can someone cover my shift?"
   },
   {
     "id": "application",
@@ -33,7 +33,7 @@
     "id": "spam",
     "from": "deals@example-marketing.net",
     "subject": "Limited time offer for your business!!!",
-    "body": "Congratulations! You've been selected for our limited time offer — guaranteed ranking on page one with our SEO services. Click now, winner!"
+    "body": "Congratulations! You've been selected for our limited time offer, guaranteed ranking on page one with our SEO services. Click now, winner!"
   },
   {
     "id": "unclear",

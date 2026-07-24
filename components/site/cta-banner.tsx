@@ -2,7 +2,7 @@ import { CtaLink } from "@/components/site/cta-link";
 
 export function CtaBanner({
   heading = "Want a system like this running your agency?",
-  body = "Book a 30-minute call. Bring your messiest process — I'll tell you exactly how I'd automate it.",
+  body = "Book a 30-minute call. Bring your messiest process, and I'll tell you exactly how I'd automate it.",
 }: {
   heading?: string;
   body?: string;

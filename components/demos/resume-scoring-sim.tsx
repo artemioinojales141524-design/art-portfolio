@@ -53,7 +53,7 @@ function buildReplay(resume: SampleResume): DemoDefinition {
     {
       activeNodeId: "score",
       edgeId: "e-extract-score",
-      outputText: "Scored against the 8-role rubric — score the skill, not the industry",
+      outputText: "Scored against the 8-role rubric: score the skill, not the industry",
       delayMs: 1100,
     },
     {
@@ -71,7 +71,7 @@ function buildReplay(resume: SampleResume): DemoDefinition {
     {
       activeNodeId: "drain",
       edgeId: "e-format-drain",
-      outputText: "Source résumé moved out of intake — queue self-drains, no repeats",
+      outputText: "Source résumé moved out of intake, queue self-drains, no repeats",
       delayMs: 700,
     },
   ];
@@ -153,7 +153,7 @@ export default function ResumeScoringSim() {
       <div className="rounded-xl border p-4">
         <p className="font-medium">Pick a sample résumé</p>
         <p className="text-xs text-muted-foreground">
-          Three real-world shapes — a text PDF, a Word doc, and a scanned photo
+          Three real-world shapes: a text PDF, a Word doc, and a scanned photo
           that needs OCR. Watch it run the pipeline, then read the scorecard.
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-3">

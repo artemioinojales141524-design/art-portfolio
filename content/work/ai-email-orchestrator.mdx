@@ -6,7 +6,7 @@ category: "n8n"
 platforms:
   - "n8n"
   - "Gmail"
-summary: "An n8n workflow that reads every inbound email, classifies the intent, and routes it to the right person or automated action — before anyone opens the inbox."
+summary: "An n8n workflow that reads every inbound email, classifies the intent, and routes it to the right person or automated action, before anyone opens the inbox."
 problem: "A shared inbox received applications, client inquiries, scheduling changes, and vendor emails all mixed together. Urgent messages sat unread for hours while staff triaged manually."
 outcome: "Every inbound email is classified and routed within seconds. Urgent scheduling changes ping the right coordinator immediately instead of waiting in a pile."
 metrics:
@@ -37,7 +37,7 @@ sortOrder: 2
 ## The problem
 
 One shared inbox. Job applications, client family inquiries, caregiver call-offs,
-scheduling changes, invoices — all landing in the same place, all waiting for a human
+scheduling changes, invoices, all landing in the same place, all waiting for a human
 to read them and forward them to the right person.
 
 The dangerous ones were the time-sensitive ones: a caregiver calling off a shift at
@@ -47,15 +47,15 @@ The dangerous ones were the time-sensitive ones: a caregiver calling off a shift
 
 An email orchestration workflow in n8n that acts as a full-time triage assistant:
 
-- **Intent classification** — every inbound email runs through a keyword engine that
+- **Intent classification** - every inbound email runs through a keyword engine that
   identifies what it is: application, client inquiry, call-off, scheduling change,
   billing, or spam.
-- **Smart routing** — each intent has a destination. Call-offs alert the on-call
+- **Smart routing** - each intent has a destination. Call-offs alert the on-call
   coordinator instantly. Applications flow into the recruitment pipeline. Billing goes
   to the bookkeeper.
-- **Automated first responses** — applicants get an acknowledgment with next steps
+- **Automated first responses** - applicants get an acknowledgment with next steps
   immediately, so good candidates don't go cold.
-- **Escalation rules** — anything the engine can't classify confidently goes to a
+- **Escalation rules** - anything the engine can't classify confidently goes to a
   human review queue rather than being guessed at.
 
 ## Why it matters for your agency
@@ -69,7 +69,7 @@ the actual routing logic.
 ## Under the hood
 
 The production workflow runs in n8n with a Gmail trigger. Classification uses a
-keyword ruleset engine — deterministic and auditable, no black-box AI deciding where a
+keyword ruleset engine, deterministic and auditable, no black-box AI deciding where a
 client complaint goes. Routing actions include Slack alerts, SMS via the agency's CRM,
 label + folder moves, and template replies. The demo on this page replays the same
 decision tree with simulated data.

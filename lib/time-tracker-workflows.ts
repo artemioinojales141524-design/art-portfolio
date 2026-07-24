@@ -17,7 +17,7 @@ export const timeTrackerWorkflows: NamedWorkflow[] = [
     demoSlug: "tt-wf1-ot-timeoff",
     title: "WF-1 · Overtime & Time-Off Request",
     description:
-      "The full lifecycle of a VA overtime or time-off request — from form submission to client approval and recordkeeping.",
+      "The full lifecycle of a VA overtime or time-off request, from form submission to client approval and recordkeeping.",
     buttonLabel: "Form submitted",
     definition: {
       nodes: [
@@ -61,7 +61,7 @@ export const timeTrackerWorkflows: NamedWorkflow[] = [
         { id: "skip", label: "Skip", sublabel: "Not a notify day", kind: "error", x: 690, y: 230 },
         { id: "getrows", label: "Get Timesheet Rows", sublabel: "read: sheet", kind: "action", x: 690, y: 0 },
         { id: "valist", label: "Build VA List", sublabel: "Merge pay-period data", kind: "action", x: 920, y: 0 },
-        { id: "loop", label: "Loop — One VA at a Time", sublabel: "SplitInBatches", kind: "action", x: 1150, y: 0 },
+        { id: "loop", label: "Loop - One VA at a Time", sublabel: "SplitInBatches", kind: "action", x: 1150, y: 0 },
         { id: "send", label: "Send Review Email to VA", sublabel: "send: message", kind: "action", x: 1380, y: 0 },
       ],
       edges: [
@@ -74,7 +74,7 @@ export const timeTrackerWorkflows: NamedWorkflow[] = [
         { id: "e-loop-send", source: "loop", target: "send" },
       ],
       steps: [
-        { activeNodeId: "trigger", outputText: "Triggered — checking today's date", delayMs: 400 },
+        { activeNodeId: "trigger", outputText: "Triggered, checking today's date", delayMs: 400 },
         { activeNodeId: "calc", edgeId: "e-trigger-calc", outputText: "Calculated current pay period from anchor date", delayMs: 800 },
         { activeNodeId: "notifyday", edgeId: "e-calc-notifyday", outputText: "Cut-off Monday reached · notify day = true", delayMs: 800 },
         { activeNodeId: "getrows", edgeId: "e-notifyday-getrows", outputText: "Pulled timesheet rows from Google Sheets", delayMs: 700 },
@@ -111,7 +111,7 @@ export const timeTrackerWorkflows: NamedWorkflow[] = [
         { id: "e-vaemail-upload", source: "vaemail", target: "upload" },
       ],
       steps: [
-        { activeNodeId: "trigger", outputText: "Payday check — is today a pay date?", delayMs: 400 },
+        { activeNodeId: "trigger", outputText: "Payday check, is today a pay date?", delayMs: 400 },
         { activeNodeId: "getrows", edgeId: "e-trigger-getrows", outputText: "Read VA roster · name, email, sheet ID, folder ID", delayMs: 800 },
         { activeNodeId: "code", edgeId: "e-getrows-code", outputText: "Matched today to pay period · built export URL per VA", delayMs: 800 },
         { activeNodeId: "export", edgeId: "e-code-export", outputText: "Exported timesheet tab as PDF", delayMs: 800 },

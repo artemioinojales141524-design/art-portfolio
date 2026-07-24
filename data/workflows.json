@@ -1,7 +1,7 @@
 [
   {
     "id": "wf-01",
-    "display_name": "WF-01 — New Lead Form → Booked Call Sequence",
+    "display_name": "WF-01 - New Lead Form → Booked Call Sequence",
     "category": "Lead Generation & Nurture",
     "stack": ["GHL"],
     "problem": "New enquiries arrived through the website form, but nothing automatically moved them toward booking a call, so follow-up depended on someone noticing in time.",
@@ -10,7 +10,7 @@
   },
   {
     "id": "wf-02",
-    "display_name": "WF-02 — Lead Reply → Route & Process Response",
+    "display_name": "WF-02 - Lead Reply → Route & Process Response",
     "category": "Lead Generation & Nurture",
     "stack": ["GHL"],
     "problem": "When a lead replied, the message sat until a coordinator manually read and routed it.",
@@ -19,7 +19,7 @@
   },
   {
     "id": "wf-03",
-    "display_name": "WF-03 — Appointment Link Clicked → Follow-Up Reminder",
+    "display_name": "WF-03 - Appointment Link Clicked → Follow-Up Reminder",
     "category": "Lead Generation & Nurture",
     "stack": ["GHL"],
     "problem": "Leads who clicked the scheduling link but didn't finish booking slipped through with no nudge.",
@@ -28,7 +28,7 @@
   },
   {
     "id": "wf-04",
-    "display_name": "WF-04 — Appointment Booked → Confirmation & Reminder",
+    "display_name": "WF-04 - Appointment Booked → Confirmation & Reminder",
     "category": "Lead Generation & Nurture",
     "stack": ["GHL"],
     "problem": "Booked calls were missed because confirmations and reminders were sent by hand, if at all.",
@@ -37,7 +37,7 @@
   },
   {
     "id": "wf-05",
-    "display_name": "WF-05 — Family Inquiry Form → Coordinator Alert",
+    "display_name": "WF-05 - Family Inquiry Form → Coordinator Alert",
     "category": "Lead Generation & Nurture",
     "stack": ["GHL"],
     "problem": "Family enquiries could wait unseen until someone happened to check the inbox.",
@@ -46,7 +46,7 @@
   },
   {
     "id": "wf-06",
-    "display_name": "WF-06 — Multi-Month Lead Nurture Email Sequence",
+    "display_name": "WF-06 - Multi-Month Lead Nurture Email Sequence",
     "category": "Lead Generation & Nurture",
     "stack": ["GHL"],
     "problem": "Leads who weren't ready to buy went cold, because long-term follow-up relied on someone remembering to email them for months.",
@@ -55,7 +55,7 @@
   },
   {
     "id": "wf-07",
-    "display_name": "WF-07 — Email Reply → Smart Auto-Response",
+    "display_name": "WF-07 - Email Reply → Smart Auto-Response",
     "category": "Lead Generation & Nurture",
     "stack": ["GHL", "n8n"],
     "problem": "Inbound email replies waited for a person to read and respond, slowing every conversation.",
@@ -64,7 +64,7 @@
   },
   {
     "id": "wf-08",
-    "display_name": "WF-08 — Prospect Campaign · Multi-Touch Series",
+    "display_name": "WF-08 - Prospect Campaign · Multi-Touch Series",
     "category": "Lead Generation & Nurture",
     "stack": ["GHL"],
     "problem": "Prospect outreach was one-and-done, so agencies that didn't respond the first time were never followed up.",
@@ -73,7 +73,7 @@
   },
   {
     "id": "wf-09",
-    "display_name": "WF-09 — Prospect Campaign · Seasonal Holiday Series",
+    "display_name": "WF-09 - Prospect Campaign · Seasonal Holiday Series",
     "category": "Lead Generation & Nurture",
     "stack": ["GHL"],
     "problem": "Timely seasonal outreach to prospects required manually scheduling a send around each holiday.",
@@ -82,7 +82,7 @@
   },
   {
     "id": "wf-10",
-    "display_name": "WF-10 — Missed Call → Instant Text Back",
+    "display_name": "WF-10 - Missed Call → Instant Text Back",
     "category": "Missed Call Recovery",
     "stack": ["GHL"],
     "problem": "Missed inbound calls often meant a lost lead, because no one called back in time.",
@@ -91,7 +91,7 @@
   },
   {
     "id": "wf-11",
-    "display_name": "WF-11 — Lead Reply → Notify Internal Team",
+    "display_name": "WF-11 - Lead Reply → Notify Internal Team",
     "category": "Missed Call Recovery",
     "stack": ["GHL"],
     "problem": "When a lead replied, the internal team didn't always find out quickly enough to act.",
@@ -100,7 +100,7 @@
   },
   {
     "id": "wf-12",
-    "display_name": "WF-12 — AI Call Answered (New Contact) → Route & Notify",
+    "display_name": "WF-12 - AI Call Answered (New Contact) → Route & Notify",
     "category": "AI Call Handling",
     "stack": ["GHL", "AI Voice"],
     "problem": "New inbound calls handled by the AI receptionist still needed a person to log the contact and route it.",
@@ -109,7 +109,7 @@
   },
   {
     "id": "wf-13",
-    "display_name": "WF-13 — AI Call → Needs Review → Route & Notify",
+    "display_name": "WF-13 - AI Call → Needs Review → Route & Notify",
     "category": "AI Call Handling",
     "stack": ["GHL", "AI Voice"],
     "problem": "Calls that needed human review could sit unassigned with no clear owner.",
@@ -118,7 +118,7 @@
   },
   {
     "id": "wf-14",
-    "display_name": "WF-14 — AI Call → Qualified / Categorized → Route & Notify",
+    "display_name": "WF-14 - AI Call → Qualified / Categorized → Route & Notify",
     "category": "AI Call Handling",
     "stack": ["GHL", "AI Voice"],
     "problem": "Qualified callers weren't consistently categorized or advanced in the pipeline.",
@@ -127,7 +127,7 @@
   },
   {
     "id": "wf-15",
-    "display_name": "WF-15 — AI Call → Follow-Up In Progress → Route & Notify",
+    "display_name": "WF-15 - AI Call → Follow-Up In Progress → Route & Notify",
     "category": "AI Call Handling",
     "stack": ["GHL", "AI Voice"],
     "problem": "Follow-up calls lacked a tracked status, so it was unclear which were still in progress.",
@@ -136,7 +136,7 @@
   },
   {
     "id": "wf-16",
-    "display_name": "WF-16 — Authorization Expiry → 30-Day Coordinator Reminder",
+    "display_name": "WF-16 - Authorization Expiry → 30-Day Coordinator Reminder",
     "category": "Client Authorization Expiry",
     "stack": ["GHL"],
     "problem": "Client service authorizations could lapse because no one tracked expiry dates a month ahead.",
@@ -145,7 +145,7 @@
   },
   {
     "id": "wf-17",
-    "display_name": "WF-17 — Authorization Expiry → 14-Day Coordinator Reminder",
+    "display_name": "WF-17 - Authorization Expiry → 14-Day Coordinator Reminder",
     "category": "Client Authorization Expiry",
     "stack": ["GHL"],
     "problem": "Authorizations nearing expiry needed a closer-in reminder that manual tracking often missed.",
@@ -154,7 +154,7 @@
   },
   {
     "id": "wf-18",
-    "display_name": "WF-18 — Authorization Expiry → 7-Day Coordinator Reminder",
+    "display_name": "WF-18 - Authorization Expiry → 7-Day Coordinator Reminder",
     "category": "Client Authorization Expiry",
     "stack": ["GHL"],
     "problem": "The final week before an authorization lapse is critical and easy to miss manually.",
@@ -163,7 +163,7 @@
   },
   {
     "id": "wf-19",
-    "display_name": "WF-19 — Credential Compliance Monitor (Compliant / Expiring / Non-Compliant)",
+    "display_name": "WF-19 - Credential Compliance Monitor (Compliant / Expiring / Non-Compliant)",
     "category": "Compliance & Credentials",
     "stack": ["GHL"],
     "problem": "Knowing which caregivers were compliant, expiring soon, or non-compliant meant manually auditing records.",
@@ -172,7 +172,7 @@
   },
   {
     "id": "wf-20",
-    "display_name": "WF-20 — Credential Expiry → 30-Day Reminder",
+    "display_name": "WF-20 - Credential Expiry → 30-Day Reminder",
     "category": "Compliance & Credentials",
     "stack": ["GHL"],
     "problem": "Caregiver credentials expired because renewals weren't tracked in advance.",
@@ -181,7 +181,7 @@
   },
   {
     "id": "wf-21",
-    "display_name": "WF-21 — Credential Expiry → 20-Day Reminder",
+    "display_name": "WF-21 - Credential Expiry → 20-Day Reminder",
     "category": "Compliance & Credentials",
     "stack": ["GHL"],
     "problem": "As a credential deadline approached, mid-range reminders were easy to miss manually.",
@@ -190,7 +190,7 @@
   },
   {
     "id": "wf-22",
-    "display_name": "WF-22 — Credential Expiry → 10-Day Reminder",
+    "display_name": "WF-22 - Credential Expiry → 10-Day Reminder",
     "category": "Compliance & Credentials",
     "stack": ["GHL"],
     "problem": "Credentials still lapsed in the final stretch when no closer-in reminder existed.",
@@ -199,7 +199,7 @@
   },
   {
     "id": "wf-23",
-    "display_name": "WF-23 — Credential Expiry → 5-Day Reminder",
+    "display_name": "WF-23 - Credential Expiry → 5-Day Reminder",
     "category": "Compliance & Credentials",
     "stack": ["GHL"],
     "problem": "The last few days before a credential lapse are critical and easy to overlook.",
@@ -208,7 +208,7 @@
   },
   {
     "id": "wf-24",
-    "display_name": "WF-24 — Credential Expired → Update Status",
+    "display_name": "WF-24 - Credential Expired → Update Status",
     "category": "Compliance & Credentials",
     "stack": ["GHL"],
     "problem": "When a credential lapsed, the caregiver's compliance status had to be changed manually.",
@@ -217,7 +217,7 @@
   },
   {
     "id": "wf-25",
-    "display_name": "WF-25 — Credential Renewed → Update Eligibility",
+    "display_name": "WF-25 - Credential Renewed → Update Eligibility",
     "category": "Compliance & Credentials",
     "stack": ["GHL"],
     "problem": "After renewing, a caregiver's eligibility had to be manually restored.",
@@ -226,7 +226,7 @@
   },
   {
     "id": "wf-26",
-    "display_name": "WF-26 — Custom Date Reminder → Post-Expiry (1 Day After)",
+    "display_name": "WF-26 - Custom Date Reminder → Post-Expiry (1 Day After)",
     "category": "Compliance & Credentials",
     "stack": ["GHL"],
     "problem": "Items that expired without renewal had no automatic escalation the day after.",
@@ -235,7 +235,7 @@
   },
   {
     "id": "wf-27",
-    "display_name": "WF-27 — Contact Change → Keep Opportunity Record In Sync",
+    "display_name": "WF-27 - Contact Change → Keep Opportunity Record In Sync",
     "category": "Compliance & Credentials",
     "stack": ["GHL"],
     "problem": "When a contact was created or edited, the linked opportunity record had to be updated by hand.",
@@ -244,7 +244,7 @@
   },
   {
     "id": "wf-28",
-    "display_name": "WF-28 — Applicant Intake · Webform → Tag & Enter Pipeline",
+    "display_name": "WF-28 - Applicant Intake · Webform → Tag & Enter Pipeline",
     "category": "Recruitment & Onboarding",
     "stack": ["GHL"],
     "problem": "New applicants submitted a form but had to be manually tagged and added to the hiring pipeline.",
@@ -253,7 +253,7 @@
   },
   {
     "id": "wf-29",
-    "display_name": "WF-29 — Screening Passed → Start Booking Sequence",
+    "display_name": "WF-29 - Screening Passed → Start Booking Sequence",
     "category": "Recruitment & Onboarding",
     "stack": ["GHL"],
     "problem": "Applicants who passed screening waited on a person to invite them to book an interview.",
@@ -262,7 +262,7 @@
   },
   {
     "id": "wf-30",
-    "display_name": "WF-30 — Interview Booked → Confirmation & Reminders",
+    "display_name": "WF-30 - Interview Booked → Confirmation & Reminders",
     "category": "Recruitment & Onboarding",
     "stack": ["GHL"],
     "problem": "Booked interviews were missed when confirmations and reminders weren't sent manually.",
@@ -271,7 +271,7 @@
   },
   {
     "id": "wf-31",
-    "display_name": "WF-31 — Interview Attendance → Route Showed / No-Show / Cancelled",
+    "display_name": "WF-31 - Interview Attendance → Route Showed / No-Show / Cancelled",
     "category": "Recruitment & Onboarding",
     "stack": ["GHL"],
     "problem": "Tracking who showed, no-showed, or cancelled interviews was a manual, error-prone step.",
@@ -280,7 +280,7 @@
   },
   {
     "id": "wf-32",
-    "display_name": "WF-32 — Initial Interview → Route Passed / Failed / Shortlisted",
+    "display_name": "WF-32 - Initial Interview → Route Passed / Failed / Shortlisted",
     "category": "Recruitment & Onboarding",
     "stack": ["GHL"],
     "problem": "Interview outcomes had to be manually recorded and the candidate manually advanced.",
@@ -289,7 +289,7 @@
   },
   {
     "id": "wf-33",
-    "display_name": "WF-33 — Client Interview → Route Outcome → Start Onboarding",
+    "display_name": "WF-33 - Client Interview → Route Outcome → Start Onboarding",
     "category": "Recruitment & Onboarding",
     "stack": ["GHL"],
     "problem": "After a client interview, moving a passing candidate into onboarding was a manual handoff.",
@@ -298,7 +298,7 @@
   },
   {
     "id": "wf-34",
-    "display_name": "WF-34 — Re-Screening → Route Passed / Failed",
+    "display_name": "WF-34 - Re-Screening → Route Passed / Failed",
     "category": "Recruitment & Onboarding",
     "stack": ["GHL"],
     "problem": "Candidates needing re-screening had no automated path back into the process.",
@@ -307,7 +307,7 @@
   },
   {
     "id": "wf-35",
-    "display_name": "WF-35 — Documentation Pending → Send Paperwork Links",
+    "display_name": "WF-35 - Documentation Pending → Send Paperwork Links",
     "category": "Recruitment & Onboarding",
     "stack": ["GHL"],
     "problem": "Candidates waiting on paperwork had to be manually sent the right document links.",
@@ -316,7 +316,7 @@
   },
   {
     "id": "wf-36",
-    "display_name": "WF-36 — Documentation Sent → Start Completion Follow-Up",
+    "display_name": "WF-36 - Documentation Sent → Start Completion Follow-Up",
     "category": "Recruitment & Onboarding",
     "stack": ["GHL"],
     "problem": "Sent paperwork often stalled because no one followed up on completion.",
@@ -325,7 +325,7 @@
   },
   {
     "id": "wf-37",
-    "display_name": "WF-37 — Training In Progress → Send Login Details",
+    "display_name": "WF-37 - Training In Progress → Send Login Details",
     "category": "Recruitment & Onboarding",
     "stack": ["GHL"],
     "problem": "Candidates starting training needed login details sent manually.",
@@ -334,7 +334,7 @@
   },
   {
     "id": "wf-38",
-    "display_name": "WF-38 — Training Completed → Update Onboarding Status",
+    "display_name": "WF-38 - Training Completed → Update Onboarding Status",
     "category": "Recruitment & Onboarding",
     "stack": ["GHL"],
     "problem": "Completed training had to be manually reflected in the candidate's onboarding status.",
@@ -343,7 +343,7 @@
   },
   {
     "id": "wf-39",
-    "display_name": "WF-39 — Onboarding Started → Create Login Credentials",
+    "display_name": "WF-39 - Onboarding Started → Create Login Credentials",
     "category": "Recruitment & Onboarding",
     "stack": ["GHL"],
     "problem": "Starting onboarding required manually provisioning the new hire's login credentials.",
@@ -352,7 +352,7 @@
   },
   {
     "id": "wf-40",
-    "display_name": "WF-40 — New Hire Onboarding → Welcome Sequence",
+    "display_name": "WF-40 - New Hire Onboarding → Welcome Sequence",
     "category": "Recruitment & Onboarding",
     "stack": ["GHL"],
     "problem": "New caregivers didn't always receive a consistent welcome and orientation.",
@@ -361,7 +361,7 @@
   },
   {
     "id": "wf-41",
-    "display_name": "WF-41 — Active Status Reached → Clean Up Temporary Records",
+    "display_name": "WF-41 - Active Status Reached → Clean Up Temporary Records",
     "category": "Recruitment & Onboarding",
     "stack": ["GHL"],
     "problem": "Once a hire became active, leftover temporary records had to be cleaned up by hand.",
@@ -370,7 +370,7 @@
   },
   {
     "id": "wf-42",
-    "display_name": "WF-42 — Applicant → Start Compliance Review",
+    "display_name": "WF-42 - Applicant → Start Compliance Review",
     "category": "Recruitment & Onboarding",
     "stack": ["GHL"],
     "problem": "Moving an applicant into compliance review was a manual status change.",
@@ -379,7 +379,7 @@
   },
   {
     "id": "wf-43",
-    "display_name": "WF-43 — Re-Hire · Rehirable Tag → Process Status Change",
+    "display_name": "WF-43 - Re-Hire · Rehirable Tag → Process Status Change",
     "category": "Recruitment & Onboarding",
     "stack": ["GHL"],
     "problem": "Former staff eligible for rehire weren't systematically re-engaged.",
@@ -388,7 +388,7 @@
   },
   {
     "id": "wf-44",
-    "display_name": "WF-44 — Re-Hire → Send Booking Invitation",
+    "display_name": "WF-44 - Re-Hire → Send Booking Invitation",
     "category": "Recruitment & Onboarding",
     "stack": ["GHL"],
     "problem": "Re-hiring candidates had to be manually invited to book.",
@@ -397,7 +397,7 @@
   },
   {
     "id": "wf-45",
-    "display_name": "WF-45 — Pipeline Stage Changed → Auto-Create Task & Notify Recruiter",
+    "display_name": "WF-45 - Pipeline Stage Changed → Auto-Create Task & Notify Recruiter",
     "category": "Recruitment & Onboarding",
     "stack": ["GHL"],
     "problem": "When a candidate moved stages, recruiters had to remember to create the next task themselves.",
@@ -406,7 +406,7 @@
   },
   {
     "id": "wf-46",
-    "display_name": "WF-46 — Recruiter Task Pending → Send Reminder",
+    "display_name": "WF-46 - Recruiter Task Pending → Send Reminder",
     "category": "Recruitment & Onboarding",
     "stack": ["GHL"],
     "problem": "Pending recruiter tasks were forgotten without a nudge.",
@@ -415,7 +415,7 @@
   },
   {
     "id": "wf-47",
-    "display_name": "WF-47 — Virtual Assistant Acquisition Outreach",
+    "display_name": "WF-47 - Virtual Assistant Acquisition Outreach",
     "category": "VA Acquisition",
     "stack": ["GHL"],
     "problem": "Sourcing and onboarding virtual assistants for each client account was a repeated, manual outreach effort.",
@@ -424,7 +424,7 @@
   },
   {
     "id": "wf-48",
-    "display_name": "WF-48 — Service Completed → Request Google Review",
+    "display_name": "WF-48 - Service Completed → Request Google Review",
     "category": "Reviews & Reputation",
     "stack": ["GHL"],
     "problem": "Happy clients rarely left reviews because no one consistently asked at the right moment.",
@@ -433,7 +433,7 @@
   },
   {
     "id": "wf-49",
-    "display_name": "WF-49 — Survey Submitted → Send Confirmation",
+    "display_name": "WF-49 - Survey Submitted → Send Confirmation",
     "category": "Reviews & Reputation",
     "stack": ["GHL"],
     "problem": "Clients who submitted feedback got no acknowledgement, leaving them unsure it was received.",
@@ -442,7 +442,7 @@
   },
   {
     "id": "wf-50",
-    "display_name": "WF-50 — Newsletter Signup → Process Subscription",
+    "display_name": "WF-50 - Newsletter Signup → Process Subscription",
     "category": "Newsletter & Subscriptions",
     "stack": ["GHL"],
     "problem": "Newsletter signups had to be manually tagged and added to the mailing audience.",
@@ -451,7 +451,7 @@
   },
   {
     "id": "wf-51",
-    "display_name": "WF-51 — Seasonal & Holiday Email Campaigns",
+    "display_name": "WF-51 - Seasonal & Holiday Email Campaigns",
     "category": "Seasonal Campaigns",
     "stack": ["GHL"],
     "problem": "Timely holiday emails meant manually building and scheduling a separate send for each occasion.",
@@ -460,7 +460,7 @@
   },
   {
     "id": "wf-52",
-    "display_name": "WF-52 — Client Birthday → Annual Touchpoint",
+    "display_name": "WF-52 - Client Birthday → Annual Touchpoint",
     "category": "Personal Touchpoints",
     "stack": ["GHL"],
     "problem": "Birthdays passed unacknowledged unless someone tracked them manually.",
@@ -469,7 +469,7 @@
   },
   {
     "id": "wf-53",
-    "display_name": "WF-53 — Client Anniversary → Annual Touchpoint",
+    "display_name": "WF-53 - Client Anniversary → Annual Touchpoint",
     "category": "Personal Touchpoints",
     "stack": ["GHL"],
     "problem": "Client anniversaries were easy to forget without a system watching the calendar.",
@@ -478,7 +478,7 @@
   },
   {
     "id": "wf-54",
-    "display_name": "WF-54 — Filter Criteria Met → Process Contact",
+    "display_name": "WF-54 - Filter Criteria Met → Process Contact",
     "category": "Access & List Management",
     "stack": ["GHL"],
     "problem": "Contacts meeting specific criteria needed to be found and actioned manually.",
@@ -487,7 +487,7 @@
   },
   {
     "id": "wf-55",
-    "display_name": "WF-55 — User Unassigned → Update Record",
+    "display_name": "WF-55 - User Unassigned → Update Record",
     "category": "Access & List Management",
     "stack": ["GHL"],
     "problem": "When a team member was unassigned, records were left pointing at the wrong owner.",
@@ -496,7 +496,7 @@
   },
   {
     "id": "wf-56",
-    "display_name": "WF-56 — Blocked Tag Applied → Remove From System",
+    "display_name": "WF-56 - Blocked Tag Applied → Remove From System",
     "category": "Access & List Management",
     "stack": ["GHL"],
     "problem": "Contacts that should be suppressed stayed active because removal was manual.",
@@ -505,7 +505,7 @@
   },
   {
     "id": "wf-57",
-    "display_name": "WF-57 — Contact Type Classification",
+    "display_name": "WF-57 - Contact Type Classification",
     "category": "Access & List Management",
     "stack": ["GHL"],
     "problem": "Contacts weren't consistently typed, making segmentation unreliable.",
@@ -514,7 +514,7 @@
   },
   {
     "id": "wf-58",
-    "display_name": "WF-58 — Support Ticket Created → Send to Automation Engine",
+    "display_name": "WF-58 - Support Ticket Created → Send to Automation Engine",
     "category": "Operations",
     "stack": ["GHL", "n8n"],
     "problem": "Support tickets needed a manual handoff from the CRM to the tool that processed them.",
@@ -523,7 +523,7 @@
   },
   {
     "id": "wf-59",
-    "display_name": "WF-59 — Time Logger Form → Process Entry",
+    "display_name": "WF-59 - Time Logger Form → Process Entry",
     "category": "Operations",
     "stack": ["Apps Script", "Google Sheets"],
     "problem": "Staff time entries submitted via form had to be manually reconciled into usable records.",

@@ -34,13 +34,13 @@ export default function HomePage() {
             Art Inojales · CRM, Automation &amp; AI Specialist
           </p>
           <h1 className="mt-3 text-[32px] font-bold uppercase leading-[1.1] tracking-[-1px] text-white text-shadow-lg sm:text-[46px]">
-            Automation systems that run a real home care agency — live, and you
+            Automation systems that run a real home care agency, live, and you
             can drive them.
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg font-light text-[rgb(117,136,163)] text-shadow-lg sm:text-xl">
             This isn&apos;t a portfolio, it&apos;s a showroom. Every system below
             is a working replica of production automation I built in GoHighLevel,
-            n8n, and Google Apps Script — rebuilt with fictional data so you can
+            n8n, and Google Apps Script, rebuilt with fictional data so you can
             click around, press play, and try to break them.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -101,7 +101,7 @@ export default function HomePage() {
                 Standalone web apps
               </h2>
               <p className="mt-1 text-muted-foreground">
-                Full applications built from scratch — each opens in a new tab,
+                Full applications built from scratch, each opens in a new tab,
                 ready to drive.
               </p>
             </div>
