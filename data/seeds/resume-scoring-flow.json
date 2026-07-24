@@ -1,0 +1,20 @@
+{
+  "nodes": [
+    { "id": "trigger", "label": "New résumé in Drive", "sublabel": "Folder trigger + backlog sweep", "kind": "trigger", "x": 0, "y": 200 },
+    { "id": "switch", "label": "Detect file type", "sublabel": "PDF · Word · scan · skip", "kind": "condition", "x": 240, "y": 200 },
+    { "id": "extract", "label": "Extract text", "sublabel": "Direct read or Google OCR", "kind": "action", "x": 480, "y": 200 },
+    { "id": "score", "label": "AI scoring", "sublabel": "8-role rubric · strict JSON", "kind": "action", "x": 720, "y": 200 },
+    { "id": "format", "label": "Build score file", "sublabel": "Scores + justifications", "kind": "action", "x": 960, "y": 200 },
+    { "id": "upload", "label": "Upload to results", "sublabel": "Separate output folder", "kind": "action", "x": 1200, "y": 120 },
+    { "id": "drain", "label": "Drain intake", "sublabel": "Move source out of queue", "kind": "action", "x": 1200, "y": 280 }
+  ],
+  "edges": [
+    { "id": "e-trigger-switch", "source": "trigger", "target": "switch" },
+    { "id": "e-switch-extract", "source": "switch", "target": "extract" },
+    { "id": "e-extract-score", "source": "extract", "target": "score" },
+    { "id": "e-score-format", "source": "score", "target": "format" },
+    { "id": "e-format-upload", "source": "format", "target": "upload" },
+    { "id": "e-format-drain", "source": "format", "target": "drain" }
+  ],
+  "steps": []
+}

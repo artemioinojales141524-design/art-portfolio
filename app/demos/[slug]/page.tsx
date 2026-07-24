@@ -7,7 +7,12 @@ import { DemoEmbed } from "@/components/demos/demo-embed";
 import { CtaBanner } from "@/components/site/cta-banner";
 import { getProjects } from "@/lib/projects";
 
-const demoSlugs = ["compliance-dashboard", "email-orchestrator", "time-tracker"];
+const demoSlugs = [
+  "compliance-dashboard",
+  "email-orchestrator",
+  "time-tracker",
+  "resume-scoring",
+];
 
 export function generateStaticParams() {
   return demoSlugs.map((slug) => ({ slug }));

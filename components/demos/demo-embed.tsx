@@ -24,6 +24,10 @@ const TimeTrackerDemo = dynamic(
   () => import("@/components/demos/time-tracker-demo"),
   { ssr: false, loading: DemoLoading }
 );
+const ResumeScoringSim = dynamic(
+  () => import("@/components/demos/resume-scoring-sim"),
+  { ssr: false, loading: DemoLoading }
+);
 
 export function DemoEmbed({ slug }: { slug: string }) {
   switch (slug) {
@@ -33,6 +37,8 @@ export function DemoEmbed({ slug }: { slug: string }) {
       return <EmailOrchestratorSim />;
     case "time-tracker":
       return <TimeTrackerDemo />;
+    case "resume-scoring":
+      return <ResumeScoringSim />;
     default:
       return null;
   }

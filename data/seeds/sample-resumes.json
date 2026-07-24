@@ -1,0 +1,56 @@
+[
+  {
+    "id": "logistics-lead",
+    "name": "Candidate A",
+    "headline": "Operations & hiring lead — logistics background",
+    "fileType": "PDF · text layer",
+    "extractNote": "Text-based PDF — read directly, no OCR needed.",
+    "summary": "Six years in freight logistics. Ran an end-to-end hiring desk for a 20-driver team and owned the weekly shift calendar. No healthcare experience.",
+    "scores": [
+      { "role": "Recruiter", "score": 3, "why": "Led end-to-end hiring for a 20-person team — sourcing to onboarding." },
+      { "role": "Scheduler", "score": 2, "why": "Two years owning driver shift calendars and coverage." },
+      { "role": "Admin", "score": 2, "why": "Maintained records, reports, and internal documentation." },
+      { "role": "Customer Support", "score": 2, "why": "Handled dispatcher and client escalations daily." },
+      { "role": "HR", "score": 1, "why": "Some onboarding and policy exposure, not a dedicated HR role." },
+      { "role": "QA", "score": 1, "why": "Reviewed delivery accuracy; no formal QA framework." },
+      { "role": "Biller", "score": 0, "why": "No invoicing or billing responsibilities shown." },
+      { "role": "Medical VA", "score": 0, "why": "No healthcare or clinical exposure." }
+    ]
+  },
+  {
+    "id": "medical-office",
+    "name": "Candidate B",
+    "headline": "Medical office assistant — clinic background",
+    "fileType": "Word .docx",
+    "extractNote": "Word file — converted to Google Doc, exported as text.",
+    "summary": "Four years in a multi-provider clinic: patient intake, insurance claims, and billing. Strong healthcare exposure, lighter on recruiting.",
+    "scores": [
+      { "role": "Recruiter", "score": 0, "why": "No hiring or sourcing responsibilities shown." },
+      { "role": "Scheduler", "score": 2, "why": "Booked and managed provider appointment calendars." },
+      { "role": "Admin", "score": 2, "why": "Ran front-desk operations, records, and correspondence." },
+      { "role": "Customer Support", "score": 2, "why": "Primary patient point of contact for calls and questions." },
+      { "role": "HR", "score": 1, "why": "Some staff coordination, not dedicated HR." },
+      { "role": "QA", "score": 1, "why": "Checked claim accuracy before submission." },
+      { "role": "Biller", "score": 3, "why": "Owned insurance claims and patient billing end to end." },
+      { "role": "Medical VA", "score": 3, "why": "Direct clinical-office experience with patient data and intake." }
+    ]
+  },
+  {
+    "id": "scanned-support",
+    "name": "Candidate C",
+    "headline": "Customer support specialist — scanned résumé",
+    "fileType": "PDF · scanned (image)",
+    "extractNote": "Image-based PDF — routed through Google OCR before scoring.",
+    "summary": "Five years in BPO customer support and quality evaluation. Résumé submitted as a phone photo — no text layer, OCR required.",
+    "scores": [
+      { "role": "Recruiter", "score": 0, "why": "No recruiting responsibilities shown." },
+      { "role": "Scheduler", "score": 1, "why": "Managed own shift bids; no team scheduling." },
+      { "role": "Admin", "score": 1, "why": "Case notes and ticket logging only." },
+      { "role": "Customer Support", "score": 3, "why": "Five years front-line support at a 5-minute handle time." },
+      { "role": "HR", "score": 0, "why": "No HR exposure shown." },
+      { "role": "QA", "score": 2, "why": "Two years as a quality evaluator running call audits." },
+      { "role": "Biller", "score": 0, "why": "No billing responsibilities shown." },
+      { "role": "Medical VA", "score": 0, "why": "No healthcare exposure." }
+    ]
+  }
+]
