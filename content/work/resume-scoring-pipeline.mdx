@@ -28,6 +28,34 @@ featured: true
 sortOrder: 4
 ---
 
+## Actual n8n workflow
+
+<ScreenshotCard src="/work/resume-scoring-workflow.png" label="The production n8n workflow: from the résumé intake trigger through file-type routing, text extraction, AI scoring, and filing the result (click to view full size)." />
+
+## Applicant Scoring Rubric
+
+Every résumé is scored the same way, so the result is consistent no matter who runs it. Each candidate gets a 0–3 score on eight virtual-assistant roles, each with a one-line justification.
+
+**The eight roles** (always scored in this order):
+
+1. **Recruiter** - sourcing, screening, interviewing, pipeline/ATS management, offers.
+2. **Scheduler** - shift and appointment coordination, calendars, dispatch, staffing coverage.
+3. **Admin** - general admin and EA work, data entry, documentation, office operations.
+4. **Customer Support** - inbound and outbound support, ticketing, client communication.
+5. **HR** - onboarding, compliance documents, employee records, policy, benefits.
+6. **QA** - quality auditing, call and chart review, process-compliance checks.
+7. **Biller** - invoicing, claims, accounts receivable, payroll-adjacent billing.
+8. **Medical VA** - clinical and home-care domain work: EMR/EHR, care coordination, medical terminology, healthcare admin.
+
+**The scale** is the same 0–3 for every role:
+
+- **0** - nothing in the résumé for this role.
+- **1** - some exposure or a transferable skill.
+- **2** - solid, direct experience.
+- **3** - strong, lead-level experience.
+
+**The rule that makes it work: score the skill, not the industry.** A scheduler from trucking or logistics still earns a real Scheduler score; it is never lowered just because the experience came from outside healthcare. Healthcare exposure is captured only by the Medical VA score, so a strong non-healthcare scheduler comes out as Scheduler 3, Medical VA 0. The skill is visible, and so is the domain gap, without one hiding the other.
+
 ## The problem
 
 Every résumé that came through the careers form landed in a shared Google Drive
