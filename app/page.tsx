@@ -113,23 +113,36 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="mt-6 grid gap-6 md:grid-cols-3">
-            {webApps.map((app) => (
-              <a
-                key={app.href}
-                href={app.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group rounded-xl border p-5 transition-colors hover:bg-muted/40"
-              >
-                <p className="font-semibold">{app.name}</p>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {app.tagline}
-                </p>
-                <span className="mt-3 inline-block text-sm font-medium text-primary">
-                  Launch app ↗
-                </span>
-              </a>
-            ))}
+            {webApps.map((app) => {
+              const cardClass =
+                "group rounded-xl border p-5 transition-colors hover:bg-muted/40";
+              const inner = (
+                <>
+                  <p className="font-semibold">{app.name}</p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    {app.tagline}
+                  </p>
+                  <span className="mt-3 inline-block text-sm font-medium text-primary">
+                    {app.external === false ? "See how it works →" : "Launch app ↗"}
+                  </span>
+                </>
+              );
+              return app.external === false ? (
+                <Link key={app.href} href={app.href} className={cardClass}>
+                  {inner}
+                </Link>
+              ) : (
+                <a
+                  key={app.href}
+                  href={app.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cardClass}
+                >
+                  {inner}
+                </a>
+              );
+            })}
           </div>
         </section>
 

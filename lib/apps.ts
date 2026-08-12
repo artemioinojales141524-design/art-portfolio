@@ -1,15 +1,38 @@
 export interface WebApp {
   name: string;
   href: string;
+  /** true (default) opens href in a new tab ("Launch app"); false links to an
+   *  internal detail page ("See how it works") for apps with no public launch. */
+  external?: boolean;
   tagline: string;
   body: string;
-  tryThis: string;
+  /** Omitted for apps a visitor cannot drive themselves (e.g. private tools). */
+  tryThis?: string;
+  /** Small note shown in place of a launch, e.g. "Private, available on request". */
+  note?: string;
   stack: string[];
   credentials?: { email: string; password: string };
 }
 
-/** Standalone web apps hosted under public/apps/ — each opens in a new tab. */
+/** Standalone web apps. Launchable ones open in a new tab; a private one links
+ *  to its own detail page instead. */
 export const webApps: WebApp[] = [
+  {
+    name: "Recruitment Talent Pool",
+    href: "/apps/recruitment-talent-pool",
+    external: false,
+    tagline:
+      "An internal hiring tool that turns 2,800 unsorted résumés into a searchable, scored talent pool.",
+    body: "Paste a job description and it reads the requirements, sets the filters itself, and builds the shortlist. Recruiters can invite one candidate or a hundred in a single action, mark people as hired or do not contact so the decision binds the whole team, and export any result. Built for a US based home care staffing company, embedded in the dashboard recruiters already use.",
+    note: "Private tool, no public launch. A guided walkthrough is available on request.",
+    stack: [
+      "Vanilla JavaScript",
+      "Python data pipeline",
+      "Cloudflare Workers + KV",
+      "LLM job-description parsing",
+      "Security-hardened",
+    ],
+  },
   {
     name: "Poultry POS & Inventory",
     href: "/apps/poultry-pos",

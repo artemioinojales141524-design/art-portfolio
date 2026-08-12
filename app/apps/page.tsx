@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { webApps } from "@/lib/apps";
 
@@ -36,22 +37,40 @@ export default function AppsPage() {
                 </h2>
                 <p className="mt-1 font-medium text-primary">{app.tagline}</p>
               </div>
-              <Button
-                nativeButton={false}
-                render={
-                  <a href={app.href} target="_blank" rel="noopener noreferrer" />
-                }
-                className="rounded-xl"
-              >
-                Launch app
-                <ArrowUpRight className="size-4" />
-              </Button>
+              {app.external === false ? (
+                <Button
+                  nativeButton={false}
+                  render={<Link href={app.href} />}
+                  className="rounded-xl"
+                >
+                  See how it works
+                  <ArrowRight className="size-4" />
+                </Button>
+              ) : (
+                <Button
+                  nativeButton={false}
+                  render={
+                    <a href={app.href} target="_blank" rel="noopener noreferrer" />
+                  }
+                  className="rounded-xl"
+                >
+                  Launch app
+                  <ArrowUpRight className="size-4" />
+                </Button>
+              )}
             </div>
             <p className="mt-4 text-sm text-muted-foreground">{app.body}</p>
-            <p className="mt-3 text-sm">
-              <span className="font-semibold">Try this:</span>{" "}
-              <span className="text-muted-foreground">{app.tryThis}</span>
-            </p>
+            {app.tryThis && (
+              <p className="mt-3 text-sm">
+                <span className="font-semibold">Try this:</span>{" "}
+                <span className="text-muted-foreground">{app.tryThis}</span>
+              </p>
+            )}
+            {app.note && (
+              <p className="mt-3 text-sm italic text-muted-foreground">
+                {app.note}
+              </p>
+            )}
             {app.credentials && (
               <div className="mt-3 rounded-lg border bg-muted/40 p-3 text-sm">
                 <span className="font-semibold">Demo login:</span>{" "}
