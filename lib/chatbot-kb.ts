@@ -374,7 +374,7 @@ export const KB_INTENTS: KbIntent[] = [
       "expensive",
     ],
     answer:
-      "Rates depend on the scope, so Art prefers to quote against a real process rather than a generic package. The fastest way to find out is a 30 minute call: bring your messiest process and he will tell you exactly how he would automate it, and whether it is even worth automating. If you leave your details here he will come back to you with specifics.",
+      "Rates depend on the scope, so Art prefers to quote against a real process rather than a generic package. The fastest way to find out is a 30 minute call: bring your messiest process and he will tell you exactly how he would automate it, and whether it is even worth automating. Grab a time on his calendar and he will come back to you with specifics.",
     links: [BOOK],
     chips: ["Is he available for hire?", "How does he work?"],
   },
@@ -461,7 +461,7 @@ export const KB_INTENTS: KbIntent[] = [
     id: "references",
     patterns: ["reference", "references", "testimonial", "testimonials", "recommendation", "vouch"],
     answer:
-      "References are available on request. The quickest way to arrange them is to leave your details here or book a short call, and Art will follow up.",
+      "References are available on request. The quickest way to arrange them is to book a short call with Art, or send him a message from the contact page.",
     links: [BOOK],
     chips: ["Is he available for hire?", "How can I contact him?"],
   },
@@ -488,7 +488,7 @@ export const KB_INTENTS: KbIntent[] = [
       "hire him directly",
     ],
     answer:
-      "Two easy ways. Book a 30 minute call straight into his calendar, or leave your details right here in this chat and he will reply within one business day. There is also a full contact page with a message form.",
+      "The fastest way is to book a 30 minute call straight into his calendar. You can also send a message from the contact page or reach him on LinkedIn, and he replies within one business day.",
     links: [
       BOOK,
       { label: "Contact page", href: "/contact" },
@@ -518,7 +518,7 @@ export const KB_INTENTS: KbIntent[] = [
     id: "thanks",
     patterns: ["thanks", "thank you", "thankyou", "appreciate", "cheers", "salamat"],
     answer:
-      "Happy to help. If you want Art to look at your process directly, leave your details here or grab a time on his calendar and he will take it from there.",
+      "Happy to help. If you want Art to look at your process directly, grab a time on his calendar and he will take it from there.",
     links: [BOOK],
     chips: ["Is he available for hire?", "How can I contact him?"],
   },
@@ -526,8 +526,8 @@ export const KB_INTENTS: KbIntent[] = [
     id: "fallback",
     patterns: [],
     answer:
-      "I do not have a confident answer for that one, and I would rather point you to Art than guess. He can answer it directly on a short call, or leave your details here and he will come back to you. In the meantime here are the areas I know well.",
-    links: [BOOK],
+      "I do not have a confident answer for that one, and I would rather point you to Art than guess. He can answer it directly on a short call, or you can message him from the contact page. In the meantime here are the areas I know well.",
+    links: [BOOK, { label: "Contact page", href: "/contact" }],
     chips: STARTER_CHIPS,
   },
 ];
