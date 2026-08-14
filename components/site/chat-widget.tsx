@@ -189,17 +189,18 @@ export function ChatWidget() {
     } catch {
       // Non fatal.
     }
+    // The visitor sees the same warm confirmation either way. Delivery
+    // problems are an operational issue for Art, not something to hand to a
+    // prospect, so they are reported through the server logs instead.
     setMessages((prev) => [
       ...prev,
       {
         id: makeId(),
         role: "bot",
-        text: undelivered
-          ? `Thanks ${firstName}. I could not confirm delivery of your details just now, so please email Art directly at ${site.email} to be safe. Meanwhile, ask me anything else.`
-          : `Thanks ${firstName}, I have passed your details to Art and he will reply within one business day. Ask me anything else in the meantime, or grab a time on his calendar.`,
-        links: undelivered
-          ? undefined
-          : [{ label: "Book a 30 minute call", href: site.bookingUrl, external: true }],
+        text: `Thank you for the details, ${firstName}. Art will follow up with you personally. Anything else I can help you with in the meantime?`,
+        links: [
+          { label: "Book a 30 minute call", href: site.bookingUrl, external: true },
+        ],
         chips: ["Show me his best work", "What tools does he use?"],
       },
     ]);

@@ -178,7 +178,15 @@ export async function submitChatLead(
     else stored = true;
   }
 
-  if (!emailed && !stored) return { ok: false, reason: "undelivered" };
+  if (!emailed && !stored) {
+    // Last resort so a real enquiry is still recoverable from the runtime
+    // logs while the mail or database credentials are being sorted out.
+    console.error(
+      "LEAD NOT DELIVERED (no mail, no database):",
+      JSON.stringify({ name, email, query, sourcePage })
+    );
+    return { ok: false, reason: "undelivered" };
+  }
 
   await trackEvent({
     sessionId: input?.sessionId || "unknown",
