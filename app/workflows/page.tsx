@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { CtaBanner } from "@/components/site/cta-banner";
-import { DocLinkButton } from "@/components/site/doc-link-button";
 import { WorkflowGallery } from "@/components/site/workflow-gallery";
 import { getWorkflows, getWorkflowCategories } from "@/lib/workflows";
 
@@ -22,12 +21,6 @@ export default function WorkflowsPage() {
         agencies, grouped by what they do. Names and details are generalized,
         with no client data. Click any card to flip it and see the problem it
         solves and the result.
-      </p>
-
-      <p className="mt-4">
-        <DocLinkButton href="https://drive.google.com/drive/folders/1gG86928iFOI7N0cw9Tj81v2w7vWIoqp1?usp=sharing">
-          View build screenshots (Drive folder) →
-        </DocLinkButton>
       </p>
 
       <WorkflowGallery workflows={workflows} categories={categories} />
