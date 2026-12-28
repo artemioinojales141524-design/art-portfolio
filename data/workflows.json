@@ -568,56 +568,11 @@
   },
   {
     "id": "wf-64",
-    "display_name": "WF-64 - Idea → Checked Post",
-    "category": "Spotlight Studio",
-    "stack": ["Claude AI"],
-    "problem": "One post needs many small jobs, and they pile up fast.",
-    "result": "In one session, the AI team made and checked 6 posts in about 15 minutes, ready for review.",
-    "resultVerified": true
-  },
-  {
-    "id": "wf-65",
-    "display_name": "WF-65 - Two-Step Approval",
-    "category": "Spotlight Studio",
-    "stack": ["Claude AI", "Python"],
-    "problem": "AI should not post for a brand on its own.",
-    "result": "All 13 posts published for the first brand had two OKs on the board before they were scheduled.",
-    "resultVerified": true
-  },
-  {
-    "id": "wf-66",
-    "display_name": "WF-66 - Fact Check → Fix Before Review",
-    "category": "Spotlight Studio",
-    "stack": ["Claude AI"],
-    "problem": "AI can get a number wrong or claim something it cannot prove.",
-    "result": "The Checker sent back 4 of the first brand's 17 posts, and they were fixed before my review.",
-    "resultVerified": true
-  },
-  {
-    "id": "wf-67",
-    "display_name": "WF-67 - Post Approved → Scheduled in HighLevel",
-    "category": "Spotlight Studio",
-    "stack": ["Python", "GHL"],
-    "problem": "Copying approved posts into a scheduler by hand is slow.",
-    "result": "Moving one card sends the caption, pictures, and time to HighLevel. 19 posts published so far.",
-    "resultVerified": true
-  },
-  {
-    "id": "wf-68",
-    "display_name": "WF-68 - Post Live → Card Moved to Posted",
-    "category": "Spotlight Studio",
-    "stack": ["Python", "GHL"],
-    "problem": "\"Scheduled\" does not always mean \"posted\".",
-    "result": "A card moves to Posted only after HighLevel confirms the post is live.",
-    "resultVerified": true
-  },
-  {
-    "id": "wf-69",
-    "display_name": "WF-69 - New Brand → Same AI Team",
-    "category": "Spotlight Studio",
-    "stack": ["Claude AI"],
-    "problem": "Each new brand usually means starting over.",
-    "result": "A second brand was added with its own playbook, rules, and board. No new AI employees needed.",
-    "resultVerified": true
+    "display_name": "WF-64 - Facebook Comment → AI Reply + Private Message",
+    "category": "Facebook Comment Auto-Reply",
+    "stack": ["GHL", "Facebook", "AI"],
+    "problem": "Someone had to read and answer every Facebook comment by hand.",
+    "result": "AI sorts each comment. Questions and praise get a reply and a private message. Negative ones alert a person. Spam is ignored.",
+    "resultVerified": false
   }
 ]

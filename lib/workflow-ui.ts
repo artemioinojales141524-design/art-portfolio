@@ -65,7 +65,7 @@ export const CATEGORY_STYLES: Record<string, CategoryStyle> = {
     chip: "bg-lime-50 text-lime-800 border-lime-200 dark:bg-lime-950/50 dark:text-lime-300 dark:border-lime-900",
     dot: "bg-lime-500",
   },
-  "Spotlight Studio": {
+  "Facebook Comment Auto-Reply": {
     chip: "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-900",
     dot: "bg-purple-500",
   },
