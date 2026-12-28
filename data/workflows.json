@@ -529,5 +529,95 @@
     "problem": "Staff time entries submitted via form had to be manually reconciled into usable records.",
     "result": "Each time-logger submission is processed into a clean entry automatically, ready for payroll.",
     "resultVerified": false
+  },
+  {
+    "id": "wf-60",
+    "display_name": "WF-60 - Support Form Sent → Ticket Created",
+    "category": "HighLevel Help Desk",
+    "stack": ["GHL"],
+    "problem": "Support requests landed in a normal email inbox, with no ticket, topic, or priority attached.",
+    "result": "Each form submission creates a ticket with the right topic and priority already set.",
+    "resultVerified": true
+  },
+  {
+    "id": "wf-61",
+    "display_name": "WF-61 - New Ticket → Team Alert",
+    "category": "HighLevel Help Desk",
+    "stack": ["GHL"],
+    "problem": "The team had to keep checking for new requests, so one could sit unseen.",
+    "result": "Any new ticket, from the form or by email, emails the team right away.",
+    "resultVerified": true
+  },
+  {
+    "id": "wf-62",
+    "display_name": "WF-62 - Customer Replied → Team Notified",
+    "category": "HighLevel Help Desk",
+    "stack": ["GHL"],
+    "problem": "Testing showed that a customer's answer could sit in a ticket with nobody told about it.",
+    "result": "The team gets an email with the customer's reply and a link straight to the ticket.",
+    "resultVerified": true
+  },
+  {
+    "id": "wf-63",
+    "display_name": "WF-63 - Response Time Missed → Urgent & Escalate",
+    "category": "HighLevel Help Desk",
+    "stack": ["GHL"],
+    "problem": "With a normal inbox, nothing warned the team when a request had waited too long.",
+    "result": "A late ticket is marked Urgent, gets a private note, and triggers another email to the team.",
+    "resultVerified": true
+  },
+  {
+    "id": "wf-64",
+    "display_name": "WF-64 - Idea → Checked Post",
+    "category": "Spotlight Studio",
+    "stack": ["Claude AI"],
+    "problem": "One post needs many small jobs, and they pile up fast.",
+    "result": "In one session, the AI team made and checked 6 posts in about 15 minutes, ready for review.",
+    "resultVerified": true
+  },
+  {
+    "id": "wf-65",
+    "display_name": "WF-65 - Two-Step Approval",
+    "category": "Spotlight Studio",
+    "stack": ["Claude AI", "Python"],
+    "problem": "AI should not post for a brand on its own.",
+    "result": "All 13 posts published for the first brand had two OKs on the board before they were scheduled.",
+    "resultVerified": true
+  },
+  {
+    "id": "wf-66",
+    "display_name": "WF-66 - Fact Check → Fix Before Review",
+    "category": "Spotlight Studio",
+    "stack": ["Claude AI"],
+    "problem": "AI can get a number wrong or claim something it cannot prove.",
+    "result": "The Checker sent back 4 of the first brand's 17 posts, and they were fixed before my review.",
+    "resultVerified": true
+  },
+  {
+    "id": "wf-67",
+    "display_name": "WF-67 - Post Approved → Scheduled in HighLevel",
+    "category": "Spotlight Studio",
+    "stack": ["Python", "GHL"],
+    "problem": "Copying approved posts into a scheduler by hand is slow.",
+    "result": "Moving one card sends the caption, pictures, and time to HighLevel. 19 posts published so far.",
+    "resultVerified": true
+  },
+  {
+    "id": "wf-68",
+    "display_name": "WF-68 - Post Live → Card Moved to Posted",
+    "category": "Spotlight Studio",
+    "stack": ["Python", "GHL"],
+    "problem": "\"Scheduled\" does not always mean \"posted\".",
+    "result": "A card moves to Posted only after HighLevel confirms the post is live.",
+    "resultVerified": true
+  },
+  {
+    "id": "wf-69",
+    "display_name": "WF-69 - New Brand → Same AI Team",
+    "category": "Spotlight Studio",
+    "stack": ["Claude AI"],
+    "problem": "Each new brand usually means starting over.",
+    "result": "A second brand was added with its own playbook, rules, and board. No new AI employees needed.",
+    "resultVerified": true
   }
 ]

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Content calendar · Spotlight Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3ece4; --col:#ebe2d6; --card:#fffdf8; --ink:#1f2328; --mute:#5d636b; --line:#d9d0c1;
+  --ok:#2f7d4f; --okbg:#e2f2e7; --accent:#a9521a; --accentbg:#fbe9dc; --fb:#1877f2; --ig:#c13584;
+  --shadow:0 10px 30px rgba(40,30,10,.16);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#17181c; --col:#1d2026; --card:#262a31; --ink:#ecebe7; --mute:#a3a7ad; --line:#353a42;
+  --okbg:#1b3324; --accent:#e8955a; --accentbg:#3a2618; --fb:#4d8fe6; --ig:#e06aa8; --shadow:0 10px 30px rgba(0,0,0,.45);
+}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif}
+body{display:flex;flex-direction:column;overflow:hidden}
+header{flex:none;display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;padding:18px 22px 10px}
+.eyebrow{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h1{font:800 24px/1.1 Archivo,sans-serif;margin:3px 0 0}
+.live{display:inline-flex;align-items:center;gap:6px;font:500 12px "IBM Plex Mono",monospace;color:var(--mute);margin-top:4px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.live.on i{background:var(--ok)}
+.hint{flex:1 1 320px;font-size:13px;color:var(--mute);margin:0}
+.hint b{color:var(--ink)}
+.nav{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav h2{font:800 18px Archivo,sans-serif;margin:0 6px;min-width:150px;text-align:center}
+button{font:600 13px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+main{flex:1;min-height:0;overflow:auto;padding:4px 22px 22px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow{font:500 11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);padding:2px 6px}
+.day{background:var(--col);border:1px solid var(--line);border-radius:10px;min-height:112px;padding:6px;display:flex;flex-direction:column;gap:5px}
+.day.out{opacity:.45}
+.day.today{border:2px solid var(--accent);background:var(--accentbg)}
+.day .d{font:600 12px "IBM Plex Mono",monospace;color:var(--mute);display:flex;justify-content:space-between}
+.day.today .d{color:var(--accent)}
+.post{display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px;cursor:pointer;text-align:left;width:100%;font-weight:500}
+.post:hover{border-color:var(--accent)}
+.post img{width:34px;height:42px;object-fit:cover;border-radius:4px;flex:none;background:var(--col)}
+.post .t{font-size:12px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.post small{display:block;font:500 10.5px "IBM Plex Mono",monospace;color:var(--mute);margin-top:2px}
+.pf{display:inline-block;width:14px;height:14px;border-radius:4px;color:#fff;font:700 9px/14px "IBM Plex Sans",sans-serif;text-align:center;margin-right:3px;vertical-align:-2px}
+.pf.facebook{background:var(--fb)} .pf.instagram{background:var(--ig)}
+.empty{margin:20px auto;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
+.empty h3{font:800 17px Archivo,sans-serif;margin:0 0 6px}
+.list{margin-top:18px}
+.list h3{font:600 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 8px}
+.list .post{padding:6px 8px;margin-bottom:6px}
+.list .post img{width:40px;height:50px}
+#drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--card);border-left:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(105%);transition:transform .22s ease;z-index:20;overflow:auto;padding:20px 20px 50px}
+#drawer.open{transform:none}
+#drawer .x{position:absolute;top:14px;right:14px}
+#drawer h2{font:800 20px/1.2 Archivo,sans-serif;margin:4px 70px 8px 0}
+.kv{display:grid;grid-template-columns:90px 1fr;gap:4px 10px;font-size:13px;margin:10px 0}
+.kv span{color:var(--mute)}
+.cap{white-space:pre-wrap;font-size:13.5px;background:var(--bg);border-radius:10px;padding:10px 12px;margin:10px 0}
+.tagx{color:var(--fb);font-weight:500}
+.shot{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.openlink{display:inline-block;margin-top:10px;background:var(--fb);color:#fff;text-decoration:none;font-weight:600;border-radius:8px;padding:8px 12px}
+@media (max-width:760px){ .grid{display:none} .list{margin-top:4px} }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="eyebrow">Spotlight Studio · Demo with sample data</div>
+    <h1>Content calendar</h1>
+    <div class="live" id="live"><i></i><span>Loading…</span></div>
+  </div>
+  <p class="hint">Kept by <b>Juno the Scheduler</b>. A post lands here once its card reaches <b>Posted</b> on the Content pipeline. Click a post to see it.</p>
+  <div class="nav"><button type="button" id="prev" aria-label="Previous month">‹</button><h2 id="month"></h2><button type="button" id="next" aria-label="Next month">›</button><button type="button" id="today">Today</button></div>
+</header>
+<main id="main"><div class="grid" id="grid"></div><div class="list" id="list"></div></main>
+<aside id="drawer" aria-live="polite"><button type="button" class="x" id="dclose">Close</button><div id="dbody"></div></aside>
+
+<script src="/apps/spotlight-studio/demo-data.js"></script>
+<script>
+if (window.parent !== window && new URLSearchParams(location.search).has("embed")){
+  document.documentElement.style.background = "transparent"; document.body.style.background = "transparent";
+}
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = s => document.querySelector(s);
+const PN = { facebook:"Facebook", instagram:"Instagram" }, PI = { facebook:"f", instagram:"ig" };
+let DATA = null, cur = null;
+const ymd = d => d.toISOString().slice(0,10);
+const t12 = t => { if (!t) return ""; let [h,m] = t.split(":").map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2,"0")} ${h < 12 ? "AM" : "PM"}`; };
+const longDate = s => new Date(s + "T12:00:00Z").toLocaleDateString("en-US",{ weekday:"long", month:"long", day:"numeric", year:"numeric", timeZone:"UTC" });
+
+function load(){
+  DATA = DEMO.calendar();
+  if (!cur){ const t = new Date(DATA.today + "T12:00:00Z"); cur = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), 1, 12)); }
+  const live = $("#live"); live.className = "live on";
+  live.querySelector("span").textContent = `Demo · ${DATA.entries.length} post${DATA.entries.length === 1 ? "" : "s"} on the calendar · updated ${stampET(`${DATA.today} ${DATA.time}`)}`;
+  render();
+}
+
+function stampET(pt){
+  const [d, t] = String(pt).split(" "); const x = new Date(`${d}T${t || "12:00"}:00Z`);
+  return x.toLocaleString("en-US",{ weekday:"short", month:"short", day:"numeric", hour:"numeric", minute:"2-digit", timeZone:"UTC" }) + " ET";
+}
+const etTime = t => { let [h, m] = t.split(":").map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2,"0")} ${h < 12 ? "AM" : "PM"} ET`; };
+function chip(e){
+  return `<button type="button" class="post" data-id="${esc(e.id)}">${e.thumb ? `<img src="${esc(e.thumb)}" alt="" loading="lazy">` : ""}<span><span class="t">${esc(e.title)}</span><small>${e.platforms.map(p => `<span class="pf ${p}" title="${esc(PN[p] || p)}">${esc(PI[p] || p[0])}</span>`).join("")}${esc(e.time ? etTime(e.time) : e.format)}</small></span></button>`;
+}
+function render(){
+  const y = cur.getUTCFullYear(), m = cur.getUTCMonth();
+  $("#month").textContent = cur.toLocaleDateString("en-US",{ month:"long", year:"numeric", timeZone:"UTC" });
+  const first = new Date(Date.UTC(y, m, 1, 12)), start = new Date(first); start.setUTCDate(1 - first.getUTCDay());
+  const byDay = {}; DATA.entries.forEach(e => (byDay[e.posted] = byDay[e.posted] || []).push(e));
+  let html = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d => `<div class="dow">${d}</div>`).join("");
+  for (let i = 0; i < 42; i++){
+    const d = new Date(start); d.setUTCDate(start.getUTCDate() + i); const key = ymd(d);
+    if (i === 35 && d.getUTCMonth() !== m) break;
+    const posts = (byDay[key] || []).sort((a,b) => (a.time || "").localeCompare(b.time || ""));
+    html += `<div class="day ${d.getUTCMonth() !== m ? "out" : ""} ${key === DATA.today ? "today" : ""}"><div class="d"><span>${d.getUTCDate()}</span>${key === DATA.today ? "<span>today</span>" : ""}</div>${posts.map(chip).join("")}</div>`;
+  }
+  $("#grid").innerHTML = html;
+  const month = DATA.entries.filter(e => e.posted.startsWith(`${y}-${String(m + 1).padStart(2,"0")}`)).sort((a,b) => (b.posted + b.time).localeCompare(a.posted + a.time));
+  $("#list").innerHTML = month.length ? `<h3>Posted in ${esc($("#month").textContent)} · ${month.length}</h3>${month.map(e => chip(e).replace("<small>", `<small>${esc(new Date(e.posted + "T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"}))} · `)).join("")}`
+    : `<div class="empty"><h3>Nothing posted in ${esc($("#month").textContent)} yet</h3><p>Posts appear here once their card reaches <b>Posted</b>: Juno moves it there when HighLevel says it's live.</p></div>`;
+}
+function openPost(id){
+  const e = DATA.entries.find(x => x.id === id); if (!e) return;
+  const cap = esc(e.caption).replace(/(^|\s)(#[A-Za-z0-9_]+)/g, '$1<span class="tagx">$2</span>');
+  $("#dbody").innerHTML = `<div class="eyebrow">${esc(e.id)} · Posted</div><h2>${esc(e.title)}</h2>
+    ${e.thumb ? `<img class="shot" src="${esc(e.thumb)}" alt="">` : ""}
+    <div class="kv"><span>Posted</span><b>${esc(longDate(e.posted))}${e.time ? ", " + esc(etTime(e.time)) : ""}</b>
+      <span>Where</span><div>${e.platforms.map(p => esc(PN[p] || p)).join(", ")}</div>
+      <span>Format</span><div>${esc(e.format)}${e.media > 1 ? ` · ${e.media} slides` : ""}</div>
+      <span>Pillar</span><div>${esc(e.pillar)}</div>
+      <span>Added by</span><div>${esc(e.added_by)} · ${esc(stampET(e.added))}</div>
+</div>
+    ${e.caption ? `<div class="cap">${cap}</div>` : ""}
+    <button type="button" class="openlink" id="fbopen">Open on Facebook</button><p class="hint" id="fbnote" role="status"></p>`;
+  $("#fbopen").onclick = () => { $("#fbnote").textContent = "This is a sample post. In the real Studio, this button opens the live post on Facebook."; };
+  $("#drawer").classList.add("open");
+}
+document.addEventListener("click", e => { const b = e.target.closest(".post"); if (b) openPost(b.dataset.id); });
+$("#dclose").onclick = () => $("#drawer").classList.remove("open");
+addEventListener("keydown", e => { if (e.key === "Escape") $("#drawer").classList.remove("open"); });
+$("#prev").onclick = () => { cur.setUTCMonth(cur.getUTCMonth() - 1); render(); };
+$("#next").onclick = () => { cur.setUTCMonth(cur.getUTCMonth() + 1); render(); };
+$("#today").onclick = () => { const t = new Date(DATA.today + "T12:00:00Z"); cur = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), 1, 12)); render(); };
+DEMO.on(load);
+load();
+</script>
+</body>
+</html>

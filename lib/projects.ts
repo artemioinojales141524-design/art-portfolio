@@ -19,7 +19,11 @@ export interface ProjectFrontmatter {
   metrics: ProjectMetric[];
   stack: string[];
   demoSlug?: string;
+  /** Clickable replica in public/apps, opened in a new tab. */
+  liveDemoUrl?: string;
   videoUrl?: string;
+  /** Unfinished video: shown with a Draft label locally, hidden on the live site. */
+  videoDraft?: boolean;
   featured: boolean;
   sortOrder: number;
 }
@@ -45,7 +49,12 @@ function parseProjectFile(filePath: string): Project {
     metrics: data.metrics ?? [],
     stack: data.stack ?? [],
     demoSlug: data.demoSlug || undefined,
-    videoUrl: data.videoUrl || undefined,
+    liveDemoUrl: data.liveDemoUrl || undefined,
+    videoUrl:
+      data.videoDraft && process.env.NODE_ENV === "production"
+        ? undefined
+        : data.videoUrl || undefined,
+    videoDraft: data.videoDraft ?? false,
     featured: data.featured ?? false,
     sortOrder: data.sortOrder ?? 0,
     content,

@@ -61,6 +61,14 @@ export const CATEGORY_STYLES: Record<string, CategoryStyle> = {
     chip: "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800/50 dark:text-slate-300 dark:border-slate-700",
     dot: "bg-slate-500",
   },
+  "HighLevel Help Desk": {
+    chip: "bg-lime-50 text-lime-800 border-lime-200 dark:bg-lime-950/50 dark:text-lime-300 dark:border-lime-900",
+    dot: "bg-lime-500",
+  },
+  "Spotlight Studio": {
+    chip: "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-900",
+    dot: "bg-purple-500",
+  },
   Operations: {
     chip: "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-900",
     dot: "bg-teal-500",

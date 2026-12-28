@@ -44,3 +44,6 @@ next-env.d.ts
 /data/source-screens/
 /data/rename-map.json
 /data/workflows-draft.json
+
+# draft videos stay on this PC until final
+/public/work/*DRAFT*

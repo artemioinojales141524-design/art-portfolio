@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     // Static apps in public/apps/ — serve index.html at the clean folder URL
-    return ["poultry-pos", "midasboard", "automation-os"].map((app) => ({
+    return ["poultry-pos", "midasboard", "automation-os", "spotlight-studio"].map((app) => ({
       source: `/apps/${app}`,
       destination: `/apps/${app}/index.html`,
     }));

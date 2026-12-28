@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Spotlight Studio demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3ece4; --card:#fffdf8; --ink:#1f2328; --mute:#5d636b; --line:#d9d0c1;
+  --bad:#c8402f; --badbg:#fbe4df; --warn:#b7791f; --warnbg:#fbefd9; --ok:#2f7d4f; --okbg:#e2f2e7; --accent:#a9521a;
+  --shadow:0 10px 30px rgba(40,30,10,.18);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#17181c; --card:#20242a; --ink:#ecebe7; --mute:#a3a7ad; --line:#353a42;
+  --badbg:#3d201c; --warnbg:#3a2e17; --okbg:#1b3324; --accent:#e8955a; --shadow:0 10px 30px rgba(0,0,0,.45);
+}}
+:root[data-theme="dark"]{
+  --bg:#17181c; --card:#20242a; --ink:#ecebe7; --mute:#a3a7ad; --line:#353a42;
+  --badbg:#3d201c; --warnbg:#3a2e17; --okbg:#1b3324; --accent:#e8955a; --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif}
+#scene{position:fixed;inset:0;cursor:grab;touch-action:none}
+#scene.drag{cursor:grabbing}
+.hud{position:fixed;top:16px;left:16px;max-width:calc(100% - 32px);z-index:6}
+.hudbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hudbtn.small{gap:6px;border-radius:8px;padding:7px 12px;font:600 13px "IBM Plex Sans",sans-serif}
+.hudbtn.small b{font:600 13px "IBM Plex Sans",sans-serif}
+.hudbtn.small span{font-size:12px}
+.hudbtn.small i{font-size:10px}
+.hudbtn{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 16px;font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer;box-shadow:var(--shadow)}
+.hudbtn b{font:800 16px Archivo,sans-serif}
+.hudbtn span{color:var(--mute);font-weight:500;font-size:14px}
+.hudbtn i{font-style:normal;color:var(--mute);font-size:12px;transition:transform .15s}
+.hudbtn:hover,.hudbtn[aria-expanded="true"]{border-color:var(--accent)}
+.hudbtn[aria-expanded="true"] i{transform:rotate(180deg)}
+.drop{margin-top:8px;width:min(380px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:12px 14px}
+.drop[hidden]{display:none}
+.dhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.dhead b{font:800 15px Archivo,sans-serif}
+.dhead button{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:7px;padding:3px 10px;font:600 12px "IBM Plex Sans",sans-serif;cursor:pointer}
+.dhead button:hover{color:var(--ink);border-color:var(--accent)}
+.bgroup{border-top:1px solid var(--line);padding:8px 0 6px}
+.bhead{display:flex;align-items:baseline;gap:8px}
+.bhead b{font:700 14px "IBM Plex Sans",sans-serif}
+.bhead span{font-size:12px;color:var(--mute)}
+.bhead em{margin-left:auto;font:600 12px "IBM Plex Mono",monospace;font-style:normal;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.bgroup ul{margin:4px 0 0;padding-left:18px;font-size:13.5px}
+.bgroup li{margin:5px 0}
+.bgroup li small{display:block;color:var(--mute);font-size:12px}
+.bnote{margin:4px 0 0;font-size:12.5px;color:var(--mute)}
+.eyebrow{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h1{font:800 22px/1.15 Archivo,sans-serif;margin:4px 0 6px}
+.stamp{font:500 12px "IBM Plex Mono",monospace;color:var(--mute)}
+details{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:600;font-size:13px}
+details ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+details li{margin:3px 0}
+.help{margin-top:8px;font-size:12px;color:var(--mute)}
+.roster{display:flex;flex-direction:column;gap:2px;padding:6px}
+.roster[hidden]{display:none}
+.roster button{display:flex;align-items:center;gap:9px;border:1px solid transparent;background:transparent;color:var(--ink);border-radius:8px;padding:7px 10px;font:600 14px "IBM Plex Sans",sans-serif;cursor:pointer;text-align:left}
+.roster button small{font-weight:500;color:var(--mute);margin-left:auto}
+.roster button:hover{background:var(--bg)}
+.roster button:hover,.roster button[aria-pressed="true"]{border-color:var(--accent)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.dot.bad{background:var(--bad)}.dot.warn{background:var(--warn)}.dot.ok{background:var(--ok)}
+.tools{position:fixed;top:16px;right:16px;display:flex;gap:8px;z-index:5}
+.tools button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 12px;font:600 13px "IBM Plex Sans",sans-serif;cursor:pointer;box-shadow:var(--shadow)}
+.tools button:hover{border-color:var(--accent)}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:3}
+.tag{position:absolute;transform:translate(-50%,-100%);text-align:center;white-space:nowrap;pointer-events:auto;cursor:pointer}
+.tag .nm{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px 2px 7px;font:600 12px "IBM Plex Sans",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.tag .nm small{font-weight:500;color:var(--mute)}
+.tag .say{display:none;margin:0 auto 6px;max-width:250px;white-space:normal;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12.5px;box-shadow:var(--shadow);position:relative}
+.tag .say::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:var(--card);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.tag.talk .say{display:block}
+.tag.huddle:not(.talk){opacity:.75}
+.tag.mute{visibility:hidden}
+.tag .say .who{display:block;font-weight:700;margin-bottom:3px}
+.tag .say .nextBtn{display:block;margin:8px 0 0 auto;border:0;border-radius:8px;background:var(--accent);color:#fff;font:600 12.5px "IBM Plex Sans",sans-serif;padding:5px 12px;cursor:pointer}
+.tag .say .nextBtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tag .say .step{font:500 11px "IBM Plex Mono",monospace;color:var(--mute)}
+.brainTag{position:absolute;transform:translate(-50%,-100%);font:500 11px "IBM Plex Mono",monospace;letter-spacing:.06em;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;pointer-events:none}
+#panel{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--card);border-left:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(105%);transition:transform .25s ease;z-index:8;overflow:auto;padding:20px 20px 90px}
+#panel.open{transform:none}
+#panel .close{position:absolute;top:14px;right:14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer;font:600 13px "IBM Plex Sans",sans-serif}
+#panel h2{font:800 22px/1.2 Archivo,sans-serif;margin:4px 0 2px}
+.role{color:var(--mute);margin-bottom:12px}
+.pill{display:inline-block;font:600 11px "IBM Plex Sans",sans-serif;border-radius:999px;padding:2px 9px}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.ok{background:var(--okbg);color:var(--ok)}
+.quote{background:var(--bg);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:14px}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
+.facts b{font:600 18px "IBM Plex Mono",monospace;min-width:56px;text-align:right}
+.facts .bad b{color:var(--bad)}.facts .warn b{color:var(--warn)}
+h3{font:600 13px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:18px 0 6px}
+ol.next{margin:0;padding-left:20px}
+ol.next li{margin:6px 0}
+.job{font-size:13.5px;margin:0}
+.skill{display:inline-block;font:500 12px "IBM Plex Mono",monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.since{font-size:12.5px;color:var(--mute);margin-top:12px}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;padding:2px 2px 6px}
+.cm{font-size:13.5px;line-height:1.45;border-radius:10px;padding:8px 10px;white-space:pre-wrap;word-wrap:break-word}
+.cm b{display:block;font-size:11.5px;color:var(--mute);margin-bottom:2px}
+.cm.me{background:#c36322;color:#fff;align-self:flex-end;max-width:88%}
+.cm.me b{color:#fde3cf}
+.cm.them{background:var(--bg);max-width:96%}
+.cm.err{border:1px solid #d9483a}
+.cm.note{font-size:12.5px;color:var(--mute);background:transparent;border:1px dashed var(--line)}
+.cm.typing{color:var(--mute);font-style:italic}
+.cm code{font:500 12px "IBM Plex Mono",monospace}
+.edits{margin-top:8px;display:flex;flex-direction:column;gap:6px;white-space:normal}
+.edit{border:1px solid var(--line);border-radius:8px;overflow:hidden;font:500 12px/1.4 "IBM Plex Mono",monospace}
+.edit .old{background:#fbe4df;color:#8a2a1e;padding:6px 8px;white-space:pre-wrap;text-decoration:line-through;text-decoration-color:rgba(138,42,30,.4)}
+.edit .new{background:#e2f2e7;color:#1f5a37;padding:6px 8px;white-space:pre-wrap}
+.edit.bad{opacity:.6}.edit small{display:block;padding:4px 8px;font-family:"IBM Plex Sans",sans-serif;color:#8a2a1e}
+.editbtns{display:flex;gap:6px}
+.editbtns button,.chatform button,.chatfoot button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;font:600 12.5px "IBM Plex Sans",sans-serif;cursor:pointer}
+.editbtns .apply,.chatform button{background:#c36322;border-color:#c36322;color:#fff}
+.applied{font:600 12px "IBM Plex Sans",sans-serif;color:var(--mute)}
+.chatform{display:flex;gap:6px;margin-top:6px;align-items:flex-end}
+.chatform textarea{flex:1;resize:vertical;min-height:40px;font:14px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+.chatform button:disabled,.chatform textarea:disabled{opacity:.55}
+.chatfoot{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--mute);margin-top:6px}
+.tools button.pipe{background:var(--accent);border-color:var(--accent);color:#fff}
+#pipe{position:fixed;inset:64px 20px 72px;z-index:30;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);display:none;overflow:hidden}
+#pipe.open{display:block}
+.tools button.cal{background:#6b4fa0;border-color:#6b4fa0;color:#fff}
+#cal{position:fixed;inset:64px 20px 72px;z-index:30;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);display:none;overflow:hidden}
+#cal.open{display:block}
+#cal iframe{width:100%;height:100%;border:0;display:block;background:transparent;color-scheme:normal}
+body.caling .hud,body.caling #labels{opacity:0;pointer-events:none}
+.hud,#labels{transition:opacity .2s}
+body.piping .hud,body.piping #labels{opacity:0;pointer-events:none}
+body.standing .hud{opacity:0;pointer-events:none}
+#pipe iframe{width:100%;height:100%;border:0;display:block;background:transparent;color-scheme:normal}
+#pipe .x{position:absolute;top:12px;right:12px;z-index:2;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;font:600 13px "IBM Plex Sans",sans-serif;cursor:pointer;box-shadow:var(--shadow)}
+#scene{width:100%;height:100%}
+.demo{position:fixed;left:16px;bottom:16px;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:500 12px "IBM Plex Mono",monospace;color:var(--mute);box-shadow:var(--shadow)}
+.no3d{bottom:auto;top:45%;right:16px;border-radius:12px;font:14px "IBM Plex Sans",sans-serif;color:var(--ink);padding:14px 16px}.no3d[hidden]{display:none}.no3d a{color:var(--accent)}
+@media (max-width:1000px){ .tools{top:auto;bottom:16px} #pipe,#cal{inset:16px 16px 72px} }
+@media (max-width:760px){ .demo:not(.no3d){bottom:76px} }
+@media (max-width:640px){ .tools{left:12px;right:12px} .tools button{flex:1;padding:7px 6px;font-size:12px} #pipe,#cal{inset:12px 8px 100px} .hud{max-width:calc(100% - 32px)} .tools{top:auto;bottom:16px} .hudbtn{padding:8px 12px;font-size:14px} .hudbtn span{display:none} }
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="3D studio: ten AI social media staff at their desks around the brand playbook"></canvas>
+<div id="labels"></div>
+
+<div class="hud">
+  <div class="hudbar">
+    <button type="button" class="hudbtn" id="boardBtn" aria-expanded="true" aria-controls="boardDrop"><b>Spotlight Studio</b><i aria-hidden="true">▾</i></button>
+    <button type="button" class="hudbtn small" id="staffBtn" aria-expanded="false" aria-controls="roster"><b>AI Staff</b><span id="staffCount"></span><i aria-hidden="true">▾</i></button>
+    <button type="button" class="hudbtn small" id="standup"><b>Morning standup</b></button>
+  </div>
+  <div class="drop" id="boardDrop">
+    <div class="dhead"><b>On the board today</b><button type="button" id="boardHide">Hide</button></div>
+    <div id="sign"></div>
+  </div>
+  <nav class="drop roster" id="roster" aria-label="Spotlight Studio staff" hidden></nav>
+  <div id="clock" hidden aria-hidden="true"></div>
+</div>
+
+<div class="tools">
+  <button type="button" id="pipeBtn" class="pipe">Content pipeline</button>
+  <button type="button" id="calBtn" class="cal">Content calendar</button>
+  <button type="button" id="town">Back to case study →</button>
+</div>
+
+<div class="demo">Demo with sample data · refresh to reset</div>
+<div id="no3d" class="demo no3d" hidden>This browser can't show the 3D office. You can still open the <a href="/apps/spotlight-studio/pipeline.html">content pipeline</a> and the <a href="/apps/spotlight-studio/calendar.html">content calendar</a>.</div>
+<div id="pipe" role="dialog" aria-label="Content pipeline"><iframe id="pipeFrame" title="Content pipeline"></iframe></div>
+<div id="cal" class="overlay" role="dialog" aria-label="Content calendar"><iframe id="calFrame" title="Content calendar"></iframe></div>
+
+<div id="fade" style="position:fixed;inset:0;background:#1a1410;opacity:0;pointer-events:none;transition:opacity .6s ease;z-index:20"></div>
+<aside id="panel" aria-live="polite">
+  <button class="close" type="button" id="close">Close</button>
+  <div id="pbody"></div>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/apps/spotlight-studio/demo-data.js"></script>
+<script>
+const STAFF = [
+  { id:"lead", name:"Maya", role:"Lead", status:"ok",
+    job:"Runs the day: reads the board and decides who works next.",
+    look:{shirt:0xc36322, pants:0x2e3238, hair:0x2a1a12, skin:0xc68e64, extras:["headset"]}, prop:"clipboard",
+    say:"Good morning! Open the pipeline to see what needs you.",
+    facts:[],
+    next:["Bring the next posts to Art.", "Keep three posts a week moving."] },
+  { id:"scout", name:"Kai", role:"Trend Scout", status:"ok",
+    job:"Finds post ideas from news, trends and holidays, with sources.",
+    look:{shirt:0x3f7f6a, pants:0x5a4a3a, hair:0x1c140e, skin:0x9c6a48, extras:["cap","binoculars"]}, prop:"globe",
+    say:"I look for fresh ideas and note where each one came from.",
+    facts:[["", 13, "sample ideas in this demo"], ["", 1, "parked for later"], ["", 1, "dropped"]],
+    next:["Look for new coffee topics.", "Read the questions people ask in comments."] },
+  { id:"strategist", name:"Nora", role:"Strategist", status:"ok",
+    job:"Scores ideas, picks the best ones, sets dates and writes a short brief.",
+    look:{shirt:0x5b5f8a, pants:0x2d2f36, hair:0x6b4426, skin:0xe2b48e, extras:["glasses","bun"]}, prop:"calendar",
+    say:"We post Monday, Wednesday and Friday. I pick what goes where.",
+    facts:[["", 3, "posting days a week"], ["", 4.6, "top idea score (out of 5)"]],
+    next:["Fill the next open posting day.", "Balance tips, people and menu posts."] },
+  { id:"copy", name:"Theo", role:"Copywriter", status:"ok",
+    job:"Writes the hook, slide text or video script, captions and image descriptions.",
+    look:{shirt:0xf2c14e, pants:0x30343a, hair:0x3a2a1c, skin:0xd2a07a, extras:["pencil"]}, prop:"notebook",
+    say:"Send a post back with a note, and I'll fix the words.",
+    facts:[["", 0, "hype words used"]],
+    next:["Write the next captions.", "Fix anything Art sends back."] },
+  { id:"design", name:"Iris", role:"Designer", status:"ok",
+    job:"Turns the words into finished slides in the brand's look.",
+    look:{shirt:0xd9534f, pants:0x3b3f46, hair:0x1d1a17, skin:0xb57d55, extras:["beret"]}, prop:"palette",
+    say:"I check every slide before I hand it off.",
+    facts:[["", "4:5", "slide shape"], ["", 1, "brand look on every post"]],
+    next:["Design the next carousel."] },
+  { id:"video", name:"Leo", role:"Video Producer", status:"ok",
+    job:"Makes short vertical videos with AI voice, captions and music.",
+    look:{shirt:0x2f6fa8, pants:0x33363c, hair:0x22180f, skin:0xa8714c, extras:["headphones"]}, prop:"camera",
+    say:"Short videos, with captions and a clear voice.",
+    facts:[["", "9:16", "video shape"]],
+    next:["Finish the next short video."] },
+  { id:"checker", name:"Vera", role:"Brand & Fact Checker", status:"ok",
+    job:"Checks facts, sums, sources and brand rules. Passes the post or sends it back.",
+    look:{shirt:0x2f7d4f, pants:0x2e3238, hair:0x4a2c1a, skin:0xe0b08a, extras:["glasses","magnifier"]}, prop:"stamp",
+    say:"I check every post before Art sees it. If nobody can prove a claim, it doesn't pass.",
+    facts:[["", 1, "post being checked"], ["", 1, "claim stopped: \"best coffee in the world\""]],
+    next:["Check the milk post.", "Send back anything we can't prove."] },
+  { id:"scheduler", name:"Juno", role:"Scheduler", status:"ok",
+    job:"Sends approved posts to HighLevel, confirms when they are live and keeps the content calendar.",
+    look:{shirt:0x6b4fa0, pants:0x2e3238, hair:0x3b2416, skin:0xc99068, extras:["watch","ponytail"]}, prop:"planner",
+    say:"Once a post is approved, I schedule it.",
+    facts:[],
+    next:["Watch for the next post to go live.", "Add it to the content calendar."] },
+  { id:"community", name:"Remy", role:"Community Manager", status:"ok",
+    job:"Reads comments and messages, writes a recap and flags what needs a person. Never replies.",
+    look:{shirt:0x2a9d8f, pants:0x30343a, hair:0x2a1d14, skin:0xb07a52, extras:["beanie"]}, prop:"phone",
+    say:"I read the comments and tell a person when something needs them.",
+    facts:[["", 0, "replies sent by me: people stay in charge"]],
+    next:["Pass good questions to Kai as post ideas."] },
+  { id:"analyst", name:"Ezra", role:"Analyst", status:"ok",
+    job:"Tracks likes, comments, shares and page reach for every post.",
+    look:{shirt:0x34495e, pants:0x2b2f3a, hair:0x1a1410, skin:0xd6a57f, extras:["bowtie","glasses"]}, prop:"chart",
+    say:"This is a demo, so there are no real numbers to report here.",
+    facts:[["", 6, "sample posts on the calendar"]],
+    next:["Compare post types once there is enough data."] },
+];
+const STATUS_COLOR = { bad:0xd9483a, warn:0xe0a020, ok:0x3aa05f };
+const LABEL = { bad:"Needs work", warn:"Check", ok:"OK" };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const PEOPLE = [ { who:"Art", note:"approves posts" }, { who:"Client", note:"gives the final OK" } ];
+let BOARD = DEMO.board();
+function toEastern(pt){ const [d, t] = String(pt).split(" "); const x = new Date(`${d}T${t || "12:00"}:00Z`);
+  return x.toLocaleString("en-US",{ weekday:"short", month:"short", day:"numeric", hour:"numeric", minute:"2-digit", timeZone:"UTC" }) + " ET"; }
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+function liveNumbers(){
+  const n = k => BOARD.rows.filter(r => r.status === k).length, by = id => STAFF.find(s => s.id === id);
+  const art = n("ready-for-art"), client = n("approved"), sched = n("post-approved"), live = n("posted");
+  Object.assign(by("lead"), { status:art ? "warn" : "ok", say:`${plural(live, "post")} live and ${sched} scheduled. ${art ? plural(art, "post") + " waiting for Art" : "Nothing is waiting for Art"}, ${client} waiting for the client.`,
+    facts:[[art ? "warn" : "", art, "waiting for Art"], ["", client, "waiting for the client"], ["", sched, "scheduled"], ["", live, "live"]] });
+  by("analyst").facts = [["", live, "sample posts on the calendar"]];
+  Object.assign(by("scheduler"), { say:`${plural(live, "post")} on the calendar and ${sched} scheduled. I only mark a post as live after HighLevel confirms it.`,
+    facts:[["", live, "posts on the content calendar"], ["", sched, "scheduled in HighLevel (demo)"]] });
+}
+function renderBoard(){
+  const fmt = x => x ? new Date(x + "T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"}) : "no date";
+  const items = [];
+  BOARD.rows.slice().sort((a,b) => (a.post_date || "9") < (b.post_date || "9") ? -1 : 1).forEach(r => {
+    if (r.status === "ready-for-art") items.push({ who:"Art", text:`Approve “${r.title}”`, sub:`${r.format} · posts ${fmt(r.post_date)}` });
+    if (r.status === "approved") items.push({ who:"Client", text:`Final OK on “${r.title}”`, sub:`${r.format} · posts ${fmt(r.post_date)}` });
+    if (r.status === "post-approved") items.push({ who:"Juno", text:r.title, sub:`${r.format} · scheduled ${fmt(r.post_date)}, 11:00 AM ET` });
+    if (r.status === "posted" && r.posted === BOARD.today) items.push({ who:"Juno", text:r.title, sub:"live today" });
+  });
+  const group = (title, note, list, empty) => `<div class="bgroup"><div class="bhead"><b>${esc(title)}</b><span>${esc(note)}</span><em>${list.length || "✓"}</em></div>
+    ${list.length ? `<ul>${list.map(i => `<li><span>${esc(i.text)}</span><small>${esc(i.sub || "")}</small></li>`).join("")}</ul>` : `<p class="bnote">${esc(empty)}</p>`}</div>`;
+  document.getElementById("sign").innerHTML = PEOPLE.map(p => group(p.who, p.note, items.filter(i => i.who === p.who), "Nothing for you right now.")).join("")
+    + group("Scheduled", "Juno handles these, no one needs to act", items.filter(i => i.who === "Juno"), "Nothing scheduled.")
+    + `<p class="bnote">Sample data, ${esc(toEastern(BOARD.today + " " + BOARD.time))}.</p>`;
+}
+liveNumbers(); renderBoard();
+
+const canvas = document.getElementById("scene");
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias:true }); }
+catch (e) { document.getElementById("no3d").hidden = false; throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputEncoding = THREE.sRGBEncoding;
+const scene = new THREE.Scene();
+const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+scene.background = new THREE.Color(dark ? 0x17181c : 0xf3ece4);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
+
+scene.add(new THREE.HemisphereLight(0xfff6e8, 0x6b5a48, 0.75));
+const sun = new THREE.DirectionalLight(0xffffff, 0.8);
+sun.position.set(8, 16, 10); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left:-26, right:26, top:26, bottom:-26, near:1, far:70 });
+sun.position.set(10, 22, 18); sun.target.position.set(0, 0, 9); scene.add(sun.target);
+scene.add(sun);
+
+const mat = (color, opts={}) => new THREE.MeshStandardMaterial({ color, roughness:.8, metalness:0, ...opts });
+function box(w,h,d,color,x=0,y=0,z=0,parent=scene,opts){ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color,opts)); m.position.set(x,y,z); m.castShadow=m.receiveShadow=true; parent.add(m); return m; }
+function cyl(rt,rb,h,color,x=0,y=0,z=0,parent=scene,seg=20){ const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat(color)); m.position.set(x,y,z); m.castShadow=m.receiveShadow=true; parent.add(m); return m; }
+function sph(r,color,x=0,y=0,z=0,parent=scene,opts){ const m=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),mat(color,opts)); m.position.set(x,y,z); m.castShadow=true; parent.add(m); return m; }
+function textTex(lines, bg, fg, w=1024, h=256, border){
+  const c=document.createElement("canvas"); c.width=w; c.height=h; const g=c.getContext("2d");
+  g.fillStyle=bg; g.fillRect(0,0,w,h); if (border){ g.strokeStyle=border; g.lineWidth=10; g.strokeRect(14,14,w-28,h-28); }
+  g.textAlign="center";
+  lines.forEach(([txt,font,color,y]) => { g.font=font; g.fillStyle=color||fg; g.fillText(txt,w/2,y); });
+  const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; return t;
+}
+
+const fc = document.createElement("canvas"); fc.width = fc.height = 256; const f2 = fc.getContext("2d");
+for (let r=0;r<8;r++){ const off = (r%2)*64; for (let k=-1;k<3;k++){ f2.fillStyle=["#c9a07a","#c29872","#cfa882"][(r+k+3)%3]; f2.fillRect(off+k*128,r*32,128,32); f2.strokeStyle="#a98060"; f2.strokeRect(off+k*128+.5,r*32+.5,127,31); } }
+const floorTex = new THREE.CanvasTexture(fc); floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(3,5.25); floorTex.encoding = THREE.sRGBEncoding;
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(24,42), new THREE.MeshStandardMaterial({ map:floorTex, roughness:.85 }));
+floor.rotation.x = -Math.PI/2; floor.position.z = 9; floor.receiveShadow = true; scene.add(floor);
+box(24.4,.3,42.4,0x6b4e36,0,-.16,9);
+
+box(24,6,.3,0xf6efe6,0,3,-12.15);
+box(.3,6,42,0xf0e6d8,-12.15,3,9);
+box(24,.4,.4,0xc36322,0,6,-12); box(.4,.4,42,0xc36322,-12,6,9);
+box(24,.5,.32,0x251d18,0,.25,-12.1); box(.32,.5,42,0x251d18,-12.1,.25,9);
+const signM = new THREE.Mesh(new THREE.PlaneGeometry(7,1.75), new THREE.MeshStandardMaterial({ map:textTex([["SPOTLIGHT STUDIO","800 104px Archivo, sans-serif","#fff5ea",132],["AI SOCIAL MEDIA TEAM","500 38px 'IBM Plex Mono', monospace","#ffe3c4",204]],"#c36322","#fff5ea",1024,256,"#fff5ea"), roughness:.7 }));
+signM.position.set(3.2,4.1,-11.98); scene.add(signM);
+box(6.2,3,.12,0x2b2f3a,-5.6,3.3,-11.95);
+const pipeM = new THREE.Mesh(new THREE.PlaneGeometry(5.9,2.7), new THREE.MeshStandardMaterial({ map:textTex([["CONTENT PIPELINE","800 72px Archivo, sans-serif","#f6efe6",120],["click to open","500 34px 'IBM Plex Mono', monospace","#e8955a",196]],"#32374a","#f6efe6",1024,460), roughness:.8 }));
+pipeM.position.set(-5.6,3.3,-11.88); scene.add(pipeM); pipeM.userData.pipe = true;
+box(.12,2.9,4.6,0x2b2f3a,-11.95,3.3,-8.4);
+const calM = new THREE.Mesh(new THREE.PlaneGeometry(4.3,2.6), new THREE.MeshStandardMaterial({ roughness:.8 }));
+calM.position.set(-11.86,3.3,-8.4); calM.rotation.y = Math.PI/2; scene.add(calM); calM.userData.cal = true;
+function drawCalBoard(posted){
+  const c=document.createElement("canvas"); c.width=1024; c.height=620; const g=c.getContext("2d");
+  g.fillStyle="#32374a"; g.fillRect(0,0,1024,620);
+  g.fillStyle="#6b4fa0"; g.fillRect(0,0,1024,120);
+  g.fillStyle="#f6efe6"; g.textAlign="center"; g.font="800 64px Archivo, sans-serif"; g.fillText("CONTENT CALENDAR",512,84);
+  const now = new Date(), y = now.getFullYear(), m = now.getMonth(), first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+  const hits = new Set((posted || []).filter(e => e.posted.startsWith(`${y}-${String(m + 1).padStart(2,"0")}`)).map(e => +e.posted.slice(8)));
+  g.font="600 30px 'IBM Plex Sans', sans-serif"; g.fillStyle="#e8955a";
+  g.fillText(now.toLocaleDateString("en-US",{ month:"long", year:"numeric" }).toUpperCase(),512,166);
+  for (let d = 1; d <= days; d++){ const k = first + d - 1, col = k % 7, row = Math.floor(k / 7), x = 92 + col * 120, yy = 200 + row * 64;
+    g.fillStyle = hits.has(d) ? "#c36322" : "#454b60"; g.fillRect(x - 50, yy, 100, 54);
+    g.fillStyle="#f6efe6"; g.font = (hits.has(d) ? "800 " : "500 ") + "28px 'IBM Plex Sans', sans-serif"; g.fillText(String(d), x, yy + 37); }
+  g.fillStyle="#e8955a"; g.font="500 26px 'IBM Plex Mono', monospace"; g.fillText(`${hits.size} posted this month · click to open`,512,600);
+  const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; calM.material.map=t; calM.material.needsUpdate=true;
+}
+drawCalBoard([]);
+function drawPipeBoard(counts){
+  const c=document.createElement("canvas"); c.width=1024; c.height=460; const g=c.getContext("2d");
+  g.fillStyle="#32374a"; g.fillRect(0,0,1024,460);
+  g.fillStyle="#f6efe6"; g.textAlign="center"; g.font="800 60px Archivo, sans-serif"; g.fillText("CONTENT PIPELINE",512,78);
+  const cols=[["Check","checking"],["Art","ready-for-art"],["Client","approved"],["OK","post-approved"],["Live","posted"]];
+  cols.forEach(([l,k],i) => { const x=46+i*190, n=counts[k]||0, art=k==="ready-for-art"||k==="approved";
+    g.fillStyle=art?"#c36322":"#454b60"; g.fillRect(x,120,172,250);
+    g.fillStyle="#f6efe6"; g.font="800 110px Archivo, sans-serif"; g.fillText(String(n),x+86,290);
+    g.font="600 34px 'IBM Plex Sans', sans-serif"; g.fillText(l,x+86,170); });
+  g.fillStyle="#e8955a"; g.font="500 30px 'IBM Plex Mono', monospace"; g.fillText("click to open · drag cards to approve",512,425);
+  const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; pipeM.material.map=t; pipeM.material.needsUpdate=true;
+}
+function syncWalls(){
+  const counts = {}; BOARD.rows.forEach(r => counts[r.status] = (counts[r.status] || 0) + 1);
+  drawPipeBoard(counts); drawCalBoard(DEMO.calendar().entries);
+}
+syncWalls();
+const win = box(.1,2.8,6.5,0xbfe3f2,-11.95,3.4,1,scene,{emissive:0x9fd0e6,emissiveIntensity:.35}); win.castShadow=false;
+box(.2,.2,6.8,0x251d18,-11.9,2,1); box(.12,2.8,.1,0x251d18,-11.9,3.4,1);
+function softbox(x, z, lookX, lookZ){
+  const g = new THREE.Group(); g.position.set(x,0,z); g.rotation.y = Math.atan2(lookX - x, lookZ - z); scene.add(g);
+  for (const a of [0,2.1,4.2]){ const l=cyl(.03,.03,2.4,0x2b2f3a,Math.cos(a)*.45,1.1,Math.sin(a)*.45,g,6); l.rotation.z = Math.cos(a)*.2; l.rotation.x = -Math.sin(a)*.2; }
+  cyl(.04,.04,1.8,0x2b2f3a,0,2.9,0,g,6);
+  const soft = box(1.6,1.6,.5,0x1a1d24,0,3.9,0,g); soft.rotation.x = .25;
+  const diff = box(1.45,1.45,.04,0xfff8ea,0,3.86,.27,g,{emissive:0xfff1d6,emissiveIntensity:dark?1:.6}); diff.rotation.x = .25; diff.castShadow=false;
+  const glow = new THREE.SpotLight(0xfff1d6, dark ? .9 : .5, 9, .7, .6); glow.position.set(0,3.9,.4); g.add(glow); glow.target.position.set(0,1,4); g.add(glow.target);
+}
+function tripodCamera(x, z, lookX, lookZ){
+  const g = new THREE.Group(); g.position.set(x,0,z); g.rotation.y = Math.atan2(lookX - x, lookZ - z); scene.add(g);
+  for (const a of [0,2.1,4.2]){ const l=cyl(.025,.025,1.6,0x1a1d24,Math.cos(a)*.3,.75,Math.sin(a)*.3,g,6); l.rotation.z = Math.cos(a)*.2; l.rotation.x = -Math.sin(a)*.2; }
+  box(.55,.38,.32,0x1a1d24,0,1.7,0,g); const lensC = cyl(.13,.13,.28,0x30343a,0,1.7,.28,g,16); lensC.rotation.x = Math.PI/2;
+  sph(.06,0xd9483a,.2,1.92,.1,g,{ emissive:0xd9483a, emissiveIntensity:1 });
+}
+function plant(x,z){ cyl(.45,.35,.8,0xc36322,x,.4,z); for(let i=0;i<5;i++){ const l=sph(.45,0x3f8a4a,x+Math.cos(i*1.3)*.25,1.15+i*.12,z+Math.sin(i*1.3)*.25); l.scale.set(1,1.3,1);} }
+plant(-10.8,-10.8); plant(-10.9,13.4); plant(11,14);
+for (let i=0;i<16;i++) sph(.12,0xfff1c4,-11.4+i*1.52,5.35-Math.sin(i/15*Math.PI)*.45,-11.7,scene,{ emissive:0xffd27a, emissiveIntensity:dark?1.2:.5 });
+
+function rug(w, d, color, x, z){ const m = new THREE.Mesh(new THREE.PlaneGeometry(w,d), new THREE.MeshStandardMaterial({ color, roughness:1 })); m.rotation.x = -Math.PI/2; m.position.set(x,.012,z); m.receiveShadow = true; scene.add(m); return m; }
+function wallPlaque(text, sub, z){ const m = new THREE.Mesh(new THREE.PlaneGeometry(3.4,1), new THREE.MeshStandardMaterial({ map:textTex([[text,"800 118px Archivo, sans-serif","#fff5ea",150],[sub,"500 50px 'IBM Plex Mono', monospace","#ffe3c4",232]],"#c36322","#fff5ea",1024,300), roughness:.7 })); m.position.set(-11.97,4.5,z); m.rotation.y = Math.PI/2; scene.add(m); }
+function couch(x, z, len, face, color, cushion){
+  const g = new THREE.Group(); g.position.set(x,0,z); g.rotation.y = face; scene.add(g);
+  box(len,.42,1,color,0,.33,0,g); box(len,.8,.3,color,0,.72,-.38,g);
+  box(.3,.62,1,color,-len/2+.15,.5,0,g); box(.3,.62,1,color,len/2-.15,.5,0,g);
+  const n = Math.max(2, Math.round(len/1.4)), w = (len-.4)/n;
+  for (let k=0;k<n;k++) box(w-.06,.14,.78,cushion,-len/2+.2+(k+.5)*w,.6,.04,g);
+  return g;
+}
+rug(4.4,6.6,0xd9a47a,-9.4,8.9);
+function bookshelf(z){
+  const g = new THREE.Group(); g.position.set(-11.72,0,z); g.rotation.y = Math.PI/2; scene.add(g);
+  box(2.4,3.3,.08,0x6b4e36,0,1.65,-.22,g); box(.08,3.3,.5,0x6b4e36,-1.16,1.65,0,g); box(.08,3.3,.5,0x6b4e36,1.16,1.65,0,g);
+  const cols = [0xc36322,0x2f6fa8,0x3aa05f,0xf2c14e,0x5b5f8a,0xd9534f,0xf6efe6];
+  for (let r=0;r<5;r++){ const y = .08 + r*.8; box(2.32,.06,.48,0x7a5a3c,0,y,0,g);
+    if (r < 4){ let x = -1.05; let k = r*3; while (x < .98){ const w = .09 + ((k*37)%5)*.02, h = .45 + ((k*53)%4)*.06; box(w,h,.32,cols[k%cols.length],x+w/2,y+.03+h/2,.02,g); x += w + .015; k++; } } }
+}
+bookshelf(7.3); bookshelf(10.1);
+couch(-9.35, 8.7, 3.2, Math.PI/2, 0xc36322, 0xf3d2b8);
+box(.6,.5,.6,0x6b4e36,-9.4,.25,10.95); box(.22,.05,.3,0x2f6fa8,-9.35,.53,10.95);
+cyl(.04,.05,2.6,0x2b2f3a,-10.8,1.3,11.9,scene,8); cyl(.22,.34,.42,0xfff1d6,-10.8,2.7,11.9,scene,16).material = new THREE.MeshStandardMaterial({ color:0xfff1d6, emissive:0xffd27a, emissiveIntensity:dark ? .9 : .4 });
+wallPlaque("READING NOOK","read · think · recharge",8.7);
+rug(9.6,10.4,0x2f5d4a,-6.2,19.2);
+{
+  const g = new THREE.Group(); g.position.set(-4.5,0,18); scene.add(g);
+  for (const [x,z] of [[-1.9,-.9],[1.9,-.9],[-1.9,.9],[1.9,.9]]) box(.28,.75,.28,0x4a3424,x,.38,z,g);
+  box(4.6,.42,2.6,0x5a3a26,0,.92,0,g);
+  box(4.2,.06,2.2,0x2f7d4f,0,1.15,0,g);
+  for (const z of [-1.2,1.2]) box(4.6,.14,.2,0x4a3424,0,1.2,z,g);
+  for (const x of [-2.2,2.2]) box(.2,.14,2.6,0x4a3424,x,1.2,0,g);
+  const ballCols = [0xf2c14e,0x2f6fa8,0xd9534f,0x5b5f8a,0xe8955a,0x3aa05f,0x251d18,0xffffff];
+  [[.9,0],[1.12,-.13],[1.12,.13],[1.34,-.26],[1.34,0],[1.34,.26],[1.56,-.13],[-1.2,.1]].forEach(([x,z],k) => sph(.1,ballCols[k],x,1.28,z,g));
+  const cueA = cyl(.025,.035,2.6,0xd9b38c,-.4,1.24,-.75,g,8); cueA.rotation.z = Math.PI/2; cueA.rotation.y = .2;
+  cyl(.01,.01,2.2,0x2b2f3a,0,4.6,0,g,4);
+  const shade = cyl(.5,1.1,.5,0x2f7d4f,0,3.4,0,g,20);
+  const bulb = sph(.2,0xfff1c4,0,3.15,0,g,{ emissive:0xffd27a, emissiveIntensity:dark ? 1.4 : .6 });
+}
+couch(-10.3, 18, 3.2, Math.PI/2, 0x2f6fa8, 0xbfd6ea);
+couch(-4.5, 23.4, 3.6, Math.PI, 0x2f6fa8, 0xbfd6ea);
+{ // arcade cabinet against the wall
+  const g = new THREE.Group(); g.position.set(-11.4,0,21.8); g.rotation.y = Math.PI/2; scene.add(g);
+  box(1.1,2.3,.9,0x251d18,0,1.15,0,g); box(1,.7,.06,0x3fa7d6,0,1.6,.44,g,{ emissive:0x3fa7d6, emissiveIntensity:dark ? 1 : .5 });
+  box(1.1,.12,.5,0xc36322,0,1.05,.55,g); sph(.07,0xd9534f,-.25,1.14,.6,g,{ emissive:0xd9534f, emissiveIntensity:.8 }); sph(.07,0xf2c14e,.05,1.14,.6,g,{ emissive:0xf2c14e, emissiveIntensity:.8 });
+  box(1.1,.25,.08,0xc36322,0,2.18,.46,g,{ emissive:0xc36322, emissiveIntensity:.5 });
+}
+wallPlaque("GAME ROOM","pool · couches · arcade",18.4);
+{
+  const c = document.createElement("canvas"); c.width = c.height = 128; const g2 = c.getContext("2d");
+  for (let i=0;i<4;i++) for (let j=0;j<4;j++){ g2.fillStyle = (i+j)%2 ? "#c9c2b6" : "#e4ded4"; g2.fillRect(i*32,j*32,32,32); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(5,6); t.encoding = THREE.sRGBEncoding;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(11,11.4), new THREE.MeshStandardMaterial({ map:t, roughness:.8 })); m.rotation.x = -Math.PI/2; m.position.set(6.4,.013,24.2); m.receiveShadow = true; scene.add(m);
+}
+box(10.2,1.7,.14,0xf6efe6,6.2,.85,29.5);
+box(8.6,.95,1,0xf6efe6,5.6,.48,28.9); box(8.8,.08,1.1,0x251d18,5.6,.99,28.9);
+box(.5,.55,.45,0x2b2f3a,3.4,1.3,28.95); cyl(.08,.08,.14,0xffffff,3.85,1.1,28.7,scene,12); cyl(.08,.08,.14,0xc36322,4.1,1.1,28.75,scene,12);
+box(.8,.45,.55,0xd9d4cc,7.4,1.25,28.95); box(.55,.3,.04,0x2b2f3a,7.3,1.25,28.66);
+box(1.3,2.5,1.1,0xd9dde2,11.05,1.25,28.9); box(.05,.6,.05,0x7e858c,10.5,1.6,28.33);
+const pantryCols = [0xc36322,0x3aa05f,0x2f6fa8];
+[[3.5,21.5],[7.8,21.5],[5.6,25]].forEach(([x,z],k) => {
+  cyl(.6,.6,.06,0x8a6a4c,x,1.0,z,scene,24); cyl(.05,.05,1,0x2b2f3a,x,.5,z,scene,8); cyl(.3,.3,.04,0x2b2f3a,x,.02,z,scene,16);
+  for (const dx of [-1,1]){ cyl(.28,.28,.08,pantryCols[k],x+dx,.8,z,scene,16); cyl(.04,.04,.78,0x2b2f3a,x+dx,.4,z,scene,8); cyl(.2,.2,.04,0x2b2f3a,x+dx,.02,z,scene,12); }
+});
+{ // pantry sign above the counter
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(3.4,1), new THREE.MeshStandardMaterial({ map:textTex([["PANTRY","800 118px Archivo, sans-serif","#fff5ea",150],["coffee · snacks · water","500 50px 'IBM Plex Mono', monospace","#ffe3c4",232]],"#c36322","#fff5ea",1024,300), roughness:.7, side:THREE.DoubleSide }));
+  m.position.set(5.6,2.6,29.4); m.rotation.y = Math.PI; scene.add(m);
+  for (const x of [4.1,7.1]) cyl(.03,.03,1,0x2b2f3a,x,2.05,29.45,scene,6);
+}
+
+const PB = new THREE.Vector3(0, 0, 6.2);
+const brain = new THREE.Group(); brain.position.copy(PB); scene.add(brain);
+cyl(1.5,1.8,.5,0x2b2f3a,0,.25,0,brain,32);
+cyl(1.1,1.3,.9,0x251d18,0,.95,0,brain,32);
+const ringMat = new THREE.MeshStandardMaterial({ color:0xe8955a, emissive:0xc36322, emissiveIntensity:.8 });
+const ring = new THREE.Mesh(new THREE.TorusGeometry(1.4,.06,12,64), ringMat); ring.rotation.x = Math.PI/2; ring.position.y = 1.45; brain.add(ring);
+const book = new THREE.Group(); book.position.y = 1.5; brain.add(book);
+for (const s of [-1,1]){ const page = box(.75,.06,1,0xfff8ea,s*.38,.08,0,book); page.rotation.z = s*.12; const cov = box(.8,.04,1.06,0xc36322,s*.39,.03,0,book); cov.rotation.z = s*.12; }
+const starShape = new THREE.Shape();
+for (let i=0;i<10;i++){ const r = i%2 ? .32 : .78, a = i/10*Math.PI*2 + Math.PI/2; if (i) starShape.lineTo(Math.cos(a)*r, Math.sin(a)*r); else starShape.moveTo(Math.cos(a)*r, Math.sin(a)*r); }
+const coreMat = new THREE.MeshStandardMaterial({ color:0xffd27a, emissive:0xe8955a, emissiveIntensity:.9, roughness:.3, metalness:.1 });
+const core = new THREE.Mesh(new THREE.ExtrudeGeometry(starShape, { depth:.22, bevelEnabled:true, bevelThickness:.05, bevelSize:.05, bevelSegments:2 }), coreMat);
+core.geometry.center(); core.position.y = 2.9; core.castShadow = true; brain.add(core);
+const coreLight = new THREE.PointLight(0xffb766, .9, 10); coreLight.position.y = 2.9; brain.add(coreLight);
+const bits = [];
+const cardCols = [0xc36322,0xf6efe6,0xe8955a,0x2f6fa8,0x3aa05f];
+for (let i=0;i<10;i++){ const b=box(.32,.4,.03,cardCols[i%5],0,0,0,brain,{emissive:cardCols[i%5],emissiveIntensity:.25}); b.castShadow=false; bits.push({m:b,a:i/10*Math.PI*2,r:1.45+Math.random()*.4,y:2.1+Math.random()*1.2,s:.35+Math.random()*.4}); }
+
+function makePerson(look){
+  const g = new THREE.Group();
+  const legs = [];
+  for (const sx of [-.17,.17]){ const pivot=new THREE.Group(); pivot.position.set(sx,.9,0); g.add(pivot); box(.24,.85,.26,look.pants,0,-.43,0,pivot); box(.26,.14,.36,0x2a2420,0,-.86,.05,pivot); legs.push(pivot); }
+  const torso = box(.66,.85,.38,look.shirt,0,1.32,0,g);
+  const arms = [];
+  for (const sx of [-.43,.43]){ const pivot=new THREE.Group(); pivot.position.set(sx,1.68,0); g.add(pivot); box(.18,.72,.2,look.shirt,0,-.34,0,pivot); sph(.1,look.skin,0,-.74,0,pivot); arms.push(pivot); }
+  const head = new THREE.Group(); head.position.y = 2.05; g.add(head);
+  sph(.3,look.skin,0,.05,0,head).scale.set(1,1.08,1);
+  const eyes = [];
+  for (const sx of [-.11,.11]) eyes.push(sph(.04,0x1a1a1a,sx,.1,.27,head));
+  const smile = new THREE.Mesh(new THREE.TorusGeometry(.08,.015,6,16,Math.PI), mat(0x7a3b2e)); smile.position.set(0,-.04,.28); smile.rotation.z = Math.PI; head.add(smile);
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(.32,24,16,0,Math.PI*2,0,Math.PI/2.1), mat(look.hair)); hair.position.y=.08; hair.rotation.x=-.25; head.add(hair);
+  const ex = look.extras || [];
+  if (ex.includes("bun")) sph(.15,look.hair,0,.3,-.25,head);
+  if (ex.includes("glasses")){ for (const sx of [-.11,.11]){ const r=new THREE.Mesh(new THREE.TorusGeometry(.075,.014,6,20),mat(0x222222)); r.position.set(sx,.1,.3); head.add(r);} box(.08,.015,.015,0x222222,0,.1,.3,head); }
+  if (ex.includes("cap")){ const c=new THREE.Mesh(new THREE.SphereGeometry(.33,24,12,0,Math.PI*2,0,Math.PI/2),mat(0x2b2f3a)); c.position.y=.12; head.add(c); box(.34,.04,.3,0x2b2f3a,0,.14,.3,head); }
+  if (ex.includes("beret")){ const b=cyl(.3,.34,.1,0x251d18,.04,.36,-.02,head,20); b.rotation.z=-.25; sph(.04,0x251d18,.08,.43,-.02,head); }
+  if (ex.includes("headphones")){ const band=new THREE.Mesh(new THREE.TorusGeometry(.33,.03,8,24,Math.PI),mat(0x1a1d24)); band.position.y=.08; head.add(band); for (const sx of [-.33,.33]) { const cup=cyl(.1,.1,.08,0x1a1d24,sx,.05,0,head,16); cup.rotation.z=Math.PI/2; } }
+  if (ex.includes("headset")){ const band=new THREE.Mesh(new THREE.TorusGeometry(.33,.02,8,24,Math.PI),mat(0x1a1d24)); band.position.y=.08; head.add(band); const cup=cyl(.08,.08,.06,0x1a1d24,.33,.05,0,head,12); cup.rotation.z=Math.PI/2; const mic=box(.02,.02,.26,0x1a1d24,.3,-.05,.13,head); mic.rotation.y=-.3; sph(.035,0xc36322,.27,-.05,.27,head); }
+  if (ex.includes("pencil")){ const p=cyl(.02,.02,.32,0xf2c14e,.3,.12,.02,head,6); p.rotation.x=Math.PI/2; p.rotation.z=.3; }
+  if (ex.includes("binoculars")){ for (const sx of [-.07,.07]){ const b=cyl(.05,.05,.16,0x1a1d24,sx,1.72,.25,g,10); b.rotation.x=Math.PI/2; } }
+  if (ex.includes("bowtie")){ for (const sx of [-.06,.06]){ const b=box(.1,.07,.03,0xc36322,sx,1.73,.2,g); b.rotation.z=sx>0?.3:-.3; } box(.04,.05,.04,0xa9521a,0,1.73,.21,g); }
+  if (ex.includes("beanie")){ cyl(.31,.33,.26,0x2a9d8f,0,.24,0,head,20); cyl(.34,.34,.08,0x217a6f,0,.12,0,head,20); sph(.07,0xf6efe6,0,.4,0,head); }
+  if (ex.includes("ponytail")){ sph(.13,look.hair,0,.12,-.3,head); const t=cyl(.07,.04,.36,look.hair,0,-.12,-.36,head,10); t.rotation.x=.35; }
+  if (ex.includes("watch")) box(.21,.07,.23,0xe8955a,0,-.6,0,arms[0]);
+  if (ex.includes("magnifier")){ const r=new THREE.Mesh(new THREE.TorusGeometry(.1,.02,8,20),mat(0x7a5a3c)); r.position.set(.43,1.22,.26); g.add(r); box(.03,.18,.03,0x7a5a3c,.43,1.04,.26,g); }
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  return { g, legs, arms, head, eyes, torso };
+}
+
+function deskProp(kind, d){
+  if (kind === "clipboard"){ box(.32,.02,.42,0x8a6a44,.7,1.12,.05,d); box(.26,.025,.32,0xffffff,.7,1.13,.05,d); cyl(.08,.08,.18,0xc36322,-.7,1.2,.2,d,12); }
+  if (kind === "globe"){ cyl(.08,.12,.12,0x2b2f3a,.75,1.17,.05,d,12); sph(.22,0x3fa7d6,.75,1.45,.05,d); }
+  if (kind === "calendar"){ const c=box(.5,.4,.04,0xf6efe6,.72,1.32,-.1,d); c.rotation.x=-.3; box(.5,.1,.05,0xc36322,.72,1.5,-.15,d); }
+  if (kind === "notebook"){ box(.42,.03,.32,0xf2c14e,.7,1.12,.05,d); const p=cyl(.015,.015,.36,0x2b2f3a,.7,1.15,.05,d,6); p.rotation.z=Math.PI/2; p.rotation.y=.5; }
+  if (kind === "palette"){ cyl(.22,.22,.03,0xe9d9c4,.72,1.12,.05,d,24); [0xd9534f,0xf2c14e,0x3fa7d6,0x3aa05f].forEach((c,i) => sph(.04,c,.72+Math.cos(i*1.5)*.12,1.15,.05+Math.sin(i*1.5)*.12,d)); }
+  if (kind === "camera"){ box(.32,.22,.2,0x1a1d24,.72,1.22,.05,d); const l=cyl(.08,.08,.14,0x30343a,.72,1.22,.2,d,12); l.rotation.x=Math.PI/2; }
+  if (kind === "chart"){ box(.56,.42,.03,0xf6efe6,.72,1.33,-.12,d).rotation.x=-.25; [.12,.2,.16,.3].forEach((h,k) => { const b=box(.08,h,.02,k===3?0xc36322:0x34495e,.56+k*.11,1.16+h/2,-.08,d); b.rotation.x=-.25; });
+    const mug=cyl(.07,.07,.14,0xf6efe6,-.75,1.18,.05,d,12); }
+  if (kind === "phone"){ const ph=box(.2,.38,.03,0x1a1d24,.72,1.3,-.05,d); ph.rotation.x=-.25; const scr=box(.17,.33,.01,0x8fd3c9,.72,1.3,-.03,d,{emissive:0x2a9d8f,emissiveIntensity:.5}); scr.rotation.x=-.25; box(.06,.1,.12,0x2b2f3a,.72,1.13,.03,d);
+    [[-.72,1.42,0xf6efe6,.34],[-.6,1.26,0x2a9d8f,.26],[-.8,1.14,0xe8955a,.22]].forEach(([x,y,c,w]) => { const b=box(w,.12,.03,c,x,y,-.1,d); b.rotation.x=-.2; }); }
+  if (kind === "planner"){ const c=box(.5,.42,.04,0xf6efe6,.72,1.33,-.1,d); c.rotation.x=-.3; box(.5,.1,.05,0x6b4fa0,.72,1.52,-.15,d);
+    for (let r=0;r<3;r++) for (let k=0;k<4;k++) box(.06,.05,.01,k===2&&r===1?0xc36322:0xb9b2a6,.57+k*.1,1.4-r*.09,-.06+r*.027,d).rotation.x=-.3;
+    const cl=cyl(.15,.15,.05,0xffffff,-.72,1.32,-.05,d,24); cl.rotation.x=Math.PI/2-.25; const rim=new THREE.Mesh(new THREE.TorusGeometry(.15,.02,8,24),mat(0x6b4fa0)); rim.position.set(-.72,1.32,-.03); rim.rotation.x=-.25; d.add(rim);
+    box(.015,.09,.01,0x251d18,-.72,1.35,0,d); const hand=box(.015,.07,.01,0x251d18,-.69,1.32,0,d); hand.rotation.z=-1.2; }
+  if (kind === "stamp"){ cyl(.07,.07,.16,0x7a5a3c,.72,1.2,.05,d,10); box(.2,.05,.14,0x3aa05f,.72,1.11,.05,d); box(.34,.02,.44,0xffffff,-.7,1.11,.1,d); }
+}
+function makeDesk(status, prop){
+  const d = new THREE.Group();
+  box(2.6,.12,1.2,0xb98a5f,0,1.05,0,d);
+  for (const [x,z] of [[-1.2,-.5],[1.2,-.5],[-1.2,.5],[1.2,.5]]) box(.08,1.05,.08,0x2b2f3a,x,.52,z,d);
+  box(.9,.6,.06,0x22252b,0,1.55,-.3,d);
+  const screen = box(.82,.52,.02,STATUS_COLOR[status],0,1.55,-.265,d,{emissive:STATUS_COLOR[status],emissiveIntensity:.55});
+  box(.1,.3,.1,0x22252b,0,1.22,-.32,d);
+  box(.7,.03,.25,0x30343a,0,1.12,.15,d);
+  const lamp = sph(.1,STATUS_COLOR[status],-1.05,1.2,-.35,d); lamp.material = new THREE.MeshStandardMaterial({ color:STATUS_COLOR[status], emissive:STATUS_COLOR[status], emissiveIntensity:1 });
+  const pad = new THREE.Mesh(new THREE.CircleGeometry(1.7,40), new THREE.MeshStandardMaterial({ color:STATUS_COLOR[status], transparent:true, opacity:.18, roughness:1 }));
+  pad.rotation.x = -Math.PI/2; pad.position.set(0,.012,.9); d.add(pad);
+  deskProp(prop, d);
+  return { d, screen, lamp };
+}
+
+const SEATS = { lead:[-5.6,0.2], scout:[-7.4,-3.2], strategist:[-7.4,-6.6], copy:[-3.8,-6.6], design:[4.8,-6.6], video:[4.8,-3.2], checker:[0,2.4], scheduler:[-3.8,-3.2], community:[5.6,0.2], analyst:[9.0,0.2] };
+const R_BRAIN = 2.7, SIT_Y = -.15, SIT_LEGS = -1.45;
+function makeChair(pos, away){
+  const c = new THREE.Group(); c.position.copy(pos); c.rotation.y = Math.atan2(away.x, away.z); scene.add(c);
+  for (let k = 0; k < 5; k++){ const a = k / 5 * Math.PI * 2; const leg = box(.46,.05,.07,0x2b2f3a,Math.cos(a)*.2,.07,Math.sin(a)*.2,c); leg.rotation.y = -a; sph(.05,0x1a1d24,Math.cos(a)*.42,.05,Math.sin(a)*.42,c); }
+  cyl(.045,.045,.55,0x2b2f3a,0,.38,0,c,10);
+  box(.64,.1,.6,0x3a3f4a,0,.68,0,c);
+  box(.62,.62,.09,0x3a3f4a,0,1.12,.31,c);
+  box(.05,.45,.05,0x2b2f3a,0,.86,.31,c);
+  return c;
+}
+const people = [];
+STAFF.forEach((s, i) => {
+  const [x, z] = SEATS[s.id];
+  const deskPos = new THREE.Vector3(x, 0, z);
+  const away = deskPos.clone().sub(PB).setY(0).normalize();
+  const desk = makeDesk(s.status, s.prop);
+  desk.d.position.copy(deskPos);
+  desk.d.lookAt(deskPos.clone().add(away));
+  scene.add(desk.d);
+  const p = makePerson(s.look);
+  const home = deskPos.clone().addScaledVector(away, 1.15);
+  p.g.position.copy(home); p.g.position.y = SIT_Y;
+  p.legs.forEach(l => l.rotation.x = SIT_LEGS);
+  const chair = makeChair(home.clone().addScaledVector(away, .05), away);
+  chair.traverse(o => { o.userData.staff = i; });
+  const faceDesk = Math.atan2(-away.x, -away.z);
+  p.g.rotation.y = faceDesk;
+  scene.add(p.g);
+  p.g.traverse(o => { o.userData.staff = i; });
+  desk.d.traverse(o => { o.userData.staff = i; });
+  people.push({ s, p, desk, home, away, faceDesk, state:"work", t:Math.random()*10, target:null, talkUntil:0 });
+});
+softbox(8.9, -7.4, SEATS.design[0], SEATS.design[1]);
+tripodCamera(8.7, -3.4, SEATS.video[0], SEATS.video[1]);
+
+const labels = document.getElementById("labels");
+people.forEach((P, i) => {
+  const el = document.createElement("div");
+  el.className = "tag";
+  el.innerHTML = `<div class="say">${esc(P.s.say)}</div><span class="nm"><span class="dot ${P.s.status}"></span>${esc(P.s.name)} <small>the ${esc(P.s.role)}</small></span>`;
+  el.addEventListener("click", () => openStaff(i));
+  labels.appendChild(el); P.el = el;
+});
+
+DEMO.on(() => { BOARD = DEMO.board(); liveNumbers(); renderBoard(); syncWalls(); if (!standup) people.forEach(P => { P.el.querySelector(".say").textContent = P.s.say; }); });
+const roster = document.getElementById("roster");
+roster.innerHTML = STAFF.map((s,i) => `<button type="button" data-i="${i}" aria-pressed="false"><span class="dot ${s.status}"></span>${esc(s.name)} <small>the ${esc(s.role)}</small></button>`).join("");
+roster.addEventListener("click", e => { const b = e.target.closest("button"); if (b){ closeDrops(); openStaff(+b.dataset.i); } });
+document.getElementById("staffCount").textContent = STAFF.length;
+const boardBtn = document.getElementById("boardBtn"), boardDrop = document.getElementById("boardDrop");
+const staffBtn = document.getElementById("staffBtn");
+let boardOpen = innerWidth > 640;
+function showBoard(){ const staffOpen = !roster.hidden; boardDrop.hidden = !boardOpen || staffOpen; boardBtn.setAttribute("aria-expanded", String(boardOpen)); }
+function closeDrops(){ roster.hidden = true; staffBtn.setAttribute("aria-expanded","false"); showBoard(); }
+showBoard();
+boardBtn.addEventListener("click", () => { boardOpen = !boardOpen; closeDrops(); });
+document.getElementById("boardHide").addEventListener("click", () => { boardOpen = false; showBoard(); });
+staffBtn.addEventListener("click", e => { e.stopPropagation(); const open = roster.hidden; roster.hidden = !open; staffBtn.setAttribute("aria-expanded", String(open)); showBoard(); });
+document.addEventListener("pointerdown", e => { if (!roster.hidden && !e.target.closest("#roster") && !e.target.closest("#staffBtn")) closeDrops(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !roster.hidden) closeDrops(); });
+const panel = document.getElementById("panel"), pbody = document.getElementById("pbody");
+let focus = -1;
+
+const CHATS = {};
+function sampleReply(s, text){
+  if (/skill|what (do|can) you|your job|who are you|help/i.test(text)) return `I'm ${s.name}, the ${s.role}. ${s.job}`;
+  if (/need|next|to.?do|waiting|plan/i.test(text)) return `Next on my list: ${s.next.join(" ")}`;
+  if (/status|today|how|post/i.test(text)) return s.say;
+  return "In the real Studio, I answer from my own instructions using AI. In this demo I only have a few sample replies. Try \"What are your skills?\" or \"What's next?\"";
+}
+function chatHTML(s){
+  const msgs = CHATS[s.id] || [];
+  return `<h3>Ask ${esc(s.name)}</h3>
+    <div class="chat" id="chatLog">${msgs.length ? msgs.map(m => `<div class="cm ${m.me ? "me" : "them"}"><b>${m.me ? "You" : esc(s.name) + " · sample reply"}</b>${esc(m.text)}</div>`).join("") : `<div class="cm note">Try "What are your skills?" or "What's next?"</div>`}</div>
+    <form class="chatform" id="chatForm"><textarea id="chatIn" rows="2" aria-label="Message ${esc(s.name)}" placeholder="Message ${esc(s.name)}…"></textarea><button type="submit">Send</button></form>
+    <div class="chatfoot"><span>Demo chat: sample replies only. Nothing you type is saved or sent.</span></div>`;
+}
+function wireChat(s){
+  const f = document.getElementById("chatForm"), ta = document.getElementById("chatIn"), log = document.getElementById("chatLog");
+  log.scrollTop = log.scrollHeight;
+  f.onsubmit = e => { e.preventDefault(); const t = ta.value.trim(); if (!t) return;
+    (CHATS[s.id] = CHATS[s.id] || []).push({ me:true, text:t }, { text:sampleReply(s, t) });
+    document.getElementById("chatBox").innerHTML = chatHTML(s); wireChat(s); document.getElementById("chatIn").focus(); };
+  ta.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); f.requestSubmit(); } e.stopPropagation(); });
+}
+function openStaff(i){
+  if (standup) return;
+  const s = STAFF[i]; focus = i;
+  pbody.innerHTML = `<div class="eyebrow">Spotlight Studio · employee #${i + 1}</div><h2>${esc(s.name)}</h2><div class="role">${esc(s.role)} &nbsp;<span class="pill ${s.status}">${LABEL[s.status]}</span></div>
+    <p class="job">${esc(s.job)}</p>
+    <div class="quote">“${esc(s.say)}”</div>
+    <ul class="facts">${s.facts.map(([c,n,t]) => `<li class="${c}"><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join("")}</ul>
+    <h3>Next</h3><ol class="next">${s.next.map(n => `<li>${esc(n)}</li>`).join("")}</ol>
+    <p class="since">Nothing is posted without Art's OK and the client's final OK.</p>
+    <div id="chatBox">${chatHTML(s)}</div>`;
+  wireChat(s);
+  panel.classList.add("open");
+  roster.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
+  people[i].talkAt = clock.elapsedTime; people[i].talkUntil = clock.elapsedTime + 6;
+  const P = people[i], pos = P.p.g.position;
+  if (P.state === "work") flyTo(Math.atan2(-P.away.x, -P.away.z), .82, 9, new THREE.Vector3(pos.x, 1.4, pos.z).addScaledVector(P.away, -.8));
+  else flyTo(view.theta, .85, 10, new THREE.Vector3(pos.x, 1.3, pos.z));
+}
+function closePanel(){ panel.classList.remove("open"); focus = -1; roster.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed","false")); }
+function resetView(){ flyTo(HOME.theta, HOME.phi, HOME.dist, HOME.target); }
+document.getElementById("close").onclick = () => { closePanel(); resetView(); };
+addEventListener("keydown", e => { if (e.key === "Escape"){ closePanel(); closePipe(); closeCal(); } });
+
+const HOME = { theta:1.0, phi:.86, dist:48, target:new THREE.Vector3(0,1,9.5) };
+const view = { theta:HOME.theta, phi:HOME.phi, dist:HOME.dist, target:HOME.target.clone() };
+const goal = { theta:HOME.theta, phi:HOME.phi, dist:HOME.dist, target:HOME.target.clone() };
+function flyTo(theta, phi, dist, target){ goal.theta = theta; goal.phi = phi; goal.dist = dist; goal.target.copy(target); }
+document.getElementById("town").onclick = () => { closePanel(); flyTo(0, 1.3, 40, new THREE.Vector3(0,1.5,8)); document.getElementById("fade").style.opacity = "1"; setTimeout(() => { location.href = "/work/spotlight-studio"; }, 650); };
+addEventListener("pageshow", () => { document.getElementById("fade").style.opacity = "0"; });
+let drag = null; const pointers = new Map();
+canvas.addEventListener("pointerdown", e => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId,{x:e.clientX,y:e.clientY}); drag = { x:e.clientX, y:e.clientY, moved:0 }; });
+canvas.addEventListener("pointermove", e => {
+  if (!pointers.has(e.pointerId)) return;
+  const prev = pointers.get(e.pointerId); pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if (pointers.size === 2){ const [a,b] = [...pointers.values()]; const d = Math.hypot(a.x-b.x,a.y-b.y); if (drag.pinch) goal.dist = THREE.MathUtils.clamp(goal.dist * drag.pinch / d, 9, 60); drag.pinch = d; drag.moved = 99; return; }
+  const dx = e.clientX - prev.x, dy = e.clientY - prev.y; drag.moved += Math.abs(dx) + Math.abs(dy);
+  if (drag.moved > 4){ canvas.classList.add("drag"); goal.theta -= dx * .006; goal.phi = THREE.MathUtils.clamp(goal.phi - dy * .005, .35, 1.4); }
+});
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+canvas.addEventListener("pointerup", e => {
+  pointers.delete(e.pointerId); canvas.classList.remove("drag");
+  if (drag && drag.moved <= 4 && pointers.size === 0){
+    mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+    ray.setFromCamera(mouse, camera);
+    const hit = ray.intersectObjects(scene.children, true).find(h => h.object.userData.staff !== undefined || h.object.userData.pipe || h.object.userData.cal);
+    if (hit && hit.object.userData.pipe) openPipe();
+    else if (hit && hit.object.userData.cal) openCal();
+    else if (hit) openStaff(hit.object.userData.staff);
+  }
+  if (pointers.size === 0) drag = null;
+});
+canvas.addEventListener("wheel", e => { e.preventDefault(); goal.dist = THREE.MathUtils.clamp(goal.dist * (1 + e.deltaY * .001), 9, 60); }, { passive:false });
+
+function openPipe(){
+  closePanel(); closeCal();
+  const fr = document.getElementById("pipeFrame"); if (!fr.src) fr.src = "/apps/spotlight-studio/pipeline.html?embed=1";
+  document.getElementById("pipe").classList.add("open"); document.body.classList.add("piping");
+  document.getElementById("pipeBtn").textContent = "Close pipeline";
+}
+function closePipe(){ document.getElementById("pipe").classList.remove("open"); document.body.classList.remove("piping"); document.getElementById("pipeBtn").textContent = "Content pipeline"; }
+document.getElementById("pipeBtn").onclick = () => document.getElementById("pipe").classList.contains("open") ? closePipe() : openPipe();
+addEventListener("message", e => { if (e.data && e.data.openPipeline) openPipe(); });
+if (new URLSearchParams(location.search).has("pipe")) setTimeout(openPipe, 400);
+function openCal(){
+  closePanel(); closePipe();
+  const fr = document.getElementById("calFrame"); if (!fr.src) fr.src = "/apps/spotlight-studio/calendar.html?embed=1";
+  else try { fr.contentWindow.load(); } catch (e) {}
+  document.getElementById("cal").classList.add("open"); document.body.classList.add("caling");
+  document.getElementById("calBtn").textContent = "Close calendar";
+}
+function closeCal(){ document.getElementById("cal").classList.remove("open"); document.body.classList.remove("caling"); document.getElementById("calBtn").textContent = "Content calendar"; }
+document.getElementById("calBtn").onclick = () => document.getElementById("cal").classList.contains("open") ? closeCal() : openCal();
+addEventListener("message", e => { if (e.data && e.data.openCalendar) openCal(); });
+if (new URLSearchParams(location.search).has("cal")) setTimeout(openCal, 400);
+
+let standup = null;
+document.getElementById("standup").onclick = () => {
+  if (standup) return;
+  closePanel(); closePipe(); closeCal();
+  standup = { i:-1 }; document.body.classList.add("standing");
+  flyTo(0, .98, 14, new THREE.Vector3(PB.x, 1.3, PB.z - 1.9));
+  people.forEach((P, k) => setTimeout(() => {
+    const a = (-172 + k * (164 / (people.length - 1))) * Math.PI / 180;
+    const ring = PB.clone().add(new THREE.Vector3(Math.cos(a) * R_BRAIN, 0, Math.sin(a) * R_BRAIN));
+    leaveSpot(P);
+    const pts = P.p.g.position.z > 11 ? [new THREE.Vector3(LANE[P.s.id], 0, 10.8), ring] : [ring];
+    P.state = "walking"; P.path = pts; P.onArrive = () => { P.state = "atBrain"; };
+  }, k * 220));
+};
+function nextReport(){
+  if (!standup) return;
+  const prev = people[standup.i]; if (prev) prev.el.querySelector(".say").textContent = prev.s.say;
+  standup.i += 1;
+  if (standup.i >= people.length){ endStandup(); return; }
+  const P = people[standup.i], last = standup.i === people.length - 1;
+  const say = P.el.querySelector(".say");
+  say.innerHTML = `<span class="step">Morning standup · ${standup.i + 1} of ${people.length}</span><span class="who">${esc(P.s.name)} the ${esc(P.s.role)}</span>${esc(P.s.say)}<button type="button" class="nextBtn">${last ? "Done · back to desks" : "Next: " + esc(people[standup.i + 1].s.name) + " ›"}</button>`;
+  const btn = say.querySelector(".nextBtn");
+  btn.addEventListener("click", e => { e.stopPropagation(); nextReport(); });
+  setTimeout(() => btn.focus({ preventScroll:true }), 50);
+}
+function endStandup(){
+  people.forEach(P => { P.el.querySelector(".say").textContent = P.s.say; P.el.classList.remove("mute");
+    if (P.state !== "work"){ P.state = "walking"; P.path = [P.home.clone()]; P.onArrive = () => { P.state = "work"; P.lastBreak = clock.elapsedTime; }; } });
+  standup = null; document.body.classList.remove("standing");
+  flyTo(HOME.theta, HOME.phi, HOME.dist, HOME.target);
+}
+addEventListener("keydown", e => { if (standup && standup.i >= 0 && (e.key === "ArrowRight" || e.key === "Enter")) { e.preventDefault(); nextReport(); } });
+
+
+const MIN_PER_SEC = 5 / 60, KEEP_SEATED = 3, BREAK_LEN = [240, 300], BREAK_GAP = [40, 60], PAIR_CHANCE = .75;
+let studioMin = 9 * 60, nextBreakAt = 5;
+const EXITS = { lead:[[-6.6,-1.5],[-2.2,-1.5]], scout:[[-7.0,-5.0],[-2.2,-5.2]], strategist:[[-8.2,-9.4],[-2.2,-9.4]], copy:[[-4.3,-9.4],[-2.2,-9.4]],
+                design:[[5.4,-9.4],[2.6,-9.4]], video:[[5.7,-5.1],[2.6,-5.1]], checker:[[0,.2],[-2.2,.2]], scheduler:[[-4.4,-5.2],[-2.2,-5.2]], community:[[6.6,-1.5],[2.6,-1.5]], analyst:[[10.0,-1.7],[2.6,-1.7]] };
+const LANE = { lead:-2.2, scout:-2.2, strategist:-2.2, copy:-2.2, checker:-2.2, design:2.6, video:2.6, scheduler:-2.2, community:2.6, analyst:2.6 };
+const AREA_NAME = { reading:"reading nook", games:"game room", pantry:"pantry" };
+const H = Math.PI / 2;
+const SPOTS = [
+  { area:"reading", pos:[-9.3,7.9],  face:H,  pose:"sit", y:-.21, prop:"book", via:[[-7.6,9.0]] },
+  { area:"reading", pos:[-9.3,9.5],  face:H,  pose:"sit", y:-.21, prop:"book", via:[[-7.6,9.8]] },
+  { area:"reading", pos:[-10.75,7.3], face:-H, pose:"stand", prop:"book", via:[[-8.5,5.3],[-10.75,5.3]] },
+  { area:"games", pos:[-7.35,18],  face:H,  pose:"stand", prop:"cue", via:[[-1,14.8],[-7.6,14.8]] },
+  { area:"games", pos:[-1.65,18],  face:-H, pose:"stand", prop:"cue", via:[[-1,14.8]] },
+  { area:"games", pos:[-4.5,16.0], face:0,  pose:"stand", prop:"cue", via:[[-4.5,14.8]] },
+  { area:"games", pos:[-10.2,17.3], face:H, pose:"sit", y:-.21, prop:null, via:[[-8.6,14.8],[-8.8,17.3]] },
+  { area:"games", pos:[-10.2,18.9], face:H, pose:"sit", y:-.21, prop:null, via:[[-8.6,14.8],[-8.8,18.9]] },
+  { area:"games", pos:[-5.3,23.3], face:Math.PI, pose:"sit", y:-.21, prop:null, via:[[-1,14.8],[-1,21.6],[-5.3,21.6]] },
+  { area:"games", pos:[-3.7,23.3], face:Math.PI, pose:"sit", y:-.21, prop:null, via:[[-1,14.8],[-1,21.6],[-3.7,21.6]] },
+  { area:"games", pos:[-10.3,21.8], face:-H, pose:"stand", prop:null, via:[[-8.6,14.8],[-8.6,21.8]] },
+  { area:"pantry", pos:[2.5,21.5], face:H,  pose:"sit", y:-.06, prop:"cup", via:[[5.6,19.2],[2.5,19.6]] },
+  { area:"pantry", pos:[4.5,21.5], face:-H, pose:"sit", y:-.06, prop:"cup", via:[[5.6,19.2],[4.6,19.6]] },
+  { area:"pantry", pos:[6.8,21.5], face:H,  pose:"sit", y:-.06, prop:"cup", via:[[5.6,19.2],[6.8,19.6]] },
+  { area:"pantry", pos:[8.8,21.5], face:-H, pose:"sit", y:-.06, prop:"cup", via:[[5.6,19.2],[8.8,19.6]] },
+  { area:"pantry", pos:[4.6,25.0], face:H,  pose:"sit", y:-.06, prop:"cup", via:[[5.6,19.2],[5.6,23.3],[4.4,23.6]] },
+  { area:"pantry", pos:[6.6,25.0], face:-H, pose:"sit", y:-.06, prop:"cup", via:[[5.6,19.2],[5.6,23.3],[6.8,23.6]] },
+  { area:"pantry", pos:[3.8,28.0], face:0,  pose:"stand", prop:"cup", via:[[5.6,19.2],[1.8,23.3],[1.8,27.0],[3.8,27.0]] },
+  { area:"pantry", pos:[8.6,28.0], face:0,  pose:"stand", prop:"cup", via:[[5.6,19.2],[9.8,23.3],[9.8,27.0],[8.6,27.0]] }
+];
+const v3 = ([x,z]) => new THREE.Vector3(x, 0, z);
+function routeOut(P, spot){ return [...EXITS[P.s.id], [LANE[P.s.id], 10.8], ...spot.via, spot.pos].map(v3); }
+function routeBack(P, spot){ return [...spot.via.slice().reverse(), [LANE[P.s.id], 10.8], ...EXITS[P.s.id].slice().reverse()].map(v3).concat([P.home.clone()]); }
+function makeProp(kind){
+  if (kind === "cup"){ const g = new THREE.Group(); cyl(.07,.06,.15,0xffffff,0,0,0,g,12); const h = new THREE.Mesh(new THREE.TorusGeometry(.04,.012,6,12), mat(0xffffff)); h.position.set(.08,0,0); g.add(h); g.position.set(0,-.8,.1); return g; }
+  if (kind === "book"){ const g = new THREE.Group(); box(.36,.05,.27,[0xc36322,0x2f6fa8,0x3aa05f][Math.floor(Math.random()*3)],0,0,0,g); box(.33,.052,.25,0xfff8ea,.01,.002,0,g); g.position.set(-.2,-.8,.18); g.rotation.x = -.5; return g; }
+  if (kind === "cue"){ const g = new THREE.Group(); const c = cyl(.02,.03,1.7,0xd9b38c,0,0,0,g,8); c.rotation.x = Math.PI/2 - .25; g.position.set(.25,1.2,.45); return g; }
+  return null;
+}
+function goOnBreak(P, spot){
+  spot.taken = P; P.spot = spot; P.state = "walking"; P.path = routeOut(P, spot);
+  P.onArrive = () => { P.state = "break"; P.breakEnd = clock.elapsedTime + BREAK_LEN[0] + Math.random() * (BREAK_LEN[1] - BREAK_LEN[0]);
+    P.prop = makeProp(spot.prop); if (P.prop) (spot.prop === "cue" ? P.p.g : P.p.arms[1]).add(P.prop); };
+}
+function dropProp(P){ if (P.prop && P.prop.parent) P.prop.parent.remove(P.prop); P.prop = null; }
+function leaveSpot(P){ dropProp(P); if (P.spot){ P.spot.taken = null; P.spot = null; } }
+function endBreak(P){
+  const spot = P.spot; leaveSpot(P);
+  P.state = "walking"; P.path = routeBack(P, spot); P.onArrive = () => { P.state = "work"; P.lastBreak = clock.elapsedTime; };
+}
+function startBreaks(){
+  const seated = people.filter(P => P.state === "work");
+  const room = seated.length - KEEP_SEATED; if (room <= 0) return false;
+  const n = Math.min(room, Math.random() < PAIR_CHANCE ? 2 : 1);
+  seated.sort((a, b) => ((a.lastBreak || 0) - (b.lastBreak || 0)) + (Math.random() - .5) * 40).slice(0, n).forEach(P => {
+    const free = SPOTS.filter(sp => !sp.taken); if (!free.length) return;
+    const areas = [...new Set(free.map(sp => sp.area))], area = areas[Math.floor(Math.random() * areas.length)];
+    const pick = free.filter(sp => sp.area === area);
+    goOnBreak(P, pick[Math.floor(Math.random() * pick.length)]);
+  });
+  return true;
+}
+const clockEl = document.getElementById("clock"); let clockShown = "";
+function updateClock(){
+  const m = Math.floor(studioMin) % (24 * 60), h = Math.floor(m / 60), mm = String(m % 60).padStart(2, "0");
+  const away = people.filter(P => P.spot && (P.state === "break" || P.state === "walking")).map(P => `${P.s.name} (${AREA_NAME[P.spot.area]})`);
+  const txt = `Studio time ${((h + 11) % 12) + 1}:${mm} ${h < 12 ? "AM" : "PM"} · ` + (standup ? "morning standup" : away.length ? "On break: " + away.join(", ") : "everyone at their desks");
+  if (txt !== clockShown){ clockEl.textContent = txt; clockShown = txt; }
+}
+
+const clock = new THREE.Clock();
+function resize(){ renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize();
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const tmp = new THREE.Vector3();
+
+function walk(P, dt, dest, onArrive){
+  const pos = P.p.g.position; tmp.copy(dest).sub(pos); tmp.y = 0;
+  const d = tmp.length();
+  if (d < .05){ pos.copy(dest); onArrive(); return; }
+  const step = Math.min(d, dt * 2.2); tmp.normalize();
+  pos.addScaledVector(tmp, step);
+  const want = Math.atan2(tmp.x, tmp.z);
+  P.p.g.rotation.y += Math.atan2(Math.sin(want - P.p.g.rotation.y), Math.cos(want - P.p.g.rotation.y)) * Math.min(1, dt * 10);
+  const sw = Math.sin(P.t * 9) * .6;
+  P.p.legs[0].rotation.x = sw; P.p.legs[1].rotation.x = -sw;
+  P.p.arms[0].rotation.x = -sw * .7; P.p.arms[1].rotation.x = sw * .7;
+  P.p.g.position.y = Math.abs(Math.sin(P.t * 9)) * .05;
+}
+function turnTo(P, want, dt){ P.p.g.rotation.y += Math.atan2(Math.sin(want - P.p.g.rotation.y), Math.cos(want - P.p.g.rotation.y)) * Math.min(1, dt * 6); }
+function rest(P){ P.p.legs.forEach(l => l.rotation.x *= .8); P.p.g.position.y *= .8; }
+function sit(P, dt){ const k = Math.min(1, dt * 8); P.p.legs.forEach(l => l.rotation.x += (SIT_LEGS - l.rotation.x) * k); P.p.g.position.y += (SIT_Y - P.p.g.position.y) * k; }
+
+function tick(){
+  const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+  const k = Math.min(1, dt * 4);
+  view.theta += (goal.theta - view.theta) * k; view.phi += (goal.phi - view.phi) * k; view.dist += (goal.dist - view.dist) * k;
+  view.target.lerp(goal.target, k);
+  camera.position.set(view.target.x + view.dist * Math.sin(view.phi) * Math.sin(view.theta), view.target.y + view.dist * Math.cos(view.phi), view.target.z + view.dist * Math.sin(view.phi) * Math.cos(view.theta));
+  camera.lookAt(view.target);
+  const wantShift = panel.classList.contains("open") && innerWidth > 760 ? Math.min(420, innerWidth) / 2 : 0;
+  view.shift = (view.shift || 0) + (wantShift - (view.shift || 0)) * k;
+  if (Math.abs(view.shift) > .5) camera.setViewOffset(innerWidth, innerHeight, view.shift, 0, innerWidth, innerHeight); else camera.clearViewOffset();
+
+  if (!reduce){
+    core.rotation.y += dt * .6; core.position.y = 2.9 + Math.sin(t * 1.3) * .12;
+    ring.rotation.z += dt * .3;
+    bits.forEach(b => { b.a += dt * b.s; b.m.position.set(Math.cos(b.a) * b.r, b.y + Math.sin(t + b.a) * .2, Math.sin(b.a) * b.r); b.m.rotation.y = -b.a + Math.PI/2; });
+  }
+  const syncing = people.some(P => P.state === "atBrain");
+  coreMat.emissiveIntensity = .9 + (syncing ? .5 + Math.sin(t * 6) * .3 : Math.sin(t * 2) * .15);
+  coreLight.intensity = syncing ? 1.6 : .9;
+
+  studioMin += dt * MIN_PER_SEC;
+  if (!standup && !reduce && t >= nextBreakAt){
+    nextBreakAt = startBreaks() ? t + BREAK_GAP[0] + Math.random() * (BREAK_GAP[1] - BREAK_GAP[0]) : t + 6;
+  }
+  updateClock();
+  if (standup && standup.i === -1 && people.every(P => P.state === "atBrain")) nextReport();
+  people.forEach((P, i) => {
+    P.t += dt;
+    if (P.path && P.path.length){
+      walk(P, dt, P.path[0], () => { P.path.shift(); if (!P.path.length){ const cb = P.onArrive; P.onArrive = null; if (cb) cb(); } });
+    } else if (P.state === "break"){
+      const sp = P.spot; turnTo(P, sp.face, dt);
+      const kk = Math.min(1, dt * 8);
+      if (sp.pose === "sit"){ P.p.legs.forEach(l => l.rotation.x += (SIT_LEGS - l.rotation.x) * kk); P.p.g.position.y += (sp.y - P.p.g.position.y) * kk; }
+      else rest(P);
+      const w = reduce ? 0 : 1;
+      if (sp.prop === "cup"){ P.p.arms[1].rotation.x = -1.15 - w * Math.max(0, Math.sin(P.t * .9)) * .5; P.p.arms[0].rotation.x = sp.pose === "sit" ? -.6 : 0; }
+      else if (sp.prop === "book"){ P.p.arms[0].rotation.x = -1.0; P.p.arms[1].rotation.x = -1.0; P.p.head.rotation.x = .25; }
+      else if (sp.prop === "cue"){ const st = w * Math.max(0, Math.sin(P.t * 1.6)) * .35; P.p.arms[0].rotation.x = -1.2 + st; P.p.arms[1].rotation.x = -.9 - st; }
+      else { P.p.arms[0].rotation.x = sp.pose === "sit" ? -.5 : -.9 + w * Math.sin(P.t * 7) * .1; P.p.arms[1].rotation.x = sp.pose === "sit" ? -.5 : -.9 + w * Math.sin(P.t * 7 + 1) * .1; }
+      if (!standup && t >= P.breakEnd) endBreak(P);
+    } else if (P.state === "work"){
+      sit(P, dt); turnTo(P, P.faceDesk, dt); P.p.head.rotation.x = 0;
+      if (!reduce){
+        P.p.arms[0].rotation.x = -.9 + Math.sin(P.t * 14) * .12; P.p.arms[1].rotation.x = -.9 + Math.sin(P.t * 14 + 1.4) * .12;
+        P.p.head.rotation.x = Math.sin(P.t * .7) * .05;
+      }
+    } else if (P.state === "atBrain"){
+      rest(P); turnTo(P, Math.atan2(PB.x - P.p.g.position.x, PB.z - P.p.g.position.z), dt);
+      const speaking = standup && people[standup.i] === P;
+      P.p.arms[0].rotation.x = speaking && !reduce ? -1.2 + Math.sin(t * 3) * .25 : 0; P.p.arms[1].rotation.x = 0;
+    }
+    const blink = (P.t % 4) < .12 ? .1 : 1; P.p.eyes.forEach(e => e.scale.y = blink);
+    P.desk.screen.material.emissiveIntensity = .45 + Math.sin(t * 3 + i) * .08;
+    P.desk.lamp.material.emissiveIntensity = P.s.status === "bad" ? .6 + Math.abs(Math.sin(t * 2.5)) * .9 : .8;
+
+    tmp.copy(P.p.g.position); tmp.y += 2.8;
+    tmp.project(camera);
+    const vis = tmp.z < 1;
+    P.el.style.display = vis ? "" : "none";
+    P.el.style.left = ((tmp.x + 1) / 2 * innerWidth) + "px";
+    P.el.style.top = ((1 - tmp.y) / 2 * innerHeight) + "px";
+    const reporting = standup && standup.i >= 0;
+    const talking = reporting ? standup.i === i : ((t >= (P.talkAt || 0) && t < P.talkUntil) || focus === i);
+    P.el.classList.toggle("talk", talking);
+    P.el.classList.toggle("mute", !!reporting && !talking);
+    P.el.classList.toggle("huddle", !reporting && P.state === "walking");
+    P.el.style.zIndex = String((talking ? 2000 : 1000) - Math.round(tmp.z * 1000));
+  });
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+</body>
+</html>

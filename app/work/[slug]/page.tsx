@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { ArrowLeft, Maximize2 } from "lucide-react";
+import { ArrowLeft, ExternalLink, Maximize2 } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -75,6 +75,29 @@ export default async function CaseStudyPage({
         </div>
       )}
 
+      {/* Clickable replica, opens in a new tab */}
+      {project.liveDemoUrl && (
+        <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Button
+            size="lg"
+            nativeButton={false}
+            render={
+              <a
+                href={project.liveDemoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            }
+          >
+            Try the live demo
+            <ExternalLink data-icon="inline-end" />
+          </Button>
+          <p className="text-sm text-muted-foreground">
+            Opens in a new tab. Sample data only, best on a computer.
+          </p>
+        </div>
+      )}
+
       {/* Demo */}
       {project.demoSlug && (
         <section className="mt-10">
@@ -98,9 +121,14 @@ export default async function CaseStudyPage({
       {/* Video walkthrough */}
       {project.videoUrl && (
         <section className="mt-10">
-          <h2 className="mb-3 text-xl font-semibold tracking-tight">
-            Watch the real system
-          </h2>
+          <div className="mb-3 flex items-center gap-3">
+            <h2 className="text-xl font-semibold tracking-tight">
+              Watch the real system
+            </h2>
+            {project.videoDraft && (
+              <Badge variant="secondary">Draft, still in progress</Badge>
+            )}
+          </div>
           <VideoEmbed url={project.videoUrl} title={project.title} />
         </section>
       )}

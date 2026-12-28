@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Content pipeline · Spotlight Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3ece4; --col:#ebe2d6; --card:#fffdf8; --ink:#1f2328; --mute:#5d636b; --line:#d9d0c1;
+  --bad:#c8402f; --badbg:#fbe4df; --warn:#b7791f; --warnbg:#fbefd9; --ok:#2f7d4f; --okbg:#e2f2e7; --accent:#a9521a; --accentbg:#fbe9dc;
+  --shadow:0 10px 30px rgba(40,30,10,.16);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#17181c; --col:#1d2026; --card:#262a31; --ink:#ecebe7; --mute:#a3a7ad; --line:#353a42;
+  --badbg:#3d201c; --warnbg:#3a2e17; --okbg:#1b3324; --accent:#e8955a; --accentbg:#3a2618; --shadow:0 10px 30px rgba(0,0,0,.45);
+}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif}
+body{display:flex;flex-direction:column}
+header{flex:none}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;padding:18px 22px 10px}
+.eyebrow{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h1{font:800 24px/1.1 Archivo,sans-serif;margin:3px 0 0}
+.live{display:inline-flex;align-items:center;gap:6px;font:500 12px "IBM Plex Mono",monospace;color:var(--mute);margin-top:4px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.live.on i{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
+.live.off i{background:var(--bad)}
+.hint{flex:1 1 360px;font-size:13px;color:var(--mute);margin:0}
+.hint b{color:var(--ink)}
+.tools{display:flex;gap:8px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.site{font:500 12px "IBM Plex Mono",monospace;color:var(--mute);max-width:420px}
+.site.bad{color:var(--bad)}
+button{font:600 13px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.danger{color:var(--bad)}
+.board{flex:1;min-width:0;min-height:0;display:flex;gap:12px;overflow-x:auto;padding:8px 22px 22px;align-items:flex-start}
+.col{flex:0 0 236px;background:var(--col);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;max-height:100%;transition:border-color .15s,background .15s}
+.col.art{border:2px solid var(--accent);background:var(--accentbg)}
+.col h2{display:flex;align-items:center;gap:8px;margin:0;padding:10px 12px 2px;font:700 14px "IBM Plex Sans",sans-serif}
+.col h2 .n{margin-left:auto;font:500 12px "IBM Plex Mono",monospace;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.col .who{padding:0 12px 8px;font-size:12px;color:var(--mute)}
+.col .list{flex:1;overflow-y:auto;padding:0 8px 10px;min-height:70px;display:flex;flex-direction:column;gap:8px}
+.col.thin{flex-basis:132px}
+.col.thin .who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.col.shelf{flex-basis:200px;opacity:.9}
+.col.shelf.closed{flex-basis:120px}
+.col.shelf.closed .list{display:none}
+.col.shelf h2{cursor:pointer}
+.col.can{border-color:var(--ok);border-style:dashed;background:color-mix(in srgb,var(--okbg) 70%,var(--col))}
+.col.over{box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 35%,transparent)}
+.col.cant{opacity:.45}
+.empty{font-size:12.5px;color:var(--mute);padding:8px 6px;text-align:center}
+.tocal{width:100%;border:1px dashed var(--line);background:transparent;color:var(--mute);border-radius:10px;padding:8px 10px;font:600 12.5px "IBM Plex Sans",sans-serif;cursor:pointer;text-align:center}
+.tocal:hover{color:var(--ink);border-color:#6b4fa0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;box-shadow:0 2px 6px rgba(0,0,0,.06);cursor:pointer;position:relative}
+.card[draggable="true"]{cursor:grab}
+.card.dragging{opacity:.45}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card .thumb{margin:-3px -4px 8px;border-radius:7px;overflow:hidden;background:var(--col);aspect-ratio:16/7}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card .ttl{font-weight:600;font-size:13.5px;line-height:1.3}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chip{font:600 11px "IBM Plex Sans",sans-serif;border-radius:999px;padding:1px 8px;background:var(--col);color:var(--mute);border:1px solid var(--line)}
+.chip.ok{background:var(--okbg);color:var(--ok);border-color:transparent}
+.chip.warn{background:var(--warnbg);color:var(--warn);border-color:transparent}
+.chip.bad{background:var(--badbg);color:var(--bad);border-color:transparent}
+.foot{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:12px;color:var(--mute)}
+.foot .owner{margin-left:auto;display:inline-flex;align-items:center;gap:5px}
+.ava{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font:700 10px "IBM Plex Sans",sans-serif}
+.due{font-weight:600}
+.due.soon{color:var(--warn)}.due.today,.due.late{color:var(--bad)}
+.notice{margin:30px auto;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;box-shadow:var(--shadow)}
+.notice h2{font:800 18px Archivo,sans-serif;margin:0 0 6px}
+.notice code{font:500 12.5px "IBM Plex Mono",monospace;background:var(--col);border-radius:5px;padding:1px 5px}
+#drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:var(--card);border-left:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(105%);transition:transform .22s ease;z-index:20;overflow:auto;padding:20px 20px 60px}
+#drawer.open{transform:none}
+#drawer .x{position:absolute;top:14px;right:14px}
+#drawer h2{font:800 20px/1.2 Archivo,sans-serif;margin:4px 34px 4px 0}
+#drawer h3{font:600 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:18px 0 6px}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;font-size:13px;margin-top:10px}
+.kv span{color:var(--mute)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.forart{white-space:pre-wrap;font-size:13px;background:var(--bg);border-radius:10px;padding:10px 12px;margin:0}
+.slides{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.slides img{width:100%;border-radius:6px;border:1px solid var(--line);display:block}
+video{width:100%;max-height:420px;border-radius:10px;background:#000}
+.links a{color:var(--accent);margin-right:12px;font-weight:600}
+.links.small{font-size:12.5px;margin-top:10px}
+.pv{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pvhead{display:flex;gap:10px;align-items:center;padding:12px 12px 6px}
+.pvhead b{display:block;font-size:14px}
+.pvhead small{color:var(--mute);font-size:12px}
+.pvava{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;background:#251d18;color:#f6efe6;font:800 12px Archivo,sans-serif;border:2px solid var(--accent)}
+.pvcap{white-space:pre-wrap;font-size:13.5px;line-height:1.5;padding:4px 12px 12px}
+.tagx{color:#4d8fe6;font-weight:500}
+.pvstrip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 8px;background:var(--card)}
+.pvstrip figure{flex:0 0 82%;margin:0;scroll-snap-align:start}
+.pvstrip img{width:100%;display:block;border-radius:2px}
+.pvstrip figcaption{font-size:11.5px;color:var(--mute);padding:5px 4px 0;line-height:1.35}
+.pv video{display:block;border-radius:0;max-height:480px;margin:0 auto}
+.pvbar{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding:8px 0;font-size:12.5px;color:var(--mute);font-weight:600}
+.pvmeta{margin:6px 2px 0}
+.pvtabs{display:flex;gap:6px;margin-bottom:8px}
+.pvtabs button[aria-pressed="true"]{border-color:var(--accent);background:var(--accentbg);color:var(--accent)}
+details.fold{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+details.fold summary{cursor:pointer;font:600 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+details.fold[open] summary{margin-bottom:8px}
+details.fold .forart{background:transparent;padding:0}
+.note{font-size:12.5px;color:var(--mute)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
+#modal.open{display:flex}
+#modal form{background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:18px 20px;width:min(440px,100%)}
+#modal h2{font:800 18px Archivo,sans-serif;margin:0 0 4px}
+#modal label{display:block;font-weight:600;margin:12px 0 4px}
+#modal textarea,#modal input{width:100%;font:14px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+#modal textarea{min-height:84px;resize:vertical}
+#modal .err{color:var(--bad);font-size:13px;min-height:18px;margin:6px 0 0}
+#modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;transition:.2s;background:var(--ink);color:var(--bg);border-radius:10px;padding:9px 12px 9px 14px;display:flex;gap:12px;align-items:center;z-index:40;box-shadow:var(--shadow);font-size:13.5px}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast button{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent);padding:4px 10px}
+#toast.err{background:var(--bad);color:#fff}
+@media (max-width:640px){ header{padding:14px} .board{padding:8px 14px 14px} .col{flex-basis:230px} }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="eyebrow">Spotlight Studio · Demo with sample data</div>
+    <h1>Content pipeline</h1>
+    <div class="live" id="live"><i></i><span>Connecting…</span></div>
+  </div>
+  <p class="hint" id="hint">Drag a card from <b>Ready for Art</b> to <b>Final approval from Client</b>, then to <b>Post approved</b> to schedule it. Click a card to see the post, use the buttons, or <b>Send back</b> with a note. Nothing here is real, so try anything.</p>
+</header>
+<main class="board" id="board" aria-label="Content pipeline"></main>
+
+<aside id="drawer" aria-live="polite"><button type="button" class="x" id="dclose">Close</button><div id="dbody"></div></aside>
+<div id="modal" role="dialog" aria-modal="true"><form id="mform"></form></div>
+<div id="toast" role="status"><span id="tmsg"></span><button type="button" id="tundo" hidden>Undo</button></div>
+
+<script src="/apps/spotlight-studio/demo-data.js"></script>
+<script>
+if (window.parent !== window && new URLSearchParams(location.search).has("embed")){
+  document.documentElement.style.background = "transparent"; document.body.style.background = "transparent";
+}
+const STAFF = { "Trend Scout":["Kai","#3f7f6a"], "Strategist":["Nora","#5b5f8a"], "Copywriter":["Theo","#c99a1a"], "Designer":["Iris","#d9534f"],
+  "Video Producer":["Leo","#2f6fa8"], "Checker":["Vera","#2f7d4f"], "Scheduler":["Juno","#6b4fa0"], "Lead":["Maya","#c36322"], "Art":["Art","#a9521a"], "Client":["Client","#7a5a3c"], "Analyst":["Analyst","#7e6f67"] };
+const ACTIVE = new Set(["scouted","picked","writing","making","checking","ready-for-art","approved","post-approved"]);
+let MOVES = { "ready-for-art>approved":"approve", "approved>ready-for-art":"unapprove", "ready-for-art>writing":"send back", "ready-for-art>making":"send back",
+  "approved>writing":"send back", "approved>making":"send back", "approved>post-approved":"client ok", "post-approved>approved":"undo client ok",
+  "post-approved>posted":"posted", "posted>post-approved":"unpost", "parked>scouted":"reconsider", "dropped>parked":"undrop" };
+const NEEDS_NOTE = new Set(["send back","park","drop"]);
+const VERB = { approve:"Sent to the client for final approval", unapprove:"Approval undone", "send back":"Sent back to the team", "client ok":"Approved by the client", "undo client ok":"Back to the client's final approval",
+  posted:"Live, and on the content calendar", unpost:"Back to Post approved", reconsider:"Back with the team", park:"Parked", drop:"Dropped", undrop:"Moved to Parked" };
+const TEAM = new Set(["scouted","picked","writing","making"]);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = s => document.querySelector(s);
+let DATA = null, dragId = null, openId = null, shelfOpen = { parked:false, dropped:false };
+function kindOf(from, to){
+  if (from === to) return null;
+  if ((to === "parked" || to === "dropped") && (ACTIVE.has(from) || from === "parked")) return to === "parked" ? "park" : "drop";
+  return MOVES[from + ">" + to] || null;
+}
+const allStages = () => [...DATA.stages, ...(DATA.hidden || []), ...DATA.shelf];
+const movesFrom = from => allStages().map(s => s.id).filter(to => kindOf(from, to));
+const rowById = id => DATA.rows.find(r => r.id === id);
+
+function fmtDate(d){
+  if (!d) return { text:"no date", cls:"" };
+  const day = new Date(d + "T12:00:00Z"), today = new Date(DATA.today + "T12:00:00Z");
+  const n = Math.round((day - today) / 86400000);
+  const base = day.toLocaleDateString("en-US", { weekday:"short", month:"short", day:"numeric", timeZone:"UTC" });
+  if (n === 0) return { text:base + " · today", cls:"today" };
+  if (n === 1) return { text:base + " · tomorrow", cls:"soon" };
+  if (n < 0) return { text:base + " · " + (-n) + " days ago", cls:"late" };
+  return { text:base + " · in " + n + " days", cls:n <= 3 ? "soon" : "" };
+}
+function verdictChip(v){
+  if (!v) return "";
+  const cls = /fix|stop/i.test(v) && !/pass/i.test(v) ? "bad" : /note/i.test(v) ? "warn" : "ok";
+  return `<span class="chip ${cls}" title="Checker's verdict">Check: ${esc(v.replace(/\*/g,"").trim())}</span>`;
+}
+const PLAT = { facebook:"FB", instagram:"IG" };
+function stampET(pt){
+  const [d, t] = String(pt).split(" "); const x = new Date(`${d}T${t || "12:00"}:00Z`);
+  return x.toLocaleString("en-US",{ weekday:"short", month:"short", day:"numeric", hour:"numeric", minute:"2-digit", timeZone:"UTC" }) + " ET";
+}
+function hlText(h){
+  if (!h) return "";
+  const plats = Object.keys(h.posts || {}).map(p => PLAT[p] || p).join(" + ");
+  const when = h.when ? stampET(h.when) : "";
+  return { live:`Live on ${plats}`, sending:"Sending to HighLevel…", failed:"Didn't go through",
+    done: h.mode === "draft" ? `HighLevel: draft ${plats}` : h.mode === "dry-run" ? `Dry run ${plats}` : `Scheduled ${plats} · ${when}` }[h.state] || "";
+}
+function hlChip(h){
+  if (!h) return "";
+  const cls = h.state === "done" ? (h.mode === "scheduled" ? "ok" : "warn") : h.state === "failed" ? "bad" : "";
+  return `<span class="chip ${cls}" title="${esc(h.error || h.note || "")}">${esc(hlText(h))}</span>`;
+}
+function owner(o){ const [n,c] = STAFF[o] || [o || "—", "#7e6f67"]; return `<span class="owner"><span class="ava" style="background:${c}">${esc((n||"?")[0])}</span>${esc(n)}</span>`; }
+
+function cardHTML(r){
+  const f = DATA.files[r.id] || {}, d = fmtDate(r.post_date);
+  const late = d.cls === "late" && !["posted","parked","dropped"].includes(r.status);
+  const canMove = movesFrom(r.status).length > 0;
+  return `<article class="card" tabindex="0" data-id="${esc(r.id)}" draggable="${canMove}" aria-label="${esc(r.title)}">
+    ${f.thumb ? `<div class="thumb"><img src="${esc(f.thumb)}" alt="" loading="lazy"></div>` : ""}
+    <div class="ttl">${esc(r.title)}</div>
+    <div class="chips"><span class="chip">${esc(r.format)}</span><span class="chip">${esc(r.pillar)}</span>${r.status === "ready-for-art" || r.status === "approved" ? verdictChip(f.verdict) : ""}${r.art_ok ? `<span class="chip ok">Art: ${esc(r.art_ok)}</span>` : ""}${["post-approved","posted"].includes(r.status) ? `<span class="chip ok">Client: OK</span>` : ""}${r.status === "post-approved" ? hlChip(f.highlevel) : ""}</div>
+    <div class="foot"><span class="due ${late ? "late" : d.cls}">${esc(r.status === "posted" ? "posted " + (r.posted || "") : d.text)}</span>${owner(r.owner)}</div>
+  </article>`;
+}
+
+function liveAt(r){
+  const posts = ((DATA.files[r.id] || {}).highlevel || {}).posts || {};
+  const t = Object.values(posts).map(p => p.published_at).filter(Boolean).sort()[0];
+  if (t) return Date.parse(t.endsWith("Z") ? t : t + "Z");
+  return r.posted ? Date.parse(r.posted + "T20:00:00Z") : 0;
+}
+const hoursLive = r => (Date.now() - liveAt(r)) / 3600000;
+function render(){
+  const board = $("#board");
+  const cols = [...DATA.stages.map(s => ({...s, shelf:false})), ...DATA.shelf.map(s => ({...s, shelf:true}))];
+  const order = (a, b) => (a.post_date || "9999") < (b.post_date || "9999") ? -1 : (a.post_date || "9999") > (b.post_date || "9999") ? 1 : (+b.score || 0) - (+a.score || 0);
+  board.innerHTML = cols.map(c => {
+    let rows = DATA.rows.filter(r => r.status === c.id).sort(order);
+    let older = 0;
+    if (c.id === "posted"){ const all = rows; rows = all.filter(r => hoursLive(r) < 24).sort((a,b) => liveAt(b) - liveAt(a)); older = all.length - rows.length; }
+    const closed = c.shelf && !shelfOpen[c.id];
+    const thin = false;
+    return `<section class="col ${c.id === "ready-for-art" ? "art" : ""} ${thin ? "thin" : ""} ${c.shelf ? "shelf" : ""} ${closed ? "closed" : ""}" data-stage="${c.id}" aria-label="${esc(c.label)}">
+      <h2 ${c.shelf ? `data-toggle="${c.id}" title="Show or hide"` : ""}>${esc(c.label)}${c.shelf ? (closed ? " ▸" : " ▾") : ""}<span class="n">${rows.length}</span></h2>
+      <div class="who">${c.id === "posted" ? "Live · last 24 hours" : esc(c.who)}</div>
+      <div class="list">${rows.map(cardHTML).join("") || `<div class="empty">${c.id === "ready-for-art" ? "Nothing waiting for you" : c.id === "posted" ? "Nothing went live in the last 24 hours" : "Empty"}</div>`}
+        ${c.id === "posted" && older ? `<button type="button" class="tocal" id="toCal">${older} earlier post${older === 1 ? "" : "s"} in the Content calendar →</button>` : ""}</div>
+    </section>`;
+  }).join("");
+  if (!render.scrolled){ render.scrolled = true; const art = board.querySelector('[data-stage="ready-for-art"]');
+    if (art && art.offsetLeft + art.offsetWidth > board.clientWidth) board.scrollLeft = art.offsetLeft - 160; }
+}
+
+function load(){
+  DATA = DEMO.board();
+  const n = k => DATA.rows.filter(r => r.status === k).length, team = DATA.rows.filter(r => TEAM.has(r.status)).length, live = $("#live");
+  live.className = "live on";
+  live.querySelector("span").textContent = `Demo · ${stampET(`${DATA.today} ${DATA.time}`)} · ${n("ready-for-art")} waiting for Art · ${n("approved")} waiting for the client${team ? ` · ${team} with the team` : ""}`;
+  render();
+}
+let lastUndo = null;
+function move(id, to, extra = {}){
+  const r = rowById(id), from = r.status, kind = kindOf(from, to);
+  if (!kind){ toast("The team moves this card. You can approve, send back, park or drop.", true); return; }
+  if (NEEDS_NOTE.has(kind) && extra.note === undefined) return askFor(id, to, kind);
+  DEMO.move(id, to, extra.note);
+  const back = { approve:"ready-for-art", unapprove:"approved", "client ok":"approved", "undo client ok":"post-approved", posted:"post-approved", unpost:"posted", undrop:"dropped" }[kind];
+  lastUndo = back ? { id, to:back } : null;
+  toast(`${VERB[kind]}: ${r.title}`, false, !!back);
+}
+function askFor(id, to, kind){
+  const r = rowById(id), m = $("#modal"), f = $("#mform");
+  const titles = { "send back":(r.status === "approved" ? "Client's changes: send back to " : "Send back to ") + (to === "writing" ? "Writing (Theo)" : (r.format.toLowerCase().startsWith("reel") ? "Making (Leo)" : "Making (Iris)")),
+    park:"Park for later", drop:"Drop this post" };
+  f.innerHTML = `<h2>${esc(titles[kind])}</h2><p class="note">${esc(r.title)}</p>
+    <label for="mnote">${kind === "send back" ? "What should change?" : "Why? (a few words)"}</label><textarea id="mnote" required placeholder="${kind === "send back" ? "e.g. Make the last slide shorter" : ""}"></textarea>
+    <p class="err" id="merr" role="alert"></p>
+    <div class="row"><button type="button" id="mcancel">Cancel</button><button type="submit" class="primary">${kind === "send back" ? "Send back" : kind === "park" ? "Park" : "Drop"}</button></div>`;
+  m.classList.add("open");
+  setTimeout(() => (f.querySelector("textarea, input") || {}).focus?.(), 30);
+  $("#mcancel").onclick = closeModal;
+  f.onsubmit = e => { e.preventDefault();
+    const note = $("#mnote").value.trim(); if (!note){ $("#merr").textContent = "Add a short note so the team knows why."; return; }
+    closeModal(); move(id, to, { note }); };
+}
+function closeModal(){ $("#modal").classList.remove("open"); }
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
+
+let toastTimer;
+function toast(msg, err, undo){
+  const t = $("#toast"); $("#tmsg").textContent = msg; t.classList.toggle("err", !!err); $("#tundo").hidden = !undo;
+  t.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), undo ? 7000 : 4500);
+}
+$("#tundo").onclick = () => { $("#toast").classList.remove("on"); if (lastUndo){ const u = lastUndo; lastUndo = null; move(u.id, u.to, { note:"" }); } };
+
+const board = $("#board");
+board.addEventListener("dragstart", e => {
+  const c = e.target.closest(".card"); if (!c) return;
+  dragId = c.dataset.id; c.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", dragId);
+  const from = rowById(dragId).status;
+  board.querySelectorAll(".col").forEach(col => { const ok = !!kindOf(from, col.dataset.stage); col.classList.toggle("can", ok); col.classList.toggle("cant", !ok && col.dataset.stage !== from); });
+});
+board.addEventListener("dragend", () => { dragId = null; board.querySelectorAll(".col").forEach(c => c.classList.remove("can","cant","over")); board.querySelectorAll(".dragging").forEach(c => c.classList.remove("dragging")); });
+board.addEventListener("dragover", e => { const col = e.target.closest(".col"); if (!col || !dragId) return; if (kindOf(rowById(dragId).status, col.dataset.stage)){ e.preventDefault(); e.dataTransfer.dropEffect = "move"; board.querySelectorAll(".over").forEach(c => c !== col && c.classList.remove("over")); col.classList.add("over"); } });
+board.addEventListener("dragleave", e => { const col = e.target.closest(".col"); if (col && !col.contains(e.relatedTarget)) col.classList.remove("over"); });
+board.addEventListener("drop", e => { const col = e.target.closest(".col"); if (!col || !dragId) return; e.preventDefault(); const id = dragId, to = col.dataset.stage; board.dispatchEvent(new Event("dragend")); move(id, to); });
+board.addEventListener("click", e => {
+  if (e.target.closest("#toCal")){
+    if (window.parent !== window) window.parent.postMessage({ openCalendar:true }, "*"); else location.href = "/apps/spotlight-studio/calendar.html";
+    return;
+  }
+  const tg = e.target.closest("[data-toggle]"); if (tg){ shelfOpen[tg.dataset.toggle] = !shelfOpen[tg.dataset.toggle]; render(); return; }
+  const c = e.target.closest(".card"); if (c) openDrawer(c.dataset.id);
+});
+board.addEventListener("keydown", e => { const c = e.target.closest(".card"); if (c && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); openDrawer(c.dataset.id); } });
+
+const PNAME = { facebook:"Facebook", instagram:"Instagram" };
+let pvPlat = null;
+function whenText(w){ return w ? stampET(w) : ""; }
+function captionHTML(t){
+  return esc(t).replace(/(^|\s)(#[A-Za-z0-9_]+)/g, '$1<span class="tagx">$2</span>').replace(/(https?:\/\/\S+|\b[a-z0-9-]+\.com(\/[\w\/-]*)?)/gi, '<span class="tagx">$1</span>');
+}
+function previewHTML(r, f){
+  const p = f.preview, plats = p.platforms;
+  if (!plats.some(x => x.id === pvPlat)) pvPlat = plats[0].id;
+  const pl = plats.find(x => x.id === pvPlat), hl = f.highlevel;
+  const when = whenText(hl && hl.state === "done" ? hl.when : p.when);
+  const line = r.status === "posted" ? `Posted ${esc(r.posted || "")}`
+    : hl && hl.state === "done" && hl.mode === "scheduled" ? `Scheduled · ${esc(when)}`
+    : hl && hl.state === "done" && hl.mode === "draft" ? `Draft in HighLevel · ${esc(when)}`
+    : when ? `Will post ${esc(when)}${["post-approved"].includes(r.status) ? "" : " · after the client's OK"}` : "No post date";
+  const media = p.kind === "reel"
+    ? `<figure style="margin:0"><img src="${esc(p.media[0].url)}" alt="${esc(p.media[0].alt)}" style="width:100%;display:block"><figcaption class="note" style="padding:6px 12px">Sample picture. The real Studio plays the finished video here.</figcaption></figure>`
+    : `<div class="pvstrip">${p.media.map((m,i) => `<figure><img src="${esc(m.url)}" alt="${esc(m.alt)}" loading="lazy"><figcaption>${i+1}/${p.media.length}${m.alt ? ` · Alt: ${esc(m.alt)}` : ""}</figcaption></figure>`).join("")}</div>`;
+  const tags = (pl.caption.match(/#[A-Za-z0-9_]+/g) || []);
+  const missing = ["facebook","instagram"].filter(x => p.connected.length && !p.connected.includes(x));
+  return `<h3>What will post</h3>
+    ${plats.length > 1 ? `<div class="pvtabs">${plats.map(x => `<button type="button" data-pv="${x.id}" aria-pressed="${x.id === pvPlat}">${esc(PNAME[x.id] || x.id)}</button>`).join("")}</div>` : ""}
+    <div class="pv">
+      <div class="pvhead"><span class="pvava">DC</span><div><b>${esc(pl.account)}</b><small>${esc(PNAME[pl.id] || pl.id)} ${p.kind === "reel" ? "Reel" : p.media.length > 1 ? "post · " + p.media.length + " photos" : "post"} · ${line}</small></div></div>
+      <div class="pvcap">${captionHTML(pl.caption) || '<span class="note">No caption yet</span>'}</div>
+      ${media}
+      <div class="pvbar"><span>Like</span><span>Comment</span><span>Share</span></div>
+    </div>
+    <p class="note pvmeta">${tags.length ? `Hashtags: ${tags.map(esc).join(" ")} · ` : ""}${pl.caption.length} characters${missing.length ? ` · ${missing.map(x => PNAME[x]).join(" and ")} isn't connected, so this goes to ${p.connected.map(x => PNAME[x]).join(" and ")} only` : ""}</p>`;
+}
+const LABELS = { approve:"Approve · send to client", unapprove:"Undo approval", "send back":"Send back", "client ok":"Client approved it", "undo client ok":"Undo client's OK", posted:"Demo: make it live now", unpost:"Undo posted", reconsider:"Back to Ideas", park:"Park", drop:"Drop", undrop:"Move to Parked" };
+function openDrawer(id){
+  openId = id;
+  const r = rowById(id), f = DATA.files[id] || {}, d = fmtDate(r.post_date);
+  const stage = allStages().find(s => s.id === r.status) || { label:r.status };
+  const acts = movesFrom(r.status).map(to => { const k = kindOf(r.status, to);
+    const label = k === "send back" ? (r.status === "approved" ? "Client's changes: " : "Send back: ") + (to === "writing" ? "words" : "visuals") : LABELS[k];
+    return `<button type="button" class="${k === "approve" || k === "client ok" ? "primary" : k === "drop" ? "danger" : ""}" data-to="${to}">${esc(label)}</button>`; }).join("");
+  $("#dbody").innerHTML = `<div class="eyebrow">${esc(r.id)} · ${esc(stage.label)}</div><h2>${esc(r.title)}</h2>
+    <div class="chips"><span class="chip">${esc(r.format)}</span><span class="chip">${esc(r.pillar)}</span>${verdictChip(f.verdict)}</div>
+    <div class="kv"><span>Post date</span><b class="due ${d.cls}">${esc(d.text)}</b><span>With</span><div>${owner(r.owner)}</div>${r.art_ok ? `<span>Art</span><div>${esc(r.art_ok)}</div>` : ""}${r.posted ? `<span>Posted</span><div>${esc(r.posted)} </div>` : ""}<span>Score</span><div>${esc(r.score)}</div></div>
+    ${acts ? `<div class="actions">${acts}</div>` : `<p class="note">The team moves this one. It comes to you at Ready for Art.</p>`}
+    ${f.preview ? previewHTML(r, f) : ""}
+    ${f.forArt ? `<details class="fold"><summary>Checker's report${f.verdict ? ` · ${esc(f.verdict.replace(/\*/g,""))}` : ""}</summary><p class="forart">${esc(f.forArt.replace(/\*\*/g,""))}</p></details>` : ""}
+    ${r.notes ? `<details class="fold"><summary>Team notes</summary><p class="note">${esc(r.notes)}</p></details>` : ""}
+`;
+  $("#drawer").classList.add("open");
+  $("#dbody .actions")?.addEventListener("click", e => { const b = e.target.closest("button[data-to]"); if (b) move(id, b.dataset.to); });
+  $("#dbody .pvtabs")?.addEventListener("click", e => { const b = e.target.closest("[data-pv]"); if (b){ pvPlat = b.dataset.pv; openDrawer(id); } });
+}
+$("#dclose").onclick = () => { $("#drawer").classList.remove("open"); openId = null; };
+addEventListener("keydown", e => { if (e.key === "Escape"){ if ($("#modal").classList.contains("open")) closeModal(); else { $("#drawer").classList.remove("open"); openId = null; } } });
+
+DEMO.on(m => { load(); if (openId && m.id === openId) openDrawer(openId); if (m.say) toast(m.say); });
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+---
+title: "HighLevel Help Desk"
+slug: "highlevel-help-desk"
+client: "Marketing & software agency (name withheld)"
+category: "ghl"
+platforms:
+  - "GHL"
+  - "AI Replies"
+summary: "A support ticket system in HighLevel: every request gets a ticket, a deadline, and an alert. Built once, then copied to three more accounts as a template."
+problem: "Support requests came in through a normal email inbox, with no ticket, no deadline, and no clear owner."
+outcome: "Support requests from a form or email now become tickets with a priority and a deadline. If nobody replies in time, the ticket turns Urgent and the team is alerted."
+metrics:
+  - label: "Accounts set up"
+    value: "4"
+  - label: "Pilot setup time"
+    value: "< 1 hour"
+  - label: "To copy it to each new account"
+    value: "~20 min"
+stack:
+  - "HighLevel Help Desk"
+  - "HighLevel Workflows"
+  - "HighLevel Forms"
+  - "Knowledge Base & AI replies"
+  - "Custom Values"
+  - "Snapshots"
+  - "Email domain & DNS"
+  - "Claude (AI assistant)"
+videoUrl: "/work/help-desk-video-DRAFT-v1.mp4"
+videoDraft: true
+featured: true
+sortOrder: 5
+---
+
+## The problem
+
+The client's support requests came in through a normal email inbox. There was no
+ticket, no deadline, and no easy way to see who was handling what.
+
+They wanted to use HighLevel's new Help Desk feature, starting with one account. It
+also had to be easy to copy, because more accounts would need the same thing. The
+feature was still in early access and switched off in every account.
+
+## What I built
+
+- **Two ways to ask for help** - customers fill in a support form or send an email.
+  Either way, it becomes a ticket.
+- **Clear ticket rules** - categories, priorities, business hours, and response times.
+  The timer pauses while the team waits on the customer.
+- **AI drafts, a person sends** - in the pilot account, AI suggests a reply from the
+  help articles. Nothing goes out on its own.
+- **A reusable template** - names and alert emails are fill-in values, so each account
+  uses its own.
+- **Support links on three websites** - so customers can find the form.
+
+## The four automations
+
+- **Form to ticket** - a support form creates a ticket with the right topic and priority.
+- **New ticket alert** - any new ticket, from the form or email, emails the team.
+- **Customer replied** - when a customer answers, the team gets the reply and a link to
+  the ticket.
+- **Late ticket** - a missed deadline marks the ticket Urgent, adds a private note, and
+  emails the team.
+
+See them as flip cards in [GHL Workflows](/workflows), under HighLevel Help Desk.
+
+## Response times
+
+- **Normal tickets** - first reply in 1 hour, fixed within 4 working hours.
+- **Urgent tickets** - first reply in 15 minutes, fixed within 2 working hours.
+
+## The hardest problem
+
+**The timer did not mean what it said.** The goal was to fix normal tickets in one day.
+In HighLevel, "1 day" means 24 *working* hours, which is several workdays.
+
+Comparing the deadline on a test ticket with the goal showed the gap. The targets are
+now set in hours, matched to the team's support hours, in all four accounts.
+
+The lesson: test the deadline on an actual ticket. Don't trust the label.
+
+## What was tested
+
+- The form created a ticket and alerted the team in all four accounts.
+- Replies reached the customer from the support address in all four.
+- A customer's email answer landed back in the same ticket in three of the four. The
+  last one was waiting on two DNS records from the client.
+- The late ticket automation was tested in the pilot account.
+
+These results come from test tickets. Time saved for real customers has not been
+measured yet.
+
+## My role
+
+I set the goal with the client, chose the categories, hours, and response times,
+decided the rollout order, and approved the changes. AI (Claude) did most of the
+hands-on setup and testing in my browser, under my direction.
