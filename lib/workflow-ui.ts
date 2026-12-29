@@ -69,6 +69,10 @@ export const CATEGORY_STYLES: Record<string, CategoryStyle> = {
     chip: "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-900",
     dot: "bg-purple-500",
   },
+  "Home Page Leads": {
+    chip: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-900",
+    dot: "bg-blue-500",
+  },
   Operations: {
     chip: "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-900",
     dot: "bg-teal-500",

@@ -574,5 +574,32 @@
     "problem": "Someone had to read and answer every Facebook comment by hand.",
     "result": "AI sorts each comment. Questions and praise get a reply and a private message. Negative ones alert a person. Spam is ignored.",
     "resultVerified": false
+  },
+  {
+    "id": "wf-65",
+    "display_name": "WF-65 - Chat Lead → Alert + Follow-Up Emails",
+    "category": "Home Page Leads",
+    "stack": ["GHL"],
+    "problem": "Visitors asked a question, then left with no follow-up.",
+    "result": "The team gets an alert and the visitor gets a welcome email, then two more over a week. The emails stop if they start a trial.",
+    "resultVerified": true
+  },
+  {
+    "id": "wf-66",
+    "display_name": "WF-66 - Contact Form → Alert + Instant Reply",
+    "category": "Home Page Leads",
+    "stack": ["GHL"],
+    "problem": "The page had no contact form, only an email address in a small pop-up.",
+    "result": "The client gets the message as an alert, and the visitor gets a reply right away.",
+    "resultVerified": true
+  },
+  {
+    "id": "wf-67",
+    "display_name": "WF-67 - Newsletter Sign-Up → Welcome Email",
+    "category": "Home Page Leads",
+    "stack": ["GHL"],
+    "problem": "Visitors who weren't ready to buy had no easy way to stay in touch.",
+    "result": "First name and email is enough. The person is tagged and the welcome email goes out on its own.",
+    "resultVerified": true
   }
 ]
