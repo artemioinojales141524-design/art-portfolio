@@ -120,7 +120,7 @@ export function ChatWidget() {
         {open ? <X className="size-6" /> : <MessageCircle className="size-6" />}
         {!open && unread > 0 && (
           <>
-            <span className="absolute -right-0.5 -top-0.5 flex size-5 items-center justify-center rounded-full bg-red-500 text-[11px] font-bold text-white ring-2 ring-background">
+            <span className="absolute -right-0.5 -top-0.5 flex size-5 items-center justify-center rounded-full bg-[var(--butter)] text-[11px] font-bold text-[var(--forest)] ring-2 ring-background">
               {unread}
             </span>
             <span
@@ -146,7 +146,7 @@ export function ChatWidget() {
                 Ask about Art&apos;s work
               </p>
               <p className="flex items-center gap-1.5 truncate text-xs text-muted-foreground">
-                <span className="inline-block size-1.5 rounded-full bg-emerald-500" />
+                <span className="inline-block size-1.5 rounded-full bg-primary" />
                 Answers instantly
               </p>
             </div>

@@ -42,29 +42,24 @@ const process = [
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16">
-      {/* Hero: glowing profile photo beside the intro */}
+      {/* Hero: profile photo beside the intro */}
       <div className="grid items-center gap-8 sm:gap-12 md:grid-cols-[auto_1fr]">
         <div className="relative mx-auto h-52 w-52 shrink-0 sm:h-60 sm:w-60 md:mx-0">
-          {/* Animated glow halo */}
-          <div
-            aria-hidden="true"
-            className="animate-profile-glow absolute -inset-2 rounded-full bg-gradient-to-tr from-sky-500 via-cyan-400 to-blue-500 blur-2xl"
-          />
           {/* Photo */}
-          <div className="relative h-full w-full overflow-hidden rounded-full shadow-xl ring-4 ring-sky-400/30 dark:ring-sky-300/20">
+          <div className="relative h-full w-full overflow-hidden rounded-lg">
             <Image
-              src="/profile.jpg"
+              src="/brand/art.webp"
               alt={`${site.name}, GoHighLevel & automation specialist`}
               fill
               sizes="240px"
-              priority
-              className="object-cover"
+              preload
+              className="object-cover object-[50%_20%]"
             />
           </div>
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          <p className="text-sm font-semibold text-primary">
             About me
           </p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">

@@ -210,7 +210,7 @@ export default function TalentPoolPage() {
 
       {/* Stack + availability */}
       <div className="mt-10">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+        <p className="text-sm font-semibold text-primary">
           Stack
         </p>
         <div className="mt-3 flex flex-wrap gap-2">

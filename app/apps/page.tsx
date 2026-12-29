@@ -14,7 +14,7 @@ export default function AppsPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-16">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+        <p className="text-sm font-semibold text-primary">
           Built from scratch
         </p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
@@ -74,11 +74,11 @@ export default function AppsPage() {
             {app.credentials && (
               <div className="mt-3 rounded-lg border bg-muted/40 p-3 text-sm">
                 <span className="font-semibold">Demo login:</span>{" "}
-                <code className="rounded bg-background px-1.5 py-0.5">
+                <code className="break-all rounded bg-background px-1.5 py-0.5">
                   {app.credentials.email}
                 </code>{" "}
                 /{" "}
-                <code className="rounded bg-background px-1.5 py-0.5">
+                <code className="break-all rounded bg-background px-1.5 py-0.5">
                   {app.credentials.password}
                 </code>
               </div>

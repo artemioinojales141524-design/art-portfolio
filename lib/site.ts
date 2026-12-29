@@ -15,6 +15,15 @@ export const site = {
 export const gmailCompose = (subject: string) =>
   `https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}&su=${encodeURIComponent(subject)}`;
 
+/** Short menu for the header. Contact and Home live in the footer. */
+export const headerNav = [
+  { href: "/work", label: "Case studies" },
+  { href: "/workflows", label: "Workflows" },
+  { href: "/apps", label: "Web apps" },
+  { href: "/about", label: "About" },
+  { href: "/hire", label: "Hire me" },
+] as const;
+
 export const nav = [
   { href: "/", label: "Home" },
   { href: "/work", label: "Case Studies" },

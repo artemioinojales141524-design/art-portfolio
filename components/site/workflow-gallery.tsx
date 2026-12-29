@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { categoryStyle } from "@/lib/workflow-ui";
 import { FlipCard } from "@/components/site/flip-card";
 import type { Workflow } from "@/lib/workflows";
 
@@ -83,7 +82,6 @@ export function WorkflowGallery({
             label={c}
             count={counts[c] ?? 0}
             active={active === c}
-            dot={categoryStyle(c).dot}
             onClick={() => setActive(c)}
           />
         ))}
@@ -127,13 +125,11 @@ function FilterChip({
   label,
   count,
   active,
-  dot,
   onClick,
 }: {
   label: string;
   count: number;
   active: boolean;
-  dot?: string;
   onClick: () => void;
 }) {
   return (
@@ -148,14 +144,6 @@ function FilterChip({
           : "border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground",
       )}
     >
-      {dot && (
-        <span
-          className={cn(
-            "size-2 rounded-full",
-            active ? "bg-primary-foreground" : dot,
-          )}
-        />
-      )}
       {label}
       <span
         className={cn(

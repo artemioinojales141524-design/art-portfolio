@@ -8,7 +8,7 @@ import type { VariantProps } from "class-variance-authority";
 
 // "Book a call" button that reports cta_clicked, then opens the booking
 // calendar directly in a new tab. Site-wide brand color — every CTA using
-// this component shares the same blue outline theme regardless of size.
+// this component shares the same butter button regardless of size.
 export function CtaLink({
   href = site.bookingUrl,
   children,
@@ -26,7 +26,7 @@ export function CtaLink({
       render={<a href={href} target="_blank" rel="noopener noreferrer" />}
       onClick={() => track("cta_clicked")}
       className={cn(
-        "border-[rgba(62,186,244,0.5)] bg-transparent font-semibold text-[#3ebaf4] hover:bg-[rgba(62,186,244,0.1)]",
+        "bg-[var(--butter)] font-semibold text-[var(--forest)] hover:bg-[var(--butter)] hover:underline hover:underline-offset-4",
         className
       )}
     >

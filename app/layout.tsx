@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Familjen_Grotesk, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
@@ -7,7 +7,7 @@ import { ChatWidget } from "@/components/site/chat-widget";
 import { ThemeProvider } from "@/components/site/theme-provider";
 import { site } from "@/lib/site";
 
-const geistSans = Geist({
+const brandSans = Familjen_Grotesk({
   variable: "--font-sans",
   subsets: ["latin"],
 });
@@ -41,11 +41,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${brandSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <ThemeProvider attribute="class" forcedTheme="light" enableSystem={false}>
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

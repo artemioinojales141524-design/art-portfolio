@@ -1,29 +1,36 @@
 import type { Metadata } from "next";
+import s from "@/components/showcase/showcase.module.css";
+import { WorkCard } from "@/components/showcase/work-card";
 import { CtaBanner } from "@/components/site/cta-banner";
-import { ProjectCard } from "@/components/site/project-card";
-import { getProjects } from "@/lib/projects";
+import { workCards } from "@/lib/work-cards";
 
 export const metadata: Metadata = {
-  title: "Work",
+  title: "Case Studies",
   description:
-    "Case studies of automation systems built for home care and service agencies, most with an interactive demo.",
+    "Case studies of automation and AI systems for home care, restaurant software and a marketing agency. Most have a demo or a video.",
 };
 
 export default function WorkPage() {
-  const projects = getProjects();
-
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16">
-      <h1 className="text-3xl font-semibold tracking-tight">Case studies</h1>
-      <p className="mt-2 max-w-2xl text-muted-foreground">
-        Real systems, sanitized data. Every case study leads with the business
-        outcome, and most include a working demo you can drive yourself.
+    <div className={`${s.page} ${s.in} py-16`}>
+      <h1>Case studies</h1>
+      <p className="mt-4 max-w-xl">
+        Real systems, with client names removed. Most have a demo you can try or
+        a video you can watch.
       </p>
-      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p) => (
-          <ProjectCard key={p.slug} project={p} />
+      <div className={s.jobs}>
+        {workCards.map((card, i) => (
+          <WorkCard
+            key={card.slug}
+            card={card}
+            size={i === 0 || i === 3 || i === 4 ? "wide" : i < 6 ? "narrow" : undefined}
+            forest={i === 0 || i === 3 || i === 6}
+          />
         ))}
       </div>
+      <p className={s.note}>
+        Dashboard, email, résumé and time tracker screens show sample data.
+      </p>
       <div className="mt-16">
         <CtaBanner />
       </div>

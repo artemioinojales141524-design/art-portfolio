@@ -5,6 +5,9 @@ export interface WebApp {
    *  internal detail page ("See how it works") for apps with no public launch. */
   external?: boolean;
   tagline: string;
+  /** One short line, and a shorter name, for the home page list. */
+  short: string;
+  shortName?: string;
   body: string;
   /** Omitted for apps a visitor cannot drive themselves (e.g. private tools). */
   tryThis?: string;
@@ -19,6 +22,7 @@ export interface WebApp {
 export const webApps: WebApp[] = [
   {
     name: "Recruitment Talent Pool",
+    short: "2,800 résumés you can search and score",
     href: "/apps/recruitment-talent-pool",
     external: false,
     tagline:
@@ -35,6 +39,7 @@ export const webApps: WebApp[] = [
   },
   {
     name: "Poultry POS & Inventory",
+    short: "Sales and stock for a farm supply store",
     href: "/apps/poultry-pos",
     tagline:
       "A complete point-of-sale and inventory system for an agri-supply store, running entirely in your browser.",
@@ -44,6 +49,8 @@ export const webApps: WebApp[] = [
   },
   {
     name: "MidasBoard - Auto Dashboard Generator",
+    short: "Drop in a spreadsheet, get a dashboard",
+    shortName: "MidasBoard",
     href: "/apps/midasboard",
     tagline: "Drop in any Excel or CSV file and get an instant, polished dashboard.",
     body: "MidasBoard auto-detects your columns, picks sensible KPIs, and renders charts on the fly, no configuration. Everything is processed client-side, so your file never leaves your browser.",
@@ -52,6 +59,7 @@ export const webApps: WebApp[] = [
   },
   {
     name: "Automation OS",
+    short: "My portfolio as a desktop computer",
     href: "/apps/automation-os",
     tagline: "My portfolio, reimagined as a desktop operating system.",
     body: "Draggable, resizable windows, a taskbar, a start-style sidebar, and mini-apps, including MidasBoard embedded as one of the apps. The entire OS is a single hand-written HTML file. Best experienced on a desktop screen.",
@@ -60,6 +68,8 @@ export const webApps: WebApp[] = [
   },
   {
     name: "ClinicFlow - Clinic Management SaaS",
+    short: "Bookings, patients and invoices for a clinic",
+    shortName: "ClinicFlow",
     href: "https://clinicflow-demo-rust.vercel.app",
     tagline:
       "A multi-tenant clinic management system - patients, staff & public booking, invoicing, and a compliance-minded design built for real medical data.",

@@ -1,19 +1,24 @@
 import { CtaLink } from "@/components/site/cta-link";
 
 export function CtaBanner({
-  heading = "Want a system like this running your agency?",
-  body = "Book a 30-minute call. Bring your messiest process, and I'll tell you exactly how I'd automate it.",
+  heading = "Bring me your messiest process",
+  body = "Book a 30-minute call. I'll tell you exactly how I'd automate it.",
 }: {
   heading?: string;
   body?: string;
 }) {
   return (
-    <section className="rounded-xl border bg-accent px-6 py-10 text-center">
-      <h2 className="text-2xl font-semibold tracking-tight text-accent-foreground">
-        {heading}
-      </h2>
-      <p className="mx-auto mt-2 max-w-xl text-muted-foreground">{body}</p>
-      <CtaLink size="lg" className="mt-6">
+    <section className="flex flex-wrap items-end justify-between gap-6 rounded-[4px] bg-[var(--butter)] p-8 text-[var(--forest)] sm:p-10">
+      <div>
+        <h2 className="text-3xl font-semibold tracking-tight text-balance">
+          {heading}
+        </h2>
+        <p className="mt-2 max-w-xl">{body}</p>
+      </div>
+      <CtaLink
+        size="lg"
+        className="h-12 rounded-[4px] bg-[var(--forest)] px-5 text-base text-white hover:bg-[var(--forest)]"
+      >
         Book a call
       </CtaLink>
     </section>

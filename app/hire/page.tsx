@@ -114,7 +114,7 @@ export default function HirePage() {
     <div className="mx-auto max-w-4xl px-4 py-16">
       {/* Hero */}
       <header>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+        <p className="text-sm font-semibold text-primary">
           For hiring managers
         </p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">

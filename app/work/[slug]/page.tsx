@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { CaseStudyPage } from "@/components/showcase/case-study-page";
 import { CtaBanner } from "@/components/site/cta-banner";
 import { DocLinkButton } from "@/components/site/doc-link-button";
 import { MetricCard } from "@/components/site/metric-card";
@@ -18,6 +19,7 @@ import { ScreenshotCard } from "@/components/site/screenshot-card";
 import { DemoEmbed } from "@/components/demos/demo-embed";
 import { TimeTrackerWorkflows } from "@/components/demos/time-tracker-workflows";
 import { VideoEmbed } from "@/components/site/video-embed";
+import { caseStudies } from "@/lib/case-studies";
 import { getProject, getProjects } from "@/lib/projects";
 
 export function generateStaticParams() {
@@ -35,7 +37,7 @@ export async function generateMetadata({
   return { title: project.title, description: project.summary };
 }
 
-export default async function CaseStudyPage({
+export default async function WorkDetailPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -43,6 +45,11 @@ export default async function CaseStudyPage({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
+
+  // Finished case studies use the new layout. The others keep the older one
+  // until their text is rewritten.
+  const study = caseStudies[slug];
+  if (study) return <CaseStudyPage project={project} study={study} />;
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-16">

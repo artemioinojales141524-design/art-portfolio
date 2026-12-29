@@ -3,14 +3,13 @@
 import { useState } from "react";
 import { RotateCw, Undo2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { categoryStyle } from "@/lib/workflow-ui";
+import { CATEGORY_CHIP } from "@/lib/workflow-ui";
 import type { Workflow } from "@/lib/workflows";
 
 // A single workflow flip card. Click or Enter/Space flips it; the front shows
 // the generalized name + category + stack, the back shows Problem / Result.
 export function FlipCard({ wf }: { wf: Workflow }) {
   const [flipped, setFlipped] = useState(false);
-  const cat = categoryStyle(wf.category);
 
   function toggle() {
     setFlipped((f) => !f);
@@ -44,7 +43,7 @@ export function FlipCard({ wf }: { wf: Workflow }) {
             <span
               className={cn(
                 "inline-flex w-fit items-center rounded-full border px-2 py-0.5 text-[11px] font-medium",
-                cat.chip,
+                CATEGORY_CHIP,
               )}
             >
               {wf.category}
