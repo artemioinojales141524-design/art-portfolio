@@ -17,7 +17,15 @@ const looks: Record<string, { art: string; draw?: () => React.ReactNode }> = {
 
 const [studio, ...others] = workCards;
 const slides = [
-  { ...studio, slug: "intro", title: "Hi, I’m Art" },
+  {
+    ...studio,
+    slug: "intro",
+    title: "Hi, I’m Art",
+    image: "/brand/art-cutout.webp",
+    width: 928,
+    height: 1048,
+    alt: "Art Inojales",
+  },
   studio,
   ...others,
 ];
@@ -99,7 +107,7 @@ export function ProjectSlider() {
           const full = i === active || (old?.id === i && !old.back);
           const look = looks[p.slug];
           const Draw = look?.draw;
-          const art = p.slug === "intro" ? s.office : (look?.art ?? s.screen);
+          const art = p.slug === "intro" ? s.me : (look?.art ?? s.screen);
           const cls = [
             s.panel,
             i % 2 ? s.butter : s.forest,
@@ -127,7 +135,13 @@ export function ProjectSlider() {
                     src={p.image}
                     alt={p.alt}
                     fill
-                    sizes={p.cutout ? "(max-width: 820px) 170vw, 90vw" : "(max-width: 820px) 110vw, 62vw"}
+                    sizes={
+                    i === 0
+                      ? "(max-width: 820px) 80vw, 45vw"
+                      : p.cutout
+                        ? "(max-width: 820px) 170vw, 90vw"
+                        : "(max-width: 820px) 110vw, 62vw"
+                  }
                     loading="eager"
                     fetchPriority={i === 0 ? "high" : "auto"}
                   />
