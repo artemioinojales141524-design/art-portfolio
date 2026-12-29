@@ -12,6 +12,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CaseStudyPage } from "@/components/showcase/case-study-page";
+import { ToolList } from "@/components/showcase/tool-list";
 import { CtaBanner } from "@/components/site/cta-banner";
 import { DocLinkButton } from "@/components/site/doc-link-button";
 import { MetricCard } from "@/components/site/metric-card";
@@ -71,6 +72,9 @@ export default async function WorkDetailPage({
           {project.title}
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">{project.outcome}</p>
+        <div className="mt-6">
+          <ToolList project={project} />
+        </div>
       </header>
 
       {/* Metrics */}

@@ -7,6 +7,7 @@ import type { CaseStudy, Item } from "@/lib/case-studies";
 import type { Project } from "@/lib/projects";
 import { DoorsArt, TicketsArt } from "./hero-art";
 import s from "./showcase.module.css";
+import { ToolList } from "./tool-list";
 import { VideoPlayer } from "./video-player";
 
 const cx = (...names: (string | false | undefined)[]) =>
@@ -120,6 +121,11 @@ export function CaseStudyPage({
             </div>
           ))}
         </dl>
+      </div>
+
+      <div className={cx(s.in, s.toolBar)}>
+        <h2>Built with</h2>
+        <ToolList project={project} />
       </div>
 
       {study.poster && (

@@ -1,11 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import s from "@/components/showcase/showcase.module.css";
+import { ProjectSlider } from "@/components/showcase/project-slider";
+import { ToolList } from "@/components/showcase/tool-list";
 import { VideoPlayer } from "@/components/showcase/video-player";
-import { WorkCard } from "@/components/showcase/work-card";
 import { CtaLink } from "@/components/site/cta-link";
 import { Testimonials } from "@/components/site/testimonials";
 import { webApps } from "@/lib/apps";
+import { caseStudies } from "@/lib/case-studies";
+import { getProject } from "@/lib/projects";
 import { workCards } from "@/lib/work-cards";
 
 const how = [
@@ -24,69 +27,41 @@ const how = [
 ];
 
 export default function HomePage() {
-  const [studio, leads, helpDesk, compliance, email, resume, time] = workCards;
-
   return (
     <div className={s.page}>
-      <div className={s.forest}>
-        <div className={`${s.in} ${s.hero}`}>
-          <h1>I build the systems that do your team’s repeat work.</h1>
-          <div className={s.say}>
-            <p>
-              I’m Art Inojales. I work in HighLevel, n8n and Claude, and you can
-              try most of these projects yourself.
-            </p>
-            <div className={s.acts}>
-              <a className={s.btn} href="#work">
-                See the work
-              </a>
-              <Link className={`${s.btn} ${s.ghost}`} href="/hire">
-                I’m hiring
-              </Link>
-            </div>
-          </div>
-          <div className={s.pic}>
-            <Image
-              src="/brand/office.webp"
-              alt="A 3D office where ten AI employees make social media posts, one of Art's projects"
-              width={2000}
-              height={1223}
-              sizes="(max-width: 1100px) 130vw, 75vw"
-              loading="eager"
-              fetchPriority="high"
-            />
-          </div>
-        </div>
-      </div>
+      <ProjectSlider />
 
       <section className={`${s.in} ${s.sec} scroll-mt-16`} id="work">
-        <h2>That office is a real project</h2>
-        <div className={s.lead}>
-          <VideoPlayer
-            src="/work/spotlight-studio-video.mp4"
-            poster="/brand/thumb-spotlight-studio.webp"
-            title="Spotlight Studio"
-            length="3:43"
-          />
-          <div>
-            <h3>{studio.title}</h3>
-            <p>{studio.line}</p>
-            <span className={s.big}>19</span>
-            <p>posts published for two brands, all on the planned day.</p>
-            <div className={s.acts}>
-              <Link className={s.btn} href={`/work/${studio.slug}`}>
-                Read the case study
-              </Link>
-            </div>
-          </div>
-        </div>
-        <div className={s.jobs}>
-          <WorkCard card={leads} size="narrow" />
-          <WorkCard card={helpDesk} size="wide" />
-          <WorkCard card={compliance} size="wide" forest />
-          <WorkCard card={email} size="narrow" />
-          <WorkCard card={resume} />
-          <WorkCard card={time} forest />
+        <h2>Watch my projects</h2>
+        <div className={s.videos}>
+          {workCards.map((card) => {
+            const study = caseStudies[card.slug];
+            const project = getProject(card.slug);
+            return (
+              <article key={card.slug} className={s.video}>
+                <VideoPlayer
+                  src={project?.videoUrl}
+                  poster={study?.poster ?? card.poster ?? card.image}
+                  title={card.title}
+                  length={study?.videoLength}
+                />
+                <div>
+                  <h3>{card.title}</h3>
+                  <p>
+                    {card.line} {card.more}
+                  </p>
+                  {project && <ToolList project={project} />}
+                  <Link
+                    className={s.btn}
+                    href={`/work/${card.slug}`}
+                    aria-label={`Read the case study: ${card.title}`}
+                  >
+                    Read the case study
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
         </div>
         <p className={s.note}>
           Dashboard, email, résumé and time tracker screens show sample data.
