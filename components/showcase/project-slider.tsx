@@ -23,7 +23,7 @@ const slides = [
     title: "Hi, I’m Art",
     image: "/brand/art-cutout.webp",
     width: 928,
-    height: 1048,
+    height: 912,
     alt: "Art Inojales",
   },
   studio,
