@@ -99,7 +99,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       ],
     },
     results: [
-      "All 19 posts went live within 8 minutes of the planned time: 13 for the first brand and 6 for the second, as of December 27, 2026.",
+      "One setup runs both brands. Each brand picks its own posting days and how many posts it wants. As of December 27, 2026, every post went live within 8 minutes of its planned time.",
       "This is still new. Engagement is very low so far, so I don’t claim more followers, leads or sales. What it shows today is steady posting, with people in control.",
     ],
     role: "I brought the goal, approved each AI employee before it was built, set the approvals and posting days, connected HighLevel and reviewed the posts.",

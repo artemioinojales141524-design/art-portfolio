@@ -23,7 +23,7 @@ export const workCards: WorkCardData[] = [
     title: "Spotlight Studio: AI\u00a0Social Media Team",
     line: "Ten AI employees run a social media calendar. A person approves every post.",
     more: "The team finds ideas, writes captions, designs posts, checks facts and sets the schedule.",
-    result: "19 posts published for 2 brands.",
+    result: "One setup, as many posts as you plan.",
     image: "/brand/office.webp",
     width: 2000,
     height: 1223,
