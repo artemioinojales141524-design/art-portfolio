@@ -20,7 +20,7 @@ export interface WorkCardData {
 export const workCards: WorkCardData[] = [
   {
     slug: "spotlight-studio",
-    title: "Spotlight Studio",
+    title: "Spotlight Studio: AI\u00a0Social Media Team",
     line: "Ten AI employees run a social media calendar. A person approves every post.",
     more: "The team finds ideas, writes captions, designs posts, checks facts and sets the schedule.",
     result: "19 posts published for 2 brands.",
@@ -32,7 +32,7 @@ export const workCards: WorkCardData[] = [
   },
   {
     slug: "home-page-leads",
-    title: "Home Page Leads",
+    title: "Home Page Leads to HighLevel",
     line: "Four ways for a visitor to become a lead, all saved in HighLevel with the right follow-up.",
     more: "Visitors can use the AI chat, contact form, newsletter or free trial.",
     result: "4 ways in, one home page.",
@@ -43,7 +43,7 @@ export const workCards: WorkCardData[] = [
   },
   {
     slug: "highlevel-help-desk",
-    title: "HighLevel Help Desk",
+    title: "HighLevel Help Desk and Ticketing",
     line: "Every support request becomes a ticket with a deadline and an alert.",
     more: "Requests come in by form or email, and urgent ones get the shortest deadline.",
     result: "4 accounts set up.",

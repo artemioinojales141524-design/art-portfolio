@@ -105,7 +105,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     role: "I brought the goal, approved each AI employee before it was built, set the approvals and posting days, connected HighLevel and reviewed the posts.",
     poster: "/brand/thumb-spotlight-studio.webp",
     videoLength: "3:43",
-    next: { slug: "home-page-leads", title: "Home Page Leads", image: "/brand/leads.webp", width: 1120, height: 975 },
+    next: { slug: "home-page-leads", title: "Home Page Leads to HighLevel", image: "/brand/leads.webp", width: 1120, height: 975 },
   },
 
   "home-page-leads": {
@@ -171,7 +171,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
     role: "I brought the client’s request, set the chat rules and limits, built the trial workflow by hand in HighLevel, and published the chat.",
     poster: "/brand/thumb-home-page-leads.webp",
-    next: { slug: "highlevel-help-desk", title: "HighLevel Help Desk", image: "/brand/helpdesk.webp", width: 1382, height: 772 },
+    next: { slug: "highlevel-help-desk", title: "HighLevel Help Desk and Ticketing", image: "/brand/helpdesk.webp", width: 1382, height: 772 },
   },
 
   "highlevel-help-desk": {
@@ -239,6 +239,6 @@ export const caseStudies: Record<string, CaseStudy> = {
     role: "I set the goal with the client, chose the categories, hours and response times, decided the rollout order, and approved the changes.",
     poster: "/brand/thumb-help-desk.webp",
     videoLength: "3:01",
-    next: { slug: "spotlight-studio", title: "Spotlight Studio", image: "/brand/office.webp", width: 2000, height: 1223 },
+    next: { slug: "spotlight-studio", title: "Spotlight Studio: AI Social Media Team", image: "/brand/office.webp", width: 2000, height: 1223 },
   },
 };
