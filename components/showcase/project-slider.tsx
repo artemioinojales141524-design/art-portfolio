@@ -30,7 +30,7 @@ const slides = [
   ...others,
 ];
 const MOVE = 950;
-const WAIT = 6500;
+const WAIT = 3500;
 
 export function ProjectSlider() {
   const root = useRef<HTMLElement>(null);
@@ -75,7 +75,7 @@ export function ProjectSlider() {
         document.hidden ||
         el.getBoundingClientRect().bottom < 300 ||
         el.querySelector("[data-hold]:hover, :focus-visible");
-      if (reading) again = window.setTimeout(tick, 1500);
+      if (reading) again = window.setTimeout(tick, 700);
       else show(order[1]);
     }, WAIT);
     let again = 0;
