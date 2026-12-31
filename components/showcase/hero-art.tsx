@@ -122,7 +122,9 @@ const punches = [
   ["Out", "4:30 PM"],
 ] as const;
 
-export function PunchArt() {
+/** onButter: for a yellow background, where the yellow card and arrow would not show. */
+export function PunchArt({ onButter = false }: { onButter?: boolean } = {}) {
+  const arrow = onButter ? F : B;
   return (
     <svg viewBox="0 0 680 500" role="img" aria-label="A punch card coming out of a time clock, leading to a finished paystub PDF">
       <g transform="translate(20 8)" fill={F}>
@@ -136,7 +138,7 @@ export function PunchArt() {
         <rect x="26" y="186" width="248" height="16" rx="8" />
       </g>
       <g transform="translate(62 202)" fill={F}>
-        <path d="M0 0H216V276a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8Z" fill={B} />
+        <path d="M0 0H216V276a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8Z" fill={onButter ? "#fff" : B} stroke={onButter ? F : "none"} strokeWidth="5" />
         <path d="M0 0H216V8H0Z" opacity=".3" />
         <text x="20" y="54" fontSize="24" fontWeight="600" letterSpacing="-.4">Monday</text>
         {punches.map(([name, time], i) => (
@@ -147,11 +149,11 @@ export function PunchArt() {
           </g>
         ))}
       </g>
-      <path d="M278 344H374" stroke={B} strokeWidth="4" strokeLinecap="round" />
-      <path d="M364 332 378 344 364 356" fill="none" stroke={B} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M278 344H374" stroke={arrow} strokeWidth="4" strokeLinecap="round" />
+      <path d="M364 332 378 344 364 356" fill="none" stroke={arrow} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
       <g transform="translate(404 128) rotate(3)" fill={F}>
         <path d="M8 0H196L256 60V332a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V8A8 8 0 0 1 8 0Z" fill="#fff" />
-        <path d="M196 0V52a8 8 0 0 0 8 8H256Z" fill={B} />
+        <path d="M196 0V52a8 8 0 0 0 8 8H256Z" fill={arrow} />
         <text x="24" y="56" fontSize="29" fontWeight="600" letterSpacing="-.5">Paystub</text>
         <text x="24" y="86" fontSize="18">Two weeks</text>
         <path d="M24 110H232M24 210H232" stroke={F} strokeWidth="2" opacity=".25" />
