@@ -23,7 +23,7 @@ export function ProblemPicker({ problems }: { problems: Problem[] }) {
         role="group"
         aria-label="Choose a problem"
         className={s.glide}
-        style={{ "--i": active, "--row": "56px" } as React.CSSProperties}
+        style={{ "--i": active, "--row": "48px" } as React.CSSProperties}
       >
         {problems.map((x, i) => (
           <button
@@ -38,7 +38,7 @@ export function ProblemPicker({ problems }: { problems: Problem[] }) {
         ))}
       </div>
       <div className={s.panel} aria-live="polite">
-        <div key={p.name}>
+        <div key={p.name} className={s.answer}>
           <h3>{p.name}</h3>
           <dl>
             <div>

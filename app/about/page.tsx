@@ -52,6 +52,24 @@ const problems: Problem[] = [
     now: "Each one becomes a ticket with a priority, a deadline and an alert to the team.",
     href: "/work/highlevel-help-desk",
   },
+  {
+    name: "Visitors who leave unseen",
+    before: "A visitor with a quick question had no chat and no form, and could leave without anyone knowing.",
+    now: "Four ways to get in touch. Each one saves the person in HighLevel and starts the right follow-up.",
+    href: "/work/home-page-leads",
+  },
+  {
+    name: "Résumés judged by hand",
+    before: "Each résumé was opened and judged by hand against eight VA roles.",
+    now: "More than 4,000 résumés are scored, each with a reason a recruiter can check.",
+    href: "/work/resume-scoring-pipeline",
+  },
+  {
+    name: "Too many steps per post",
+    before: "Every social post needed an idea, words, a design, a fact check, an approval and a schedule.",
+    now: "Ten AI employees do the work, and a person approves every post before it is scheduled.",
+    href: "/work/spotlight-studio",
+  },
 ];
 
 const how = [
