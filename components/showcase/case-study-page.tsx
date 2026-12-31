@@ -5,7 +5,7 @@ import { TimeTrackerWorkflows } from "@/components/demos/time-tracker-workflows"
 import { ScreenshotCard } from "@/components/site/screenshot-card";
 import type { CaseStudy, Item } from "@/lib/case-studies";
 import type { Project } from "@/lib/projects";
-import { DoorsArt, PunchArt, ScoresArt, TicketsArt } from "./hero-art";
+import { BadgeArt, DoorsArt, PunchArt, ScoresArt, TicketsArt } from "./hero-art";
 import s from "./showcase.module.css";
 import { ToolList } from "./tool-list";
 import { VideoPlayer } from "./video-player";
@@ -101,6 +101,8 @@ export function CaseStudyPage({
                 <ScoresArt />
               ) : study.hero === "punch" ? (
                 <PunchArt />
+              ) : study.hero === "badge" ? (
+                <BadgeArt />
               ) : (
                 <div className={s.frame}>
                   <Image

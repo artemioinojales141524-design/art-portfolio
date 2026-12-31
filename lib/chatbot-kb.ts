@@ -167,7 +167,7 @@ export const KB_INTENTS: KbIntent[] = [
       "cpr",
     ],
     answer:
-      "The Caregiver Compliance Dashboard tracks every caregiver certification and flags expirations before they become violations. It auto classifies each caregiver as Compliant, Expiring in 30, 7 or 3 days, or Non Compliant, recomputes daily, and is embedded straight inside the CRM. Results: zero surprise expirations since launch, 10+ admin hours saved per month, across 30 caregivers tracked.",
+      "The Compliance Dashboard lives inside HighLevel and shows 60 caregivers on one screen. Each caregiver has 5 required credentials, and the worst one sets the status: Compliant, Expiring in 30, 7 or 3 days, or Non Compliant. n8n copies the dates to a Google Sheet and builds the page. It is live in 4 HighLevel accounts, and Art estimates it saves the compliance officer about 10 hours a week.",
     links: [
       { label: "Read the case study", href: "/work/caregiver-compliance-dashboard" },
       { label: "Try the live demo", href: "/demos/compliance-dashboard" },
@@ -434,7 +434,7 @@ export const KB_INTENTS: KbIntent[] = [
       "measurable",
     ],
     answer:
-      "The numbers from the systems in this showroom: zero surprise compliance expirations since launch with 10+ admin hours saved per month, 500+ emails auto routed per month with triage down from hours to seconds, 20 active VAs on the time tracker and payroll system, and more than 4,000 resumes scored at about 8 cents each. Each of those has a case study with the details.",
+      "The numbers from the systems in this showroom: 60 caregivers tracked on one compliance dashboard, saving about 10 hours a week by his own estimate, 500+ emails auto routed per month with triage down from hours to seconds, 20 active VAs on the time tracker and payroll system, and more than 4,000 resumes scored at about 8 cents each. Each of those has a case study with the details.",
     links: [{ label: "See the case studies", href: "/work" }],
     chips: ["Show me his best work", "Is he available for hire?"],
   },

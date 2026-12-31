@@ -34,8 +34,8 @@ const proof = [
   {
     title: "Caregiver Compliance Dashboard",
     slug: "caregiver-compliance-dashboard",
-    stack: "GoHighLevel · Apps Script · Google Sheets · Cloudflare Workers",
-    body: "Five status tiers, recomputed daily. Zero surprise expirations since launch.",
+    stack: "GoHighLevel · n8n · Google Sheets",
+    body: "60 caregivers on one screen, with a color for every credential date. Live in 4 HighLevel accounts.",
   },
   {
     title: "AI Email Orchestrator",

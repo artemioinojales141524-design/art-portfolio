@@ -1,13 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { WorkCardData } from "@/lib/work-cards";
-import { DoorsArt, TicketsArt } from "./hero-art";
+import { BadgeArt, DoorsArt, PunchArt, ScoresArt, TicketsArt } from "./hero-art";
 import s from "./showcase.module.css";
 
 /** Same drawings as the first screen of these case studies. */
 const drawings: Partial<Record<string, typeof DoorsArt>> = {
   "home-page-leads": DoorsArt,
   "highlevel-help-desk": TicketsArt,
+  "caregiver-compliance-dashboard": BadgeArt,
+  "resume-scoring-pipeline": ScoresArt,
+  "va-time-tracker": PunchArt,
 };
 
 export function WorkCard({

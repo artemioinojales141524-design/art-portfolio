@@ -19,7 +19,7 @@ export interface CaseStudy {
   headline: string;
   intro: string;
   /** A drawing, or a real screen shown in a yellow frame. */
-  hero: "office" | "tickets" | "doors" | "scores" | "punch" | Screen;
+  hero: "office" | "tickets" | "doors" | "scores" | "punch" | "badge" | Screen;
   /** Show the "See the workflows" button (only for HighLevel workflows). */
   workflows?: boolean;
   why: { title: string; text: string[] };
@@ -370,5 +370,79 @@ export const caseStudies: Record<string, CaseStudy> = {
     role: "I built the time tracker in Apps Script, set up the sheets and the n8n workflows, planned the fix with my manager and moved the punches over.",
     poster: "/brand/thumb-time-tracker-v2.webp",
     next: { slug: "spotlight-studio", title: "Spotlight Studio: AI Social Media Team", image: "/brand/office.webp", width: 2000, height: 1223 },
+  },
+
+  "caregiver-compliance-dashboard": {
+    headline: "Every caregiver credential, checked on one screen",
+    intro:
+      "A dashboard inside HighLevel that shows who is compliant and whose credentials expire next. No more opening caregivers one by one.",
+    hero: "badge",
+    why: {
+      title: "One caregiver at a time",
+      text: [
+        "Each caregiver has 5 required credentials, and each one expires on its own date. The compliance officer had to open every caregiver in the old system and read each date.",
+        "That took about 2 hours a day. With 60 caregivers, one missed date can mean someone works a shift while non-compliant.",
+      ],
+    },
+    parts: {
+      title: "What each part does",
+      image: { src: "/brand/compliance-table.webp", width: 942, height: 796, alt: "The dashboard table with sample caregivers, showing a status and a colored date for each credential" },
+      items: [
+        { title: "HighLevel fields", text: "One field for each credential the agency must track." },
+        { title: "Sync workflow", text: "n8n copies every caregiver’s dates from HighLevel to a Google Sheet." },
+        { title: "Dashboard workflow", text: "n8n reads the sheet, sets each caregiver’s status and builds the page." },
+        { title: "The dashboard", text: "Lives inside HighLevel, with filters, charts and a color for every date." },
+      ],
+    },
+    flow: {
+      title: "How a credential gets checked",
+      steps: [
+        { title: "Exported", text: "Credentials come out of the old system" },
+        { title: "Cleaned", text: "One row per caregiver, ready to import" },
+        { title: "Imported", text: "Saved on each caregiver in HighLevel" },
+        { title: "Synced", text: "n8n copies the dates to a sheet" },
+        { title: "Checked", text: "The worst credential sets the status", on: true },
+        { title: "Followed up", text: "The officer acts on red and amber" },
+      ],
+    },
+    shots: {
+      title: "The real workflows",
+      images: [
+        { src: "/work/compliance-sync-workflow.webp", label: "The sync workflow, from HighLevel to the sheet" },
+        { src: "/work/compliance-dashboard-workflow.webp", label: "The dashboard workflow, from the sheet to the page" },
+      ],
+    },
+    extra: {
+      title: "How the status is set",
+      items: [
+        { title: "Non-compliant", text: "Any required credential is expired or missing." },
+        { title: "3, 7 or 30 days", text: "The soonest expiry sets the warning." },
+        { title: "Either one counts", text: "TB test or chest X-ray, CPR or first aid, and any 1 of 5 IDs." },
+        { title: "Compliant", text: "All 5 are valid for more than 30 days." },
+      ],
+    },
+    hardest: {
+      title: "New hires looked like failures",
+      text: [
+        "A big import added 18 caregivers with nothing on file yet. The dashboard marked them all red, next to caregivers with real lapses. Non-compliant jumped from 11 to 31, and the officer couldn’t tell who needed a follow-up and who was just new.",
+        "Now they get their own grey badge, “No certifications yet”, and their own filter. They still count as non-compliant, because they are. But red is kept for real lapses: 13 of the 31.",
+      ],
+    },
+    checks: {
+      title: "What can fail, and what was tested",
+      items: [
+        { title: "HighLevel returns no caregivers", text: "The sheet is not cleared, so the dashboard keeps the last good data." },
+        { title: "One caregiver fails to load", text: "Retried, then flagged instead of saved as a blank row." },
+        { title: "Rows doubled once", text: "After a big import the board showed 92 instead of 60. I found the cause and fixed the sync." },
+        { title: "Checked by hand", text: "All 32 caregivers at the time matched the dashboard, and 286 imported values had 0 errors." },
+      ],
+    },
+    results: [
+      "60 caregivers are tracked on one screen, and the dashboard is live in 4 HighLevel accounts.",
+      "The 10 hours a week is my estimate from working with the compliance officer. It has not been measured.",
+    ],
+    role: "I work with a home care agency. I created the fields in HighLevel for the credentials the agency tracks, built both workflows in n8n, imported the data and put the dashboard in 4 accounts.",
+    poster: "/brand/thumb-compliance-dashboard-v2.webp",
+    next: { slug: "resume-scoring-pipeline", title: "Résumé Scoring", image: "/brand/resume.webp", width: 1300, height: 605 },
   },
 };

@@ -165,3 +165,50 @@ export function PunchArt() {
     </svg>
   );
 }
+
+const credentials = ["HCA registration", "TB test", "CPR", "Training", "Government ID"];
+
+export function BadgeArt() {
+  return (
+    <svg viewBox="0 0 680 500" role="img" aria-label="A caregiver ID badge listing five credentials. The TB test is highlighted and leads to a calendar that says 3 days left">
+      <path d="M124 0 158 62M204 0 170 62" stroke={B} strokeWidth="14" />
+      <g transform="translate(14 50)" fill={F}>
+        <rect width="300" height="432" rx="14" fill="#fff" />
+        <rect x="118" y="16" width="64" height="14" rx="7" />
+        <circle cx="62" cy="88" r="36" fill={B} />
+        <circle cx="62" cy="78" r="11" />
+        <path d="M40 108a22 18 0 0 1 44 0Z" />
+        <text x="114" y="84" fontSize="26" fontWeight="600" letterSpacing="-.4">Caregiver</text>
+        <text x="114" y="110" fontSize="18">Sample badge</text>
+        <rect x="14" y="196" width="272" height="52" rx="4" fill={B} />
+        {credentials.map((name, i) => {
+          const y = 170 + i * 58;
+          return (
+            <g key={name}>
+              <text x="28" y={y + 7} fontSize="20" fontWeight="600" letterSpacing="-.2">{name}</text>
+              <circle cx="258" cy={y} r="14" fill={i === 1 ? F : "none"} stroke={F} strokeWidth="2.5" />
+              {i === 1 ? (
+                <path d={`M258 ${y - 7}V${y + 1}M258 ${y + 6.5}V${y + 7}`} stroke={B} strokeWidth="3.5" strokeLinecap="round" />
+              ) : (
+                <path d={`M252 ${y} 256.5 ${y + 5} 265 ${y - 5}`} fill="none" stroke={F} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+              )}
+              {i > 1 && i < 4 && <path d={`M28 ${y + 29}H272`} stroke={F} strokeWidth="2" opacity=".2" />}
+            </g>
+          );
+        })}
+      </g>
+      <path d="M314 272H378" stroke={B} strokeWidth="4" strokeLinecap="round" />
+      <path d="M368 260 382 272 368 284" fill="none" stroke={B} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      <g transform="translate(400 118)" fill={F}>
+        <rect width="268" height="304" rx="10" fill={B} />
+        <path d="M12 66V20a8 8 0 0 1 8-8H248a8 8 0 0 1 8 8V66Z" />
+        <text x="134" y="50" fontSize="25" fontWeight="600" textAnchor="middle" fill="#fff">TB test</text>
+        <path d="M66-14V20M202-14V20" stroke="#fff" strokeWidth="10" strokeLinecap="round" />
+        <text x="134" y="186" fontSize="128" fontWeight="600" letterSpacing="-4" textAnchor="middle">3</text>
+        <text x="134" y="222" fontSize="24" fontWeight="600" textAnchor="middle">days left</text>
+        <rect x="58" y="244" width="152" height="40" rx="4" />
+        <text x="134" y="271" fontSize="19" fontWeight="600" textAnchor="middle" fill={B}>Follow up</text>
+      </g>
+    </svg>
+  );
+}
