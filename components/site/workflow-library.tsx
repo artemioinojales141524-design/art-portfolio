@@ -28,7 +28,7 @@ const icons: Record<StepIcon, LucideIcon> = {
 };
 
 const matches = (row: WorkflowRow, q: string) =>
-  [row.title, row.before, row.now, ...row.tools, ...row.steps.map((x) => x.label)]
+  [row.name, row.title, row.before, row.now, ...row.tools, ...row.steps.map((x) => x.label)]
     .join(" ")
     .toLowerCase()
     .includes(q);
@@ -125,8 +125,6 @@ function Row({
 }) {
   const [run, setRun] = useState(0);
   const id = useId();
-  const first = row.steps[0].label;
-  const last = row.steps[row.steps.length - 1].label;
 
   return (
     <li className={open ? s.open : undefined}>
@@ -138,13 +136,8 @@ function Row({
           aria-controls={id}
           onClick={onToggle}
         >
-          <span className={s.title}>{row.title}</span>
-          {!open && (
-            <span className={s.short}>
-              {first} <span aria-hidden>→</span>
-              <span className="sr-only"> to </span> {last}
-            </span>
-          )}
+          <span className={s.title}>{row.name}</span>
+          {!open && row.title && <span className={s.short}>{row.title}</span>}
           <ChevronDown aria-hidden />
         </button>
       </h3>

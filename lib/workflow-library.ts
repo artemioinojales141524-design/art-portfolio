@@ -13,6 +13,9 @@ export interface Step {
 
 export interface WorkflowRow {
   ids: string[];
+  /** The numbered name, e.g. "WF-01 - New Lead Form → Booked Call Sequence". */
+  name: string;
+  /** The same thing in plain words. */
   title: string;
   steps: Step[];
   before: string;
@@ -109,13 +112,15 @@ const groups: Record<string, Entry[]> = {
   ],
 };
 
-/** One text for reminders that belong to the same countdown. */
-const together: Record<string, { before: string; now: string }> = {
+/** One name and text for reminders that belong to the same countdown. */
+const together: Record<string, { name: string; before: string; now: string }> = {
   "wf-20": {
+    name: "WF-20 to WF-23 - Credential Expiry → 30, 20, 10 & 5-Day Reminders",
     before: "Caregiver credentials expired because nobody tracked renewals in advance.",
     now: "Reminders go out 30, 20, 10 and 5 days before, so caregivers have time to renew.",
   },
   "wf-16": {
+    name: "WF-16 to WF-18 - Authorization Expiry → 30, 14 & 7-Day Coordinator Reminders",
     before: "Client service authorizations could lapse because nobody tracked the dates.",
     now: "Coordinators are reminded 30, 14 and 7 days before, so there is time to renew.",
   },
@@ -139,6 +144,7 @@ export function getWorkflowGroups(): WorkflowGroup[] {
     }
     return {
       ids,
+      name: together[wf.id]?.name ?? wf.display_name,
       title,
       steps,
       before: together[wf.id]?.before ?? wf.problem,
@@ -166,7 +172,7 @@ export function getWorkflowGroups(): WorkflowGroup[] {
     const title = wf.display_name.replace(/^WF-\d+ - /, "");
     return build(
       [wf.id],
-      title,
+      "",
       title.split(" → ").map((label, i) => ({ icon: i ? "sync" : "start", label })),
     );
   });
@@ -174,6 +180,7 @@ export function getWorkflowGroups(): WorkflowGroup[] {
 
   return sorted.map((g) => ({
     ...g,
+    rows: g.rows.sort((a, b) => a.ids[0].localeCompare(b.ids[0])),
     count: g.rows.reduce((n, r) => n + r.ids.length, 0),
   }));
 }
