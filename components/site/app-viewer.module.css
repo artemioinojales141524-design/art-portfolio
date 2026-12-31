@@ -1,0 +1,53 @@
+/* Web Apps page: one big screen, small ones below to switch between apps.
+   Sits on the forest background, so the colors are fixed. */
+.viewer { display: grid; grid-template-columns: minmax(0, 17fr) minmax(0, 8fr); grid-template-areas: "screen info" "thumbs info"; grid-template-rows: auto 1fr; gap: 20px clamp(28px, 3.5vw, 48px); margin-top: 28px; }
+.screen { grid-area: screen; border-radius: 6px; overflow: hidden; background: #fff; }
+.bar { display: flex; align-items: center; gap: 6px; height: 34px; padding-inline: 14px; color: var(--forest); font-size: 14px; font-weight: 600; }
+.bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--butter); }
+.bar span { margin-left: 8px; }
+.stage { position: relative; aspect-ratio: 16 / 10; }
+.shot { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0s 0.35s; }
+.shot[data-on] { opacity: 1; visibility: visible; transition-delay: 0s; }
+.shot img { width: 100%; height: 100%; object-fit: cover; }
+.label { position: absolute; translate: -50% -50%; padding: 5px 11px; border-radius: 4px; background: var(--butter); color: var(--forest); font-size: 15px; font-weight: 600; line-height: 1.3; white-space: nowrap; box-shadow: 0 0 0 2px var(--forest); }
+.label::after { content: ""; position: absolute; left: 50%; top: 100%; width: 12px; height: 9px; margin: 1px 0 0 -6px; background: var(--forest); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.shot[data-on] .label { animation: pop 0.3s 0.35s backwards; }
+.shot[data-on] .label + .label { animation-delay: 0.55s; }
+.shot[data-on] .label + .label + .label { animation-delay: 0.75s; }
+@keyframes pop { from { opacity: 0; scale: 0.7; } }
+
+.thumbs { grid-area: thumbs; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.thumbs button { display: block; text-align: left; cursor: pointer; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.thumbs img { width: 100%; height: auto; border-radius: 4px; margin-bottom: 8px; box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.45); transition: box-shadow 0.2s; }
+.thumbs button:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.thumbs button[aria-pressed="true"] { color: var(--butter); }
+.thumbs button[aria-pressed="true"] img { box-shadow: 0 0 0 4px var(--butter); }
+
+.info { grid-area: info; }
+.info h2 { font-size: 34px; }
+.info > p { margin-top: 10px; font-size: 19px; line-height: 1.4; }
+.info > .tip { margin-top: 18px; font-size: 17px; line-height: 1.5; }
+.login { margin-top: 16px; padding: 12px 14px; border: 1px solid rgb(255 255 255 / 0.45); border-radius: 4px; font-size: 16px; line-height: 1.4; }
+.login dd { font-weight: 600; overflow-wrap: anywhere; }
+.login dd + dt { margin-top: 8px; }
+.btn { display: inline-block; margin-top: 22px; padding: 12px 20px; border-radius: 4px; background: var(--butter); color: var(--forest); font-weight: 600; }
+.btn:hover { text-decoration: underline; text-underline-offset: 4px; }
+.more { margin-top: 18px; font-size: 16px; }
+.more summary { display: list-item; width: fit-content; padding-block: 10px; font-weight: 600; cursor: pointer; }
+.more summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.more p { margin-top: 6px; }
+
+@media (max-width: 960px) {
+  .viewer { grid-template-columns: minmax(0, 1fr); grid-template-areas: "screen" "thumbs" "info"; grid-template-rows: none; }
+}
+@media (max-width: 700px) {
+  .viewer { margin-top: 22px; }
+  .label { display: none; }
+  .thumbs { display: flex; gap: 12px; margin-inline: calc(-1 * max(5vw, 16px)); padding: 5px max(5vw, 16px) 6px; overflow-x: auto; scrollbar-width: none; }
+  .thumbs button { flex: 0 0 122px; }
+  .info h2 { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot, .thumbs img { transition: none; }
+  .shot[data-on] .label { animation: none; }
+}

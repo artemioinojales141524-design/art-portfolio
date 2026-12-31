@@ -15,6 +15,11 @@ export interface WebApp {
   note?: string;
   stack: string[];
   credentials?: { email: string; password: string };
+  /** Screenshot with sample data, 1280 x 800. */
+  image: string;
+  alt: string;
+  /** Labels on the screenshot. x and y are percentages of the picture. */
+  labels: { text: string; x: number; y: number }[];
 }
 
 /** Standalone web apps. Launchable ones open in a new tab; a private one links
@@ -22,6 +27,13 @@ export interface WebApp {
 export const webApps: WebApp[] = [
   {
     name: "Recruitment Talent Pool",
+    image: "/work/apps/talent-pool.webp",
+    alt: "Talent Pool with a pasted job post, filters and a ranked list of invented people",
+    labels: [
+      { text: "Paste a job post", x: 27, y: 10 },
+      { text: "Filters set themselves", x: 73, y: 7 },
+      { text: "Best fit comes first", x: 26, y: 57 },
+    ],
     short: "2,800 résumés you can search and score",
     href: "/apps/recruitment-talent-pool",
     external: false,
@@ -39,6 +51,12 @@ export const webApps: WebApp[] = [
   },
   {
     name: "Poultry POS & Inventory",
+    image: "/work/apps/poultry-pos.webp",
+    alt: "Store overview with sales, net income, top products and stock alerts",
+    labels: [
+      { text: "Sales and income", x: 46, y: 12 },
+      { text: "Low stock alerts", x: 87, y: 63 },
+    ],
     short: "Sales and stock for a farm supply store",
     href: "/apps/poultry-pos",
     tagline:
@@ -49,6 +67,12 @@ export const webApps: WebApp[] = [
   },
   {
     name: "MidasBoard - Auto Dashboard Generator",
+    image: "/work/apps/midasboard.webp",
+    alt: "Dark dashboard with a donut chart and a table made from a sample sales file",
+    labels: [
+      { text: "Pick any column", x: 47, y: 13 },
+      { text: "Chart made for you", x: 23, y: 66 },
+    ],
     short: "Drop in a spreadsheet, get a dashboard",
     shortName: "MidasBoard",
     href: "/apps/midasboard",
@@ -59,6 +83,12 @@ export const webApps: WebApp[] = [
   },
   {
     name: "Automation OS",
+    image: "/work/apps/automation-os.webp",
+    alt: "Desktop in the browser with two app windows open over a taskbar",
+    labels: [
+      { text: "Drag the windows", x: 66, y: 8 },
+      { text: "Open any app", x: 13, y: 41 },
+    ],
     short: "My portfolio as a desktop computer",
     href: "/apps/automation-os",
     tagline: "My portfolio, reimagined as a desktop operating system.",
@@ -68,14 +98,17 @@ export const webApps: WebApp[] = [
   },
   {
     name: "ClinicFlow - Clinic Management SaaS",
+    image: "/work/apps/clinicflow.webp",
+    alt: "ClinicFlow sign-in screen",
+    labels: [],
     short: "Bookings, patients and invoices for a clinic",
     shortName: "ClinicFlow",
     href: "https://clinicflow-demo-rust.vercel.app",
     tagline:
       "A multi-tenant clinic management system - patients, staff & public booking, invoicing, and a compliance-minded design built for real medical data.",
-    body: "Patient records, a staff + public self-booking calendar, a patient pipeline (kanban), a services catalog, invoicing with manual payment verification, clinical documents, a communication log, and a marketing content board. Built with real multi-tenant row-level security, private document storage, and audit logging, designed for PH Data Privacy Act / HIPAA-style handling of patient data. Log in with the demo account below to see it fully populated, or try the public booking flow with no login at all.",
+    body: "Patient records, a staff + public self-booking calendar, a patient pipeline (kanban), a services catalog, invoicing with manual payment verification, clinical documents, a communication log, and a marketing content board. Built with real multi-tenant row-level security, private document storage, and audit logging, designed for PH Data Privacy Act / HIPAA-style handling of patient data. The demo account is filled with made-up data.",
     tryThis:
-      "Open the patient pipeline (kanban) and drag a card between stages, or visit /book/sunrise to try the public booking flow.",
+      "Sign in with the demo login, open the patient pipeline and drag a card between stages.",
     stack: ["Next.js", "Supabase (Postgres + Auth + Storage + RLS)", "TypeScript", "TanStack Query", "shadcn/ui"],
     credentials: {
       email: "artemioinojales141524+clinicdemo@gmail.com",
