@@ -24,7 +24,7 @@ export default function WorkPage() {
             key={card.slug}
             card={card}
             size={i === 0 || i === 3 || i === 4 ? "wide" : i < 6 ? "narrow" : undefined}
-            forest={i === 0 || i === 3 || i === 6}
+            forest={i !== 3 && i !== 5}
           />
         ))}
       </div>

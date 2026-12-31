@@ -39,13 +39,15 @@
 .job { grid-column: span 6; display: block; }
 .wide { grid-column: span 7; }
 .narrow { grid-column: span 5; }
-.shot { background: var(--butter); height: clamp(200px, 22vw, 280px); overflow: hidden; border-radius: 4px; padding: 28px 28px 0; }
+.shot { background: var(--butter); height: clamp(200px, 25vw, 320px); overflow: hidden; border-radius: 4px; padding: 28px 28px 0; }
 .shotForest { background: var(--forest); }
 .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; border-radius: 4px 4px 0 0; transition: transform 0.3s; }
 .shot .right { object-position: 100% 0; }
 .shotCut { padding: 0; }
 .shotCut img { border-radius: 0; object-position: 80% 20%; }
-.job:hover .shot img { transform: translateY(-8px); }
+.shotDrawing { padding: 16px; }
+.shotDrawing svg { display: block; width: 100%; height: 100%; transition: transform 0.3s; }
+.job:hover .shot :is(img, svg) { transform: translateY(-8px); }
 .job h3 { margin-top: 14px; }
 .job:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
 .job p { max-width: 46ch; margin-top: 4px; }
@@ -130,6 +132,7 @@ button.play:hover .chip { text-decoration: underline; text-underline-offset: 4px
   .jobs { gap: 32px 20px; }
   .shot { height: 240px; padding: 18px 18px 0; }
   .shotCut { padding: 0; }
+  .shotDrawing { padding: 12px; }
   .aboutText { padding-bottom: 0; }
   .about > img { order: 2; }
   .apps a { grid-template-columns: minmax(0, 1fr); }
@@ -154,5 +157,5 @@ button.play:hover .chip { text-decoration: underline; text-underline-offset: 4px
   .facts dd { font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .shot img, .playIcon { transition: none; }
+  .shot :is(img, svg), .playIcon { transition: none; }
 }
