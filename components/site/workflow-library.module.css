@@ -1,0 +1,80 @@
+/* Workflows page: groups on the left, each workflow opens into its own path.
+   Colors come from the brand variables in app/globals.css. */
+.library { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px clamp(28px, 4vw, 56px); align-items: start; margin-top: 40px; }
+.side { position: sticky; top: 96px; }
+.search { display: flex; align-items: center; gap: 8px; height: 44px; padding-inline: 12px; border: 1.5px solid var(--input); border-radius: 4px; }
+.search:focus-within { outline: 3px solid var(--ring); outline-offset: 2px; }
+.search svg { width: 18px; flex: none; }
+.search input { width: 100%; min-width: 0; font-size: 16px; background: none; outline: none; }
+.search input::placeholder { color: var(--muted-foreground); }
+.groups { display: grid; gap: 2px; margin-top: 16px; }
+.groups button { display: flex; justify-content: space-between; gap: 10px; min-height: 44px; align-items: center; padding: 6px 12px; border-radius: 4px; font-weight: 600; text-align: left; cursor: pointer; }
+.groups button:hover { background: var(--muted); }
+.groups button[aria-pressed="true"] { background: var(--butter); color: #0f4a3a; }
+.groups span { font-variant-numeric: tabular-nums; font-weight: 400; }
+
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 14px; }
+.head h2 { font-size: 30px; }
+.rows > li { border-top: 1px solid var(--border); }
+.rows > li:last-child { border-bottom: 1px solid var(--border); }
+.rows > .open { background: #0f4a3a; color: #fff; border-color: transparent; border-radius: 4px; box-shadow: 0 0 0 1px var(--border); }
+.open + li { border-top-color: transparent; }
+.rows h3 { font-size: 19px; }
+.toggle { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 20px; gap: 4px 20px; align-items: center; width: 100%; min-height: 56px; padding: 12px 16px; text-align: left; cursor: pointer; border-radius: 4px; }
+.toggle:hover .title { text-decoration: underline; text-underline-offset: 4px; }
+.toggle svg { width: 20px; grid-column: 3; grid-row: 1; transition: rotate 0.2s; }
+.short { font-size: 16px; font-weight: 400; color: var(--muted-foreground); }
+.open .title { grid-column: 1 / 3; font-size: 24px; }
+.open .toggle { padding: 20px 24px 8px; }
+.open .toggle svg { rotate: 180deg; }
+.open :focus-visible { outline-color: var(--butter); }
+.body { padding: 12px 24px 22px; }
+
+/* The path. Steps light up one after the other. */
+.path { --step: 0.55s; display: flex; gap: 32px; }
+.path li { position: relative; flex: 1 1 0; min-width: 0; min-height: 104px; padding: 12px; border-radius: 4px; background: var(--butter); color: #0f4a3a; font-size: 16px; font-weight: 600; line-height: 1.25; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; animation: light 0.35s backwards; animation-delay: calc(var(--i) * var(--step) + 0.2s); }
+.path li > svg { width: 22px; height: 22px; }
+.path .done { position: absolute; top: 12px; right: 12px; width: 18px; stroke-width: 3; animation: pop 0.25s backwards; animation-delay: calc(var(--i) * var(--step) + 0.45s); }
+.path li + li::before { content: ""; position: absolute; right: 100%; top: 50%; width: 32px; height: 3px; margin-top: -1.5px; background: var(--butter); transform-origin: 0 50%; animation: drawX 0.3s backwards; animation-delay: calc(var(--i) * var(--step) - 0.1s); }
+@keyframes light { from { background: #fff; } }
+@keyframes pop { from { opacity: 0; scale: 0.4; } }
+@keyframes drawX { from { transform: scaleX(0); } }
+@keyframes drawY { from { transform: scaleY(0); } }
+
+.why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; margin-top: 22px; }
+.why dt { font-weight: 700; }
+.why dd { margin-top: 2px; max-width: 46ch; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; margin-top: 16px; font-size: 16px; }
+.foot button, .foot a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; cursor: pointer; color: var(--butter); }
+.foot :is(button, a):hover { text-decoration: underline; text-underline-offset: 4px; }
+.foot svg { width: 17px; }
+.foot span { margin-left: auto; }
+.none { padding-block: 24px; border-top: 1px solid var(--border); }
+.none button { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+@media (max-width: 960px) {
+  .library { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; }
+  .groups { display: flex; flex-wrap: wrap; gap: 8px; }
+  .groups button { border: 1.5px solid var(--border); }
+  .groups button[aria-pressed="true"] { border-color: var(--butter); }
+}
+@media (max-width: 700px) {
+  .library { margin-top: 28px; }
+  .toggle { grid-template-columns: minmax(0, 1fr) 20px; padding-inline: 4px; }
+  .toggle svg { grid-column: 2; }
+  .short { grid-column: 1; grid-row: 2; }
+  .open .title { grid-column: 1; font-size: 22px; }
+  .open .toggle { padding: 16px 16px 8px; }
+  .body { padding: 8px 16px 14px; }
+  .path { flex-direction: column; gap: 20px; }
+  .path li { flex: none; min-height: 0; flex-direction: row; align-items: center; justify-content: flex-start; padding-right: 40px; }
+  .path .done { top: 50%; margin-top: -11px; }
+  .path li + li::before { right: auto; left: 21px; top: -20px; width: 3px; height: 20px; margin: 0; transform-origin: 50% 0; animation-name: drawY; }
+  .why { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 18px; }
+  .foot span { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .path li, .path .done, .path li + li::before { animation: none; }
+  .toggle svg { transition: none; }
+}

@@ -1,30 +1,25 @@
 import type { Metadata } from "next";
+import s from "@/components/showcase/showcase.module.css";
 import { CtaBanner } from "@/components/site/cta-banner";
-import { WorkflowGallery } from "@/components/site/workflow-gallery";
-import { getWorkflows, getWorkflowCategories } from "@/lib/workflows";
+import { WorkflowLibrary } from "@/components/site/workflow-library";
+import { getWorkflowGroups } from "@/lib/workflow-library";
+import { getWorkflows } from "@/lib/workflows";
 
 export const metadata: Metadata = {
   title: "GHL Workflows",
   description:
-    "A filterable library of automation workflows built in and around GoHighLevel for home care, staffing, and marketing agencies. Click any card to see the problem it solves and the result.",
+    "Automation workflows built in and around GoHighLevel for leads, phone calls, hiring, compliance and support. Open one to see what starts it, each step and the result.",
 };
 
 export default function WorkflowsPage() {
-  const workflows = getWorkflows();
-  const categories = getWorkflowCategories();
-
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16">
-      <h1 className="text-3xl font-semibold tracking-tight">GHL Workflows</h1>
-      <p className="mt-2 max-w-2xl text-muted-foreground">
-        {workflows.length} automation workflows built for home care, staffing,
-        and marketing agencies, grouped by what they do. Names and details are generalized,
-        with no client data. Click any card to flip it and see the problem it
-        solves and the result.
+    <div className={`${s.page} ${s.in} py-16`}>
+      <h1>Workflows</h1>
+      <p className="mt-4 max-w-xl">
+        {getWorkflows().length} automations, almost all in HighLevel. Open one
+        to watch its steps run. Client names are removed.
       </p>
-
-      <WorkflowGallery workflows={workflows} categories={categories} />
-
+      <WorkflowLibrary groups={getWorkflowGroups()} />
       <div className="mt-16">
         <CtaBanner />
       </div>
