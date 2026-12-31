@@ -22,8 +22,8 @@ export default function AppsPage() {
         <div className={`${s.in} pt-12 pb-14`}>
           <h1>Web apps</h1>
           <p className="mt-3 max-w-xl">
-            Built from scratch with code. Pick one, then open it and try it
-            yourself.
+            Built from scratch with code. Four open with no login. The Talent
+            Pool is private, so I show it with sample data.
           </p>
           <AppViewer apps={apps} />
         </div>

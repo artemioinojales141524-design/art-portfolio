@@ -1,116 +1,171 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Badge } from "@/components/ui/badge";
-import { CtaBanner } from "@/components/site/cta-banner";
-import { site } from "@/lib/site";
+import Link from "next/link";
+import look from "@/components/showcase/showcase.module.css";
+import { CtaLink } from "@/components/site/cta-link";
+import { ProblemPicker, type Problem } from "@/components/site/problem-picker";
+import s from "@/components/site/profile.module.css";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Art Inojales builds automation systems for home care and service agencies, using GoHighLevel, n8n, and Google Apps Script.",
+    "Art Inojales builds automations for home care and service agencies with HighLevel, n8n and Google Apps Script, after years of doing the work by hand.",
 };
 
-const stack = [
-  "GoHighLevel",
-  "n8n",
-  "Google Apps Script",
-  "Google Sheets",
-  "Cloudflare Workers",
-  "Zapier / Make",
-  "API integrations",
-  "AI workflows",
+const story = [
+  {
+    title: "BPO operations",
+    text: "Close to four years. I moved from customer service into quality, team leadership and compliance.",
+  },
+  {
+    title: "CRM operations",
+    text: "I ran the CRM of a locksmith and garage service business with clients in Australia and New Zealand.",
+  },
+  {
+    title: "Automation, today",
+    text: "I build and look after the automations of a US home care staffing business.",
+  },
 ];
 
-const process = [
+const problems: Problem[] = [
   {
-    step: "1. Map the process",
-    detail:
-      "We walk through how the work happens today: who touches it, where it breaks, what it costs when it does.",
+    name: "A call-off email at 6 AM",
+    before: "Urgent emails sat unread for hours in a shared inbox while staff sorted everything by hand.",
+    now: "Each email is read and routed within seconds. A call-off alerts the right coordinator.",
+    href: "/work/ai-email-orchestrator",
   },
   {
-    step: "2. Automate the bottleneck",
-    detail:
-      "I build the smallest system that removes the worst pain first. Working software in days, not a six-month platform project.",
+    name: "A credential about to expire",
+    before: "The compliance officer opened every caregiver, one by one, to check the dates.",
+    now: "60 caregivers are on one screen, with a color for every date.",
+    href: "/work/caregiver-compliance-dashboard",
   },
   {
-    step: "3. Harden and hand off",
-    detail:
-      "Error handling, edge cases, documentation, and a walkthrough so your team owns the system, not me.",
+    name: "Mistakes in payroll",
+    before: "Hours were tracked by hand, so mistakes reached payroll.",
+    now: "VAs punch in and out, and their hours turn into timesheets and paystubs.",
+    href: "/work/va-time-tracker",
   },
+  {
+    name: "Support requests in an inbox",
+    before: "Requests sat in a normal inbox with no ticket, no deadline and no clear owner.",
+    now: "Each one becomes a ticket with a priority, a deadline and an alert to the team.",
+    href: "/work/highlevel-help-desk",
+  },
+];
+
+const how = [
+  {
+    title: "Map the process",
+    text: "Who touches it, where it breaks, and what it costs when it does.",
+  },
+  {
+    title: "Fix the worst part first",
+    text: "The smallest system that removes the biggest pain. Days, not months.",
+  },
+  {
+    title: "Test it and hand it over",
+    text: "Error handling, written steps and a walkthrough, so your team owns it.",
+  },
+];
+
+const tools = [
+  { name: "HighLevel", logo: "highlevel.webp" },
+  { name: "n8n", logo: "n8n.svg" },
+  { name: "Apps Script", logo: "apps-script.svg" },
+  { name: "Google Sheets", logo: "google-sheets.svg" },
+  { name: "Claude", logo: "claude.svg" },
+  { name: "Cloudflare", logo: "cloudflare.svg" },
 ];
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16">
-      {/* Hero: profile photo beside the intro */}
-      <div className="grid items-center gap-8 sm:gap-12 md:grid-cols-[auto_1fr]">
-        <div className="relative mx-auto h-52 w-52 shrink-0 sm:h-60 sm:w-60 md:mx-0">
-          {/* Photo */}
-          <div className="relative h-full w-full overflow-hidden rounded-lg">
-            <Image
-              src="/brand/art.webp"
-              alt={`${site.name}, GoHighLevel & automation specialist`}
-              fill
-              sizes="240px"
-              preload
-              className="object-cover object-[50%_20%]"
-            />
+    <div className={look.page}>
+      <section className={look.forest}>
+        <div className={`${look.in} ${s.hero}`}>
+          <div>
+            <h1>I automate work I used to do by hand</h1>
+            <p>
+              Hi, I’m Art Inojales. I started as a virtual assistant. Now I
+              build automations for home care and service agencies.
+            </p>
+            <div className={look.acts}>
+              <CtaLink className="h-12 rounded-[4px] px-5 text-[17px]">
+                Book a call
+              </CtaLink>
+              <Link className={`${look.btn} ${look.ghost}`} href="/work">
+                See my work
+              </Link>
+            </div>
           </div>
+          <Image
+            className={s.photo}
+            src="/brand/art-cutout.webp"
+            alt="Art Inojales"
+            width={928}
+            height={912}
+            sizes="(max-width: 820px) 340px, 460px"
+            preload
+          />
         </div>
+      </section>
 
-        <div>
-          <p className="text-sm font-semibold text-primary">
-            About me
-          </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight">
-            Hi, I&apos;m {site.name}.
-          </h1>
-          <div className="prose prose-neutral dark:prose-invert mt-4 max-w-none">
-            <p>
-              I build automation systems for home care and service agencies:
-              the unglamorous, mission-critical plumbing that keeps caregivers
-              compliant, inboxes triaged, and payroll accurate.
-            </p>
-            <p>
-              I started as a virtual assistant doing this work manually. That
-              matters: I automate processes I&apos;ve personally run, so I know
-              where the edge cases hide: the caregiver whose certification
-              expires mid-shift, the call-off email at 6 AM, the break that
-              spans a timesheet boundary.
-            </p>
-            <p>
-              Everything in this showroom is a working replica of a system
-              running in a real agency today, rebuilt with fictional data so you
-              can explore it freely.
-            </p>
-          </div>
+      <section className={`${look.in} ${look.sec}`}>
+        <h2>How I got here</h2>
+        <ol className={s.path}>
+          {story.map((x, i) => (
+            <li key={x.title} className={i === story.length - 1 ? s.now : undefined}>
+              <h3>{x.title}</h3>
+              <p>{x.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className={`${look.in} ${look.sec}`}>
+        <h2>Problems I’ve fixed</h2>
+        <ProblemPicker problems={problems} />
+      </section>
+
+      <section className={look.butter}>
+        <div className={`${look.in} ${look.sec} ${s.dark}`}>
+          <h2>How I work</h2>
+          <ol className={s.path}>
+            {how.map((x) => (
+              <li key={x.title}>
+                <h3>{x.title}</h3>
+                <p>{x.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-      </div>
+      </section>
 
-      <h2 className="mt-12 text-xl font-semibold tracking-tight">Stack</h2>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {stack.map((tech) => (
-          <Badge key={tech} variant="secondary">
-            {tech}
-          </Badge>
-        ))}
-      </div>
+      <section className={`${look.in} ${look.sec}`}>
+        <h2>Tools I use most</h2>
+        <ul className={s.tools}>
+          {tools.map((t) => (
+            <li key={t.name}>
+              <Image src={`/logos/${t.logo}`} alt="" width={28} height={28} unoptimized />
+              {t.name}
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      <h2 className="mt-12 text-xl font-semibold tracking-tight">
-        How I work
-      </h2>
-      <div className="mt-4 space-y-4">
-        {process.map((item) => (
-          <div key={item.step} className="rounded-lg border p-4">
-            <p className="font-medium">{item.step}</p>
-            <p className="mt-1 text-sm text-muted-foreground">{item.detail}</p>
+      <section className={look.forest}>
+        <div className={`${look.in} ${look.sec} ${look.end}`}>
+          <div>
+            <h2>Bring me your messiest process</h2>
+            <p>
+              Book a 30-minute call. I’ll tell you exactly how I’d automate it.
+            </p>
           </div>
-        ))}
-      </div>
-
-      <div className="mt-16">
-        <CtaBanner />
-      </div>
+          <CtaLink className="h-12 rounded-[4px] px-5 text-[17px]">
+            Book a call
+          </CtaLink>
+        </div>
+      </section>
     </div>
   );
 }

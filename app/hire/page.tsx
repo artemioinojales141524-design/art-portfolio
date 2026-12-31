@@ -1,282 +1,171 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import look from "@/components/showcase/showcase.module.css";
 import { CtaLink } from "@/components/site/cta-link";
+import s from "@/components/site/profile.module.css";
+import { SideNav } from "@/components/site/side-nav";
 import { gmailCompose, site } from "@/lib/site";
+import { getWorkflows } from "@/lib/workflows";
+
+const workflows = getWorkflows().length;
 
 export const metadata: Metadata = {
   title: { absolute: "Hire Art Inojales - CRM, Automation & AI Specialist" },
-  description:
-    "Hire Art Inojales - CRM, Automation & AI Specialist. 59 production GoHighLevel workflows, an AI email orchestrator, a compliance dashboard, and payroll automation, all running in a live home care operation.",
+  description: `Hire Art Inojales, a CRM, automation and AI specialist. ${workflows} workflows, an AI email orchestrator, a compliance dashboard and a payroll time tracker, with case studies you can check.`,
 };
 
-const bring = [
-  {
-    lead: "I ship working systems, not configurations.",
-    body: "Every flagship on this site went from “manual process someone forgets” to “system that cannot forget”, scoped, built, hardened, and documented by me end to end.",
-  },
-  {
-    lead: "I automate processes I’ve personally run.",
-    body: "I started as a virtual assistant doing this work by hand. That’s why my builds survive contact with reality: the certification that expires mid-shift, the 6 AM call-off email, the break that spans a timesheet boundary.",
-  },
-  {
-    lead: "I write it down.",
-    body: "Every system ships with an SOP and a handoff walkthrough. Your team owns the system, not me.",
-  },
-  {
-    lead: "I work outcome-first.",
-    body: "Ask me about any workflow on this site and I’ll tell you the business problem before I tell you the trigger. That’s also how the whole showroom is written.",
-  },
+const sections = [
+  { id: "proof", label: "Proof" },
+  { id: "skills", label: "What I can do" },
+  { id: "how", label: "How I work" },
+  { id: "questions", label: "Questions" },
+];
+
+const glance = [
+  ["Looking for", "Full-time remote work"],
+  ["Roles", "CRM, automation, HighLevel or AI operations"],
+  ["Based in", "Philippines (GMT+8)"],
+  ["Hours", "Large overlap with US hours"],
 ];
 
 const proof = [
-  {
-    title: "Caregiver Compliance Dashboard",
-    slug: "caregiver-compliance-dashboard",
-    stack: "GoHighLevel · n8n · Google Sheets",
-    body: "60 caregivers on one screen, with a color for every credential date. Live in 4 HighLevel accounts.",
-  },
-  {
-    title: "AI Email Orchestrator",
-    slug: "ai-email-orchestrator",
-    stack: "n8n · Gmail · LLM classification",
-    body: "Reads every inbound email, classifies intent, and routes it to the right coordinator or automated action in seconds. Built by analyzing and hand-classifying a real email backlog to design the routing rules.",
-  },
-  {
-    title: "Employee Time Tracker & Payroll",
-    slug: "va-time-tracker",
-    stack: "Google Apps Script · Google Sheets",
-    body: "Punch in/out web app with break logic and payroll-ready exports. Deployed and used daily by a distributed VA team.",
-  },
+  { value: String(workflows), text: "workflows, almost all in HighLevel", href: "/workflows" },
+  { value: "4,000+", text: "résumés scored against eight VA roles", href: "/work/resume-scoring-pipeline" },
+  { value: "500+", text: "emails sent to the right person each month", href: "/work/ai-email-orchestrator" },
+  { value: "60", text: "caregivers tracked on one compliance screen", href: "/work/caregiver-compliance-dashboard" },
+  { value: "20", text: "active VAs on one time tracker and payroll", href: "/work/va-time-tracker" },
+  { value: "10", text: "AI employees planning social posts, with a person approving each one", href: "/work/spotlight-studio" },
 ];
 
-const stack = [
-  {
-    label: "Core",
-    value:
-      "GoHighLevel (workflows, pipelines, Voice AI, white-label admin) · n8n · Google Apps Script · Google Sheets",
-  },
-  {
-    label: "Supporting",
-    value:
-      "Cloudflare Workers · REST API integrations (incl. scheduling / home-care platforms) · Zapier / Make",
-  },
-  {
-    label: "AI",
-    value:
-      "LLM-based classification & routing (production email triage), AI voice agents, prompt design",
-  },
-  {
-    label: "Also comfortable with",
-    value: "Next.js + Supabase for internal tools",
-  },
+const skills = [
+  ["HighLevel", "Workflows, pipelines, help desk, AI calls and white-label accounts."],
+  ["Automation", "n8n, Google Apps Script, Google Sheets, Zapier, Make and API connections."],
+  ["AI", "Reading and sorting emails, résumés and messages. AI voice agents and prompts."],
+  ["Web apps", "Internal tools with JavaScript, Next.js, Supabase and Cloudflare Workers."],
 ];
 
-const process = [
-  {
-    step: "1. Map the process",
-    detail: "Who touches it, where it breaks, what it costs when it does.",
-  },
-  {
-    step: "2. Automate the bottleneck",
-    detail:
-      "The smallest system that removes the worst pain first. Working software in days, not a six-month platform project.",
-  },
-  {
-    step: "3. Harden and hand off",
-    detail:
-      "Error handling, edge cases, documentation, and a walkthrough so the team owns it.",
-  },
+const how = [
+  ["Map the process", "Who touches it, where it breaks, and what it costs when it does."],
+  ["Fix the worst part first", "The smallest system that removes the biggest pain. Days, not months."],
+  ["Test it and hand it over", "Error handling, written steps and a walkthrough, so the team owns it."],
 ];
 
-const faq = [
-  {
-    q: "Location & hours",
-    a: "Philippines (GMT+8). I currently support a US-based operation daily and am set up for substantial US-timezone overlap.",
-  },
-  {
-    q: "Role types",
-    a: "Full-time remote: CRM Specialist, Automation Specialist, GHL Specialist, AI Operations.",
-  },
-  {
-    q: "Can I see a real build, not a replica?",
-    a: "Yes, sanitized screenshots and SOPs are linked from each case study, and I’m happy to do a live screen-share walkthrough of production systems (client data redacted) in an interview.",
-  },
-  {
-    q: "References",
-    a: "Available on request.",
-  },
+const questions = [
+  ["Do you work with a US team now?", "Yes. I support a US-based business every day, and I can overlap most US hours."],
+  ["Can I see the real systems?", "Yes. I can share my screen in an interview, with client data hidden."],
+  ["Have you done this work yourself?", "Yes. I started as a virtual assistant, so I automate work I’ve done by hand."],
+  ["Do you have references?", "Yes, on request."],
 ];
+
+const email = gmailCompose("Hiring inquiry - Art Inojales");
+
+function Facts({ rows }: { rows: string[][] }) {
+  return (
+    <dl className={s.facts}>
+      {rows.map(([name, text]) => (
+        <div key={name}>
+          <dt>{name}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Actions() {
+  return (
+    <div className={look.acts}>
+      <a className={look.btn} href={email} target="_blank" rel="noopener noreferrer">
+        Email me
+      </a>
+      <a
+        className={`${look.btn} ${look.ghost}`}
+        href={site.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View LinkedIn
+      </a>
+    </div>
+  );
+}
 
 export default function HirePage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16">
-      {/* Hero */}
-      <header>
-        <p className="text-sm font-semibold text-primary">
-          For hiring managers
-        </p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-          Hiring a CRM, Automation, or AI Specialist?
-        </h1>
-        <p className="mt-4 text-lg text-muted-foreground">
-          I&apos;m Art Inojales. I design, build, and maintain the automation
-          layer of a home care staffing operation, 59 production GoHighLevel
-          workflows, an AI email orchestrator, a compliance dashboard, and a
-          payroll time tracker, all running in a live business today. This page
-          is the short version for hiring managers. The rest of the site is the
-          proof.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <CtaLink
-            size="lg"
-            href={site.linkedin}
-            className="h-auto rounded-xl px-6 py-3 text-base"
-          >
-            View LinkedIn
-          </CtaLink>
-          <Button
-            size="lg"
-            variant="outline"
-            nativeButton={false}
-            render={
-              <a
-                href={gmailCompose("Hiring inquiry - Art Inojales")}
-                target="_blank"
-                rel="noopener noreferrer"
-              />
-            }
-            className="h-auto rounded-xl px-6 py-3 text-base"
-          >
-            Email me
-          </Button>
-        </div>
-        <p className="mt-3 text-sm text-muted-foreground">
-          Opens Gmail compose, or write to{" "}
-          <span className="font-medium text-foreground">{site.email}</span>
-        </p>
-      </header>
-
-      {/* What I'd bring */}
-      <section className="mt-16">
-        <h2 className="text-xl font-semibold tracking-tight">
-          What I&apos;d bring to your team
-        </h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {bring.map((b) => (
-            <div key={b.lead} className="rounded-xl border p-5">
-              <p className="font-semibold">{b.lead}</p>
-              <p className="mt-2 text-sm text-muted-foreground">{b.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Proof */}
-      <section className="mt-16">
-        <h2 className="text-xl font-semibold tracking-tight">
-          Proof, in three clicks
-        </h2>
-        <div className="mt-4 space-y-4">
-          {proof.map((p) => (
-            <Link
-              key={p.slug}
-              href={`/work/${p.slug}`}
-              className="group block rounded-xl border p-5 transition-colors hover:bg-muted/40"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="font-semibold">{p.title}</p>
-                  <p className="mt-0.5 text-xs uppercase tracking-wide text-muted-foreground">
-                    {p.stack}
-                  </p>
-                </div>
-                <ArrowRight className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+    <div className={look.page}>
+      <section className={look.forest}>
+        <div className={`${look.in} ${s.hero}`}>
+          <div>
+            <h1>Hiring for HighLevel, automation or AI?</h1>
+            <p>
+              I’m Art Inojales. I build and look after the automations of a US
+              home care staffing business.
+            </p>
+            <Actions />
+          </div>
+          <dl className={s.glance}>
+            {glance.map(([name, text]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{text}</dd>
               </div>
-              <p className="mt-2 text-sm text-muted-foreground">{p.body}</p>
-              <span className="mt-3 inline-block text-sm font-medium text-primary">
-                View the system →
-              </span>
-            </Link>
-          ))}
-        </div>
-        <p className="mt-4 text-sm text-muted-foreground">
-          Plus 59 production GHL workflows across recruiting, compliance, lead
-          nurture, and operations,{" "}
-          <Link
-            href="/workflows"
-            className="font-medium text-primary hover:underline"
-          >
-            browse the full library →
-          </Link>
-        </p>
-      </section>
-
-      {/* Stack */}
-      <section className="mt-16">
-        <h2 className="text-xl font-semibold tracking-tight">Stack</h2>
-        <dl className="mt-4 space-y-3">
-          {stack.map((s) => (
-            <div key={s.label} className="sm:flex sm:gap-4">
-              <dt className="w-44 shrink-0 font-medium">{s.label}</dt>
-              <dd className="text-muted-foreground">{s.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      {/* How I work */}
-      <section className="mt-16">
-        <h2 className="text-xl font-semibold tracking-tight">How I work</h2>
-        <div className="mt-4 space-y-4">
-          {process.map((item) => (
-            <div key={item.step} className="rounded-lg border p-4">
-              <p className="font-medium">{item.step}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{item.detail}</p>
-            </div>
-          ))}
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* Logistics FAQ */}
-      <section className="mt-16">
-        <h2 className="text-xl font-semibold tracking-tight">Logistics</h2>
-        <dl className="mt-4 space-y-4">
-          {faq.map((f) => (
-            <div key={f.q}>
-              <dt className="font-medium">{f.q}</dt>
-              <dd className="mt-1 text-sm text-muted-foreground">{f.a}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      <div className={`${look.in} ${look.sec}`}>
+        <div className={`${s.pick} ${s.side}`}>
+          <SideNav items={sections} />
+          <div>
+            <section id="proof" className={s.block}>
+              <h2>Proof you can check</h2>
+              <ul className={s.proof}>
+                {proof.map((p) => (
+                  <li key={p.href}>
+                    <Link href={p.href}>
+                      <b>{p.value}</b>
+                      <span>{p.text}</span>
+                      <ArrowRight aria-hidden />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section id="skills" className={s.block}>
+              <h2>What I can do for your team</h2>
+              <Facts rows={skills} />
+            </section>
+            <section id="how" className={s.block}>
+              <h2>How I work</h2>
+              <ol className={s.path}>
+                {how.map(([title, text]) => (
+                  <li key={title}>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+            <section id="questions" className={s.block}>
+              <h2>Questions you may have</h2>
+              <Facts rows={questions} />
+            </section>
+          </div>
+        </div>
+      </div>
 
-      {/* Closing CTA */}
-      <section className="mt-16 rounded-2xl border bg-muted/30 p-8 text-center">
-        <h2 className="text-2xl font-semibold tracking-tight text-balance">
-          The fastest way to evaluate me is to break my work.
-        </h2>
-        <p className="mx-auto mt-2 max-w-xl text-muted-foreground">
-          Open any system in the showroom and drive it. Then let&apos;s talk.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Button
-            size="lg"
-            variant="outline"
-            nativeButton={false}
-            render={
-              <a
-                href={gmailCompose("Hiring inquiry - Art Inojales")}
-                target="_blank"
-                rel="noopener noreferrer"
-              />
-            }
-            className="h-auto rounded-xl px-6 py-3 text-base"
-          >
-            Email me
-          </Button>
-          <CtaLink size="lg" className="h-auto rounded-xl px-6 py-3 text-base">
+      <section className={look.forest}>
+        <div className={`${look.in} ${look.sec} ${look.end}`}>
+          <div>
+            <h2>Open my work and try it</h2>
+            <p>
+              Then let’s talk. You can also write to{" "}
+              <span className="font-semibold break-words">{site.email}</span>
+            </p>
+          </div>
+          <CtaLink className="h-12 rounded-[4px] px-5 text-[17px]">
             Book an intro chat
           </CtaLink>
         </div>

@@ -120,7 +120,7 @@ export const KB_INTENTS: KbIntent[] = [
       "qualifications",
     ],
     answer:
-      "Art has 5+ years across CRM operations and workflow automation. Today he designs, builds and maintains the entire automation layer of a US based home care staffing operation, including 59 production GoHighLevel workflows. Before that he ran CRM operations for a locksmith and garage service business serving AU and NZ clients, and spent close to four years in BPO operations moving from customer service into quality, team leadership and compliance.",
+      "Art has 5+ years across CRM operations and workflow automation. Today he designs, builds and maintains the entire automation layer of a US based home care staffing operation, including most of the 67 workflows on this site. Before that he ran CRM operations for a locksmith and garage service business serving AU and NZ clients, and spent close to four years in BPO operations moving from customer service into quality, team leadership and compliance.",
     links: [
       { label: "The hiring manager version", href: "/hire" },
       { label: "LinkedIn", href: site.linkedin, external: true },
@@ -285,12 +285,12 @@ export const KB_INTENTS: KbIntent[] = [
       "gohighlevel",
       "ghl",
       "high level",
-      "59",
+      "67",
       "automations",
       "pipelines",
     ],
     answer:
-      "Art built and maintains 59 production GoHighLevel workflows across recruiting pipelines, caregiver compliance, lead nurture and daily operations. The full library is on the site as browsable cards, generalized so you can see the pattern without any client data.",
+      "Art built 67 workflows, almost all in HighLevel, across recruiting pipelines, caregiver compliance, lead nurture and daily operations. The full library is on the site and you can open each one to watch its steps, generalized so you can see the pattern without any client data.",
     links: [{ label: "Browse the workflow library", href: "/workflows" }],
     chips: ["What tools does he use?", "Show me his best work"],
   },
