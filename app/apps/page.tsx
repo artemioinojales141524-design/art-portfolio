@@ -30,8 +30,8 @@ export default function AppsPage() {
       </div>
       <div className={`${s.in} py-14`}>
         <p className="mb-10 max-w-2xl">
-          All screens show sample data. Poultry POS, MidasBoard and Automation
-          OS run only in your browser, so nothing you type or upload is sent
+          All screens show sample data. The apps you can open need no login and
+          run only in your browser, so nothing you type or upload is sent
           anywhere.
         </p>
         <CtaBanner />

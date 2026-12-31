@@ -273,7 +273,7 @@ export const KB_INTENTS: KbIntent[] = [
     id: "clinicflow",
     patterns: ["clinicflow", "clinic", "saas", "multi tenant", "patient", "medical records"],
     answer:
-      "ClinicFlow is a multi tenant clinic management SaaS with patient records, staff and public self booking, a patient pipeline, invoicing with payment verification, clinical documents and audit logging. It is built with real row level security and private document storage, designed for PH Data Privacy Act and HIPAA style handling. There is a live demo login on the apps page, and a public booking flow that needs no login at all.",
+      "ClinicFlow is a multi tenant clinic management SaaS with patient records, staff and public self booking, a patient pipeline, invoicing with payment verification, clinical documents and audit logging. It is built with real row level security and private document storage, designed for PH Data Privacy Act and HIPAA style handling. The demo on the apps page opens with no login and runs in your browser with made-up data, including the public booking page.",
     links: [{ label: "Open the web apps page", href: "/apps" }],
     chips: ["Show me the other web apps", "What tools does he use?"],
   },

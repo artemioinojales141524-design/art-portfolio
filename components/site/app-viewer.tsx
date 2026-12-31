@@ -84,17 +84,6 @@ export function AppViewer({ apps }: { apps: WebApp[] }) {
                 <b>Try this:</b> {app.tryThis}
               </p>
             )}
-            {app.credentials && (
-              <dl className={s.login}>
-                <dt>Demo email</dt>
-                <dd>
-                  {app.credentials.email.split("@")[0]}
-                  <wbr />@{app.credentials.email.split("@")[1]}
-                </dd>
-                <dt>Demo password</dt>
-                <dd>{app.credentials.password}</dd>
-              </dl>
-            )}
             <a
               className={s.btn}
               href={app.href}

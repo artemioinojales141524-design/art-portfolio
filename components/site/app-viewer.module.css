@@ -27,9 +27,6 @@
 .info h2 { font-size: 34px; }
 .info > p { margin-top: 10px; font-size: 19px; line-height: 1.4; }
 .info > .tip { margin-top: 18px; font-size: 17px; line-height: 1.5; }
-.login { margin-top: 16px; padding: 12px 14px; border: 1px solid rgb(255 255 255 / 0.45); border-radius: 4px; font-size: 16px; line-height: 1.4; }
-.login dd { font-weight: 600; overflow-wrap: anywhere; }
-.login dd + dt { margin-top: 8px; }
 .btn { display: inline-block; margin-top: 22px; padding: 12px 20px; border-radius: 4px; background: var(--butter); color: var(--forest); font-weight: 600; }
 .btn:hover { text-decoration: underline; text-underline-offset: 4px; }
 .more { margin-top: 18px; font-size: 16px; }

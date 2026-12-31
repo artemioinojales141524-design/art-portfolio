@@ -14,7 +14,6 @@ export interface WebApp {
   /** Small note shown in place of a launch, e.g. "Private, available on request". */
   note?: string;
   stack: string[];
-  credentials?: { email: string; password: string };
   /** Screenshot with sample data, 1280 x 800. */
   image: string;
   alt: string;
@@ -99,20 +98,19 @@ export const webApps: WebApp[] = [
   {
     name: "ClinicFlow - Clinic Management SaaS",
     image: "/work/apps/clinicflow.webp",
-    alt: "ClinicFlow sign-in screen",
-    labels: [],
+    alt: "Patient pipeline with invented patients on cards in five stages",
+    labels: [
+      { text: "Drag a card", x: 55, y: 50 },
+      { text: "Bookings, invoices and more", x: 9, y: 53 },
+    ],
     short: "Bookings, patients and invoices for a clinic",
     shortName: "ClinicFlow",
-    href: "https://clinicflow-demo-rust.vercel.app",
+    href: "/apps/clinicflow",
     tagline:
       "A multi-tenant clinic management system - patients, staff & public booking, invoicing, and a compliance-minded design built for real medical data.",
-    body: "Patient records, a staff + public self-booking calendar, a patient pipeline (kanban), a services catalog, invoicing with manual payment verification, clinical documents, a communication log, and a marketing content board. Built with real multi-tenant row-level security, private document storage, and audit logging, designed for PH Data Privacy Act / HIPAA-style handling of patient data. The demo account is filled with made-up data.",
+    body: "Patient records, a staff + public self-booking calendar, a patient pipeline (kanban), a services catalog, invoicing with manual payment verification, clinical documents, a communication log, and a marketing content board. The full version has a login and is built with real multi-tenant row-level security, private document storage, and audit logging, designed for PH Data Privacy Act / HIPAA-style handling of patient data. This demo is a copy that runs only in your browser, with made-up data and no login.",
     tryThis:
-      "Sign in with the demo login, open the patient pipeline and drag a card between stages.",
+      "Open the Pipeline and drag a patient to another stage, then approve a booking request.",
     stack: ["Next.js", "Supabase (Postgres + Auth + Storage + RLS)", "TypeScript", "TanStack Query", "shadcn/ui"],
-    credentials: {
-      email: "artemioinojales141524+clinicdemo@gmail.com",
-      password: "ClinicDemo2026!",
-    },
   },
 ];
