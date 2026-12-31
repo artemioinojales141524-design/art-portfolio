@@ -1,76 +1,32 @@
 ---
-title: "Employee Time Tracker & Payroll"
+title: "Time Tracker and Payroll"
 slug: "va-time-tracker"
 client: "Harborview Agency Group (name changed)"
 category: "hybrid"
 platforms:
   - "Apps Script"
-  - "Gsheet"
+  - "Google Sheets"
   - "n8n"
-summary: "A punch in/out system with break logic that produces payroll-ready timesheets automatically, with no more reconstructing hours from chat messages."
-problem: "Remote staff logged hours in chat messages and ad-hoc spreadsheets. Payroll meant hours of reconciliation every cycle, and break time was inconsistently deducted."
-outcome: "Staff punch in and out from a simple interface. Timesheets compute themselves, breaks deduct correctly, and payroll exports are ready without manual math."
+summary: "VAs punch in and out on one page. Their hours turn into timesheets and paystub PDFs, and overtime and time off are approved by email in one click."
+problem: "Hours were tracked by hand, so mistakes reached payroll. VAs couldn’t easily see their hours before payday, and requests got lost in chats."
+outcome: "20 active VAs use one system, from the first punch to the paystub PDF. Payroll checks the punches and fixes mistakes."
 metrics:
-  - label: "Payroll prep time saved / cycle"
-    value: "5+ hours"
-  - label: "Timesheet disputes"
-    value: "Near zero"
-  - label: "Staff on the system"
-    value: "20+"
+  - label: "Active VAs"
+    value: "20"
+  - label: "Time to save a punch"
+    value: "< 3 sec"
+  - label: "Pay periods a year"
+    value: "26"
 stack:
   - "Google Apps Script"
   - "Google Sheets"
-  - "PDF generation"
-  - "GoHighLevel"
+  - "n8n"
+  - "Gmail"
+  - "Google Drive"
 demoSlug: "time-tracker"
 videoUrl: ""
 featured: true
 sortOrder: 3
 ---
 
-## Live workflow demos
-
-Three n8n workflows run this system end to end. Hit each trigger to watch a
-prototype replay, where the routing mirrors the real build and the data is illustrative.
-
-<TimeTrackerWorkflows />
-
-## The problem
-
-Remote team members reported hours in chat: "on now", "taking lunch", "done for the
-day". Every payroll cycle, someone reconstructed timesheets from message history,
-argued about break deductions, and hand-computed totals.
-
-That's hours of admin work per cycle, and every manual computation is a chance for a
-payroll error that erodes trust with your team.
-
-## What I built
-
-A time tracking system with the state logic done right:
-
-- **Punch in / break / punch out** - a simple interface with guardrails. You can't
-  punch out while on break, can't start a break before punching in, can't double
-  punch. The state machine makes invalid sequences impossible.
-- **Automatic break deduction** - break minutes are tracked per session and deducted
-  from payable hours, consistently, every time.
-- **Live timesheet** - every punch writes a row. Staff and managers see the same
-  numbers, so disputes end before they start.
-- **Payroll-ready output** - end of cycle, totals are already computed and exportable.
-  A PDF timesheet generator produces clean documents for records.
-
-## Why it matters for your agency
-
-Payroll accuracy is a trust system. When the numbers compute themselves from punch
-events, there's nothing to argue about and nothing to reconstruct.
-
-The demo below runs the real state machine, so try to break it. Punch in, take a break,
-punch out, and watch the timesheet compute your hours.
-
-## Under the hood
-
-Punch events write to Google Sheets through Apps Script endpoints; the timesheet
-recomputes payable hours (gross minus break time) per session. Getting the state
-transitions right was the hard part, since the first version had edge-case bugs around
-double punches and breaks spanning midnight, which is exactly why the demo's state
-machine is strict about legal transitions. A companion workflow generates PDF
-timesheets and syncs summaries into the agency's CRM.
+{/* The page text for this case study is in lib/case-studies.ts */}

@@ -19,7 +19,7 @@ export interface CaseStudy {
   headline: string;
   intro: string;
   /** A drawing, or a real screen shown in a yellow frame. */
-  hero: "office" | "tickets" | "doors" | Screen;
+  hero: "office" | "tickets" | "doors" | "scores" | "punch" | Screen;
   /** Show the "See the workflows" button (only for HighLevel workflows). */
   workflows?: boolean;
   why: { title: string; text: string[] };
@@ -239,6 +239,136 @@ export const caseStudies: Record<string, CaseStudy> = {
     role: "I set the goal with the client, chose the categories, hours and response times, decided the rollout order, and approved the changes.",
     poster: "/brand/thumb-help-desk.webp",
     videoLength: "3:01",
+    next: { slug: "spotlight-studio", title: "Spotlight Studio: AI Social Media Team", image: "/brand/office.webp", width: 2000, height: 1223 },
+  },
+
+  "resume-scoring-pipeline": {
+    headline: "Every résumé scored, with a reason for each score",
+    intro:
+      "Résumés from three places are read and scored against eight VA roles. Recruiters paste a job description and get a ranked shortlist.",
+    hero: "scores",
+    why: {
+      title: "Hundreds of résumés, read one by one",
+      text: [
+        "Applicants came in from Indeed, the careers form and the old website form. Each résumé had to be opened and judged against eight VA roles.",
+        "Scoring in batches on my laptop worked for the first 3,103. But new résumés kept coming, and every batch needed me.",
+      ],
+    },
+    parts: {
+      title: "What each part does",
+      image: { src: "/brand/resume.webp", width: 1300, height: 605, alt: "Score sheet for a sample candidate, with a short reason under each score" },
+      items: [
+        { title: "Three ways in", text: "The careers form, an Indeed folder and the old website form are all scored the same way." },
+        { title: "Duplicate check", text: "Anyone already in the pool is skipped before it costs anything." },
+        { title: "AI scorer", text: "Reads PDFs, scans and Word files, then scores 8 roles from 0 to 3, each with evidence." },
+        { title: "Search page", text: "Scores, reasons and the résumé in one place for the recruiters." },
+      ],
+    },
+    flow: {
+      title: "How a résumé moves, and where a person steps in",
+      steps: [
+        { title: "Arrives", text: "By form or a Drive folder" },
+        { title: "Checked", text: "Duplicates are skipped, free" },
+        { title: "Scored", text: "8 roles, a reason for each" },
+        { title: "Saved", text: "Added to the search page" },
+        { title: "Shortlisted", text: "A recruiter pastes a job description, and the filters set themselves", on: true },
+        { title: "Invited", text: "The recruiter picks who gets a booking link" },
+      ],
+    },
+    shots: {
+      title: "The real workflow",
+      images: [
+        { src: "/work/resume-scoring-run.webp", label: "One résumé going through n8n. The green path is the one it took. This run took 33 seconds." },
+      ],
+    },
+    hardest: {
+      title: "The AI wrote “placeholder” as its reasons",
+      text: [
+        "On the first live test, the scores looked fine, but the reason under each one said “placeholder”. It even gave HR a 0 to someone who had worked a year as an HR Assistant. Locking the answer into a strict format had made the AI skip its thinking.",
+        "I removed the lock, asked for the evidence before each score, and added a check that turns away empty or repeated reasons. A score without real evidence is worse than no score.",
+      ],
+    },
+    checks: {
+      title: "When something fails",
+      items: [
+        { title: "The AI can’t be reached", text: "Nothing is saved. The file stays in the folder, and the next run tries again." },
+        { title: "The answer can’t be used", text: "The applicant is still added, marked for a person to read. This happened 5 times out of 988." },
+        { title: "Too many at once", text: "A run of about 100 crashed n8n in October. Nothing was lost, and runs are now capped at 25." },
+        { title: "Same person applies again", text: "Skipped before scoring, so nobody is added or paid for twice. A test took 4.5 seconds." },
+      ],
+    },
+    results: [
+      "More than 4,000 résumés scored as of December 30, 2026. The first 3,103 were done in batches, and 988 were scored automatically since September. A recruiter can now go through 20 scored résumés in under an hour. That’s my estimate, not timed.",
+      "On a 30-résumé test, scores matched the earlier ones exactly 74% of the time, and within one point 98% of the time. Hiring results are not measured yet.",
+    ],
+    role: "I took the request from my boss, set the scoring rules with their approval, chose what happens when something fails, and tested each way in live. AI (Claude) wrote the workflows and code, and does the scoring, under my direction.",
+    poster: "/brand/thumb-resume-scoring-v2.webp",
+    next: { slug: "va-time-tracker", title: "Time Tracker and Payroll", image: "/brand/time.webp", width: 1300, height: 506 },
+  },
+
+  "va-time-tracker": {
+    headline: "Punches, timesheets, paystubs and requests, all running on their own",
+    intro:
+      "20 VAs punch in and out on one page. Their hours turn into timesheets and paystub PDFs without anyone copying numbers.",
+    hero: "punch",
+    why: {
+      title: "Hours were tracked by hand",
+      text: [
+        "Mistakes reached payroll, and VAs couldn’t easily see their own hours before payday.",
+        "Overtime and time-off requests got lost in chats. So I built one system for all of it.",
+      ],
+    },
+    parts: {
+      title: "What each part does",
+      image: { src: "/brand/paystub-workflow.webp", width: 1010, height: 450, alt: "The n8n workflow that checks each paystub PDF, emails it and saves it to Google Drive" },
+      items: [
+        { title: "Punch page", text: "Clock in, lunch, breaks and overtime. Only work Google accounts can open it." },
+        { title: "Timesheets", text: "Every night, n8n copies finished days into the main sheet, which works out the hours." },
+        { title: "Requests", text: "Overtime and time off go through a form. The client approves or denies by email." },
+        { title: "Paystubs", text: "On payday Friday at 6 PM, n8n emails each VA a PDF and saves a copy in their folder." },
+      ],
+    },
+    flow: {
+      title: "How a punch becomes a paystub",
+      steps: [
+        { title: "Punched", text: "One click on the punch page" },
+        { title: "Logged", text: "Saved in a plain punch log" },
+        { title: "Added up", text: "Hours worked out every night" },
+        { title: "Reminded", text: "3 emails ask VAs to check their hours by Monday, 6 PM" },
+        { title: "Corrected", text: "Payroll fixes wrong punches before payday", on: true },
+        { title: "Paid", text: "Paystub PDF sent and filed" },
+      ],
+    },
+    timeTrackerWorkflows: true,
+    shots: {
+      title: "The real workflows",
+      images: [
+        { src: "/work/time-tracker-nightly-sync.webp", label: "The nightly copy in n8n, at 12:15 AM Pacific" },
+        { src: "/work/time-tracker-approval.webp", label: "A test overtime request. The client approves it in one click, with no login" },
+      ],
+    },
+    hardest: {
+      title: "Everyone punches in at 8 AM",
+      text: [
+        "At the morning rush, some punches failed with a “lock timeout” error. One formula column recalculated every row on every punch, so punches waited in line until they timed out.",
+        "A database would have meant rebuilding the paystubs from scratch. Instead, I moved punches to their own file with no formulas. A punch now saves in 1.6 to 2.8 seconds.",
+      ],
+    },
+    checks: {
+      title: "When something goes wrong",
+      items: [
+        { title: "A punch doesn’t save", text: "The page tries again twice, then shows a clear message." },
+        { title: "A paystub isn’t a real PDF", text: "I get an alert, and nothing is sent to the VA. It hasn’t happened yet." },
+        { title: "An approve link is clicked twice", text: "The second click only says the request was already decided. Tested." },
+        { title: "A shift runs past midnight", text: "It waits until the shift ends before it’s copied." },
+      ],
+    },
+    results: [
+      "20 active VAs use it as of December 30, 2026. Paystub PDFs have reached every VA’s folder each pay period since the 2026 paystubs started.",
+      "Payroll now checks for late punches and long breaks, and fixes a punch when a VA has a valid reason. The time this saves has not been measured.",
+    ],
+    role: "I built the time tracker in Apps Script, set up the sheets and the n8n workflows, planned the fix with my manager and moved the punches over.",
+    poster: "/brand/thumb-time-tracker-v2.webp",
     next: { slug: "spotlight-studio", title: "Spotlight Studio: AI Social Media Team", image: "/brand/office.webp", width: 2000, height: 1223 },
   },
 };

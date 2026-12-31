@@ -65,3 +65,103 @@ export function DoorsArt() {
     </svg>
   );
 }
+
+const scores = [
+  ["Scheduler", 3],
+  ["Customer support", 2],
+  ["Admin", 2],
+  ["Recruiter", 1],
+] as const;
+
+export function ScoresArt() {
+  return (
+    <svg viewBox="0 0 680 500" role="img" aria-label="A sample résumé with one line highlighted, leading to a score card that gives that line as the reason for a 3 out of 3">
+      {[-6, 4].map((turn) => (
+        <rect key={turn} x="26" y="42" width="286" height="400" rx="8" fill="#fff" stroke={F} strokeWidth="5" transform={`rotate(${turn} 169 242)`} />
+      ))}
+      <g transform="translate(26 42)" fill={F}>
+        <rect width="286" height="400" rx="8" fill="#fff" stroke={F} strokeWidth="5" />
+        <circle cx="58" cy="62" r="30" fill={B} />
+        <circle cx="58" cy="54" r="9" />
+        <path d="M40 79a18 15 0 0 1 36 0Z" />
+        <text x="104" y="59" fontSize="25" fontWeight="600" letterSpacing="-.4">Résumé</text>
+        <text x="104" y="84" fontSize="17">Sample applicant</text>
+        <text x="28" y="140" fontSize="19" fontWeight="600">Experience</text>
+        <rect x="16" y="156" width="254" height="66" rx="4" fill={B} />
+        <text x="28" y="183" fontSize="18" fontWeight="600">Planned weekly shifts</text>
+        <text x="28" y="207" fontSize="18" fontWeight="600">for 12 staff</text>
+        <path d="M30 248H252M30 272H214M30 318H132M30 346H252M30 370H190" stroke={F} strokeWidth="6" strokeLinecap="round" opacity=".22" />
+      </g>
+      <path d="M298 231H336Q354 231 354 213V170Q354 152 372 152H384" fill="none" stroke={B} strokeWidth="4" strokeLinecap="round" />
+      <g transform="translate(372 66)" fill={F}>
+        <rect width="300" height="332" rx="8" fill={B} />
+        <rect x="12" y="12" width="276" height="126" rx="4" />
+        {scores.map(([role, score], i) => {
+          const y = i === 0 ? 50 : 126 + i * 58;
+          return (
+            <g key={role} fill={i === 0 ? "#fff" : F}>
+              <text x="28" y={y} fontSize={i === 0 ? 25 : 20} fontWeight="600" letterSpacing="-.3">{role}</text>
+              {[0, 1, 2].map((n) => (
+                <circle key={n} cx={218 + n * 24} cy={y - 7} r="8" fill={n < score ? (i === 0 ? B : F) : "none"} stroke={i === 0 ? B : F} strokeWidth="2.5" />
+              ))}
+              {i > 0 && i < 3 && <path d={`M28 ${y + 22}H272`} stroke={F} strokeWidth="2" opacity=".25" />}
+            </g>
+          );
+        })}
+        <text x="28" y="86" fontSize="17" fill={B}>Reason</text>
+        <text x="28" y="112" fontSize="18" fill="#fff">Planned shifts for 12 staff</text>
+      </g>
+    </svg>
+  );
+}
+
+const punches = [
+  ["In", "8:00 AM"],
+  ["Lunch", "12:00 PM"],
+  ["Back", "12:30 PM"],
+  ["Out", "4:30 PM"],
+] as const;
+
+export function PunchArt() {
+  return (
+    <svg viewBox="0 0 680 500" role="img" aria-label="A punch card coming out of a time clock, leading to a finished paystub PDF">
+      <g transform="translate(20 8)" fill={F}>
+        <rect width="300" height="222" rx="14" fill="#fff" />
+        <circle cx="150" cy="92" r="72" fill={B} stroke={F} strokeWidth="6" />
+        {[0, 90, 180, 270].map((a) => (
+          <path key={a} d="M150 32V43" stroke={F} strokeWidth="5" strokeLinecap="round" transform={`rotate(${a} 150 92)`} />
+        ))}
+        <path d="M150 92V48M150 92 123 107" stroke={F} strokeWidth="7" strokeLinecap="round" />
+        <circle cx="150" cy="92" r="7" />
+        <rect x="26" y="186" width="248" height="16" rx="8" />
+      </g>
+      <g transform="translate(62 202)" fill={F}>
+        <path d="M0 0H216V276a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8Z" fill={B} />
+        <path d="M0 0H216V8H0Z" opacity=".3" />
+        <text x="20" y="54" fontSize="24" fontWeight="600" letterSpacing="-.4">Monday</text>
+        {punches.map(([name, time], i) => (
+          <g key={name}>
+            <path d={`M20 ${76 + i * 50}H196`} stroke={F} strokeWidth="2" opacity=".3" />
+            <text x="20" y={109 + i * 50} fontSize="19">{name}</text>
+            <text x="196" y={109 + i * 50} fontSize="20" fontWeight="600" textAnchor="end">{time}</text>
+          </g>
+        ))}
+      </g>
+      <path d="M278 344H374" stroke={B} strokeWidth="4" strokeLinecap="round" />
+      <path d="M364 332 378 344 364 356" fill="none" stroke={B} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      <g transform="translate(404 128) rotate(3)" fill={F}>
+        <path d="M8 0H196L256 60V332a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V8A8 8 0 0 1 8 0Z" fill="#fff" />
+        <path d="M196 0V52a8 8 0 0 0 8 8H256Z" fill={B} />
+        <text x="24" y="56" fontSize="29" fontWeight="600" letterSpacing="-.5">Paystub</text>
+        <text x="24" y="86" fontSize="18">Two weeks</text>
+        <path d="M24 110H232M24 210H232" stroke={F} strokeWidth="2" opacity=".25" />
+        <text x="24" y="146" fontSize="18">Hours worked</text>
+        <text x="24" y="190" fontSize="42" fontWeight="600" letterSpacing="-1">80</text>
+        <text x="24" y="243" fontSize="18">Sent Friday, 6 PM</text>
+        <rect x="24" y="268" width="116" height="42" rx="4" />
+        <path d="M39 289 47 297 61 281" fill="none" stroke={B} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="72" y="296" fontSize="19" fontWeight="600" fill="#fff">PDF</text>
+      </g>
+    </svg>
+  );
+}

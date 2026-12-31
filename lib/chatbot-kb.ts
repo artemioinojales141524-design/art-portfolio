@@ -146,7 +146,7 @@ export const KB_INTENTS: KbIntent[] = [
       "try it",
     ],
     answer:
-      "There are four flagship systems, each with a live interactive demo you can drive yourself: the Caregiver Compliance Dashboard, the AI Email Orchestrator, the Employee Time Tracker and Payroll system, and the Automated Resume Screening pipeline. The demos use fictional data, and the logic is the real thing.",
+      "There are four flagship systems, each with a live interactive demo you can drive yourself: the Caregiver Compliance Dashboard, the AI Email Orchestrator, the Time Tracker and Payroll system, and Resume Scoring. The demos use fictional data, and the logic is the real thing.",
     links: [{ label: "Browse all case studies", href: "/work" }],
     chips: [
       "Tell me about the compliance dashboard",
@@ -206,7 +206,7 @@ export const KB_INTENTS: KbIntent[] = [
       "break",
     ],
     answer:
-      "The Employee Time Tracker and Payroll system is a punch in and out app with a strict state machine, so invalid sequences are impossible. Breaks deduct automatically, the timesheet computes itself, and payroll exports are ready with no manual math. Three n8n workflows run the cycle around it: overtime and time off requests, timesheet review notices, and automated paystub delivery. It saves 5+ hours of payroll prep per cycle for 20+ staff, with near zero disputes.",
+      "The Time Tracker and Payroll system takes 20 VAs from the first punch to the paystub. They punch in and out on one page, and each punch saves in under 3 seconds. Every night the hours are added up, and 3 reminder emails ask VAs to check them before the deadline. Overtime and time off are approved by email in one click, and paystub PDFs are emailed and filed on payday. A person in payroll still checks the punches and fixes mistakes.",
     links: [
       { label: "Read the case study", href: "/work/va-time-tracker" },
       { label: "Try the live demo", href: "/demos/time-tracker" },
@@ -230,7 +230,7 @@ export const KB_INTENTS: KbIntent[] = [
       "rubric",
     ],
     answer:
-      "The Automated Resume Screening pipeline reads every resume, including scanned photos via OCR, scores the candidate 0 to 3 across eight virtual assistant roles with a written justification for each, and files the result. No human in the loop. It cleared a 385 resume backlog and runs at zero ongoing cost on a free tier model. The design rule that makes it work: score the skill, not the industry.",
+      "The Resume Scoring system reads every resume, whether it is a PDF, a Word file or a scan, and scores it 0 to 3 on eight virtual assistant roles, with a written reason for each score. More than 4,000 resumes have been scored, 988 of them automatically since September 2026, at about 8 cents each. Recruiters paste a job description to get a ranked shortlist, and they decide who to invite. The rule behind it: score the skill, not the industry.",
     links: [
       { label: "Read the case study", href: "/work/resume-scoring-pipeline" },
       { label: "Try the live demo", href: "/demos/resume-scoring" },
@@ -331,7 +331,7 @@ export const KB_INTENTS: KbIntent[] = [
       "prompt",
     ],
     answer:
-      "Yes, AI is in production in his work, not just experiments. He runs LLM based classification and routing for live email triage, built an unattended resume scoring pipeline on a free tier model, and works with GoHighLevel Voice AI agents and prompt design. The rule he applies is that AI decides, but a human sees the reasoning, so anything low confidence goes to a review queue rather than being guessed at.",
+      "Yes, AI is in production in his work, not just experiments. He runs LLM based classification and routing for live email triage, built a resume scoring system that gives a written reason for every score, and works with GoHighLevel Voice AI agents and prompt design. The rule he applies is that AI decides, but a human sees the reasoning, so anything low confidence goes to a review queue rather than being guessed at.",
     links: [
       { label: "AI email routing", href: "/work/ai-email-orchestrator" },
       { label: "AI resume scoring", href: "/work/resume-scoring-pipeline" },
@@ -434,7 +434,7 @@ export const KB_INTENTS: KbIntent[] = [
       "measurable",
     ],
     answer:
-      "The numbers from the systems in this showroom: zero surprise compliance expirations since launch with 10+ admin hours saved per month, 500+ emails auto routed per month with triage down from hours to seconds, 5+ hours of payroll prep saved per cycle for 20+ staff, and a 385 resume backlog cleared by a pipeline that costs nothing per month to run. Each of those has a case study explaining exactly how it was measured.",
+      "The numbers from the systems in this showroom: zero surprise compliance expirations since launch with 10+ admin hours saved per month, 500+ emails auto routed per month with triage down from hours to seconds, 20 active VAs on the time tracker and payroll system, and more than 4,000 resumes scored at about 8 cents each. Each of those has a case study with the details.",
     links: [{ label: "See the case studies", href: "/work" }],
     chips: ["Show me his best work", "Is he available for hire?"],
   },
