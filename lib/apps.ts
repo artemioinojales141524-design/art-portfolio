@@ -97,10 +97,10 @@ export const webApps: WebApp[] = [
   },
   {
     name: "ClinicFlow - Clinic Management SaaS",
-    image: "/work/apps/clinicflow.webp",
-    alt: "Patient pipeline with invented patients on cards in five stages",
+    image: "/work/apps/clinicflow-calendar.webp",
+    alt: "Clinic calendar with a week of bookings for invented patients",
     labels: [
-      { text: "Drag cards between stages", x: 56, y: 6 },
+      { text: "Approve booking requests", x: 47, y: 6 },
       { text: "No login needed", x: 13, y: 78 },
     ],
     short: "Bookings, patients and invoices for a clinic",
@@ -110,7 +110,7 @@ export const webApps: WebApp[] = [
       "A multi-tenant clinic management system - patients, staff & public booking, invoicing, and a compliance-minded design built for real medical data.",
     body: "Patient records, a staff + public self-booking calendar, a patient pipeline (kanban), a services catalog, invoicing with manual payment verification, clinical documents, a communication log, and a marketing content board. The full version has a login and is built with real multi-tenant row-level security, private document storage, and audit logging, designed for PH Data Privacy Act / HIPAA-style handling of patient data. This demo is a copy that runs only in your browser, with made-up data and no login.",
     tryThis:
-      "Open the Pipeline and drag a patient to another stage, then approve a booking request.",
+      "Open Appointments and approve a booking request, then drag a patient to a new stage in the Pipeline.",
     stack: ["Next.js", "Supabase (Postgres + Auth + Storage + RLS)", "TypeScript", "TanStack Query", "shadcn/ui"],
   },
 ];
