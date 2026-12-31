@@ -100,8 +100,8 @@ export const webApps: WebApp[] = [
     image: "/work/apps/clinicflow.webp",
     alt: "Patient pipeline with invented patients on cards in five stages",
     labels: [
-      { text: "Drag a card", x: 55, y: 50 },
-      { text: "Bookings, invoices and more", x: 9, y: 53 },
+      { text: "Drag cards between stages", x: 56, y: 6 },
+      { text: "No login needed", x: 13, y: 78 },
     ],
     short: "Bookings, patients and invoices for a clinic",
     shortName: "ClinicFlow",
