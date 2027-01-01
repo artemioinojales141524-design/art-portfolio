@@ -7,7 +7,7 @@ export const site = {
   url: "https://artthevaspecialist.space",
   email: "artemioinojales141524@gmail.com",
   bookingUrl: "https://calendar.app.google/ogJ8XDdEYKstkCfw7",
-  linkedin: "https://www.linkedin.com/in/artemio-inojales-jr-975497290/",
+  linkedin: "https://www.linkedin.com/in/artinojales/",
 } as const;
 
 // Opens Gmail's web compose prefilled — unlike mailto:, this works even when
