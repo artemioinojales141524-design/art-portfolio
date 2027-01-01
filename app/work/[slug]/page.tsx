@@ -22,6 +22,7 @@ import { TimeTrackerWorkflows } from "@/components/demos/time-tracker-workflows"
 import { VideoEmbed } from "@/components/site/video-embed";
 import { caseStudies } from "@/lib/case-studies";
 import { getProject, getProjects } from "@/lib/projects";
+import { site } from "@/lib/site";
 
 export function generateStaticParams() {
   return getProjects().map((p) => ({ slug: p.slug }));
@@ -35,7 +36,34 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return { title: project.title, description: project.summary };
+  // What LinkedIn, Facebook and X show when this page is shared. Uses the www
+  // address because the plain one redirects, and JPG because not every site
+  // reads WebP. Every case study needs a picture at public/share/<slug>.jpg.
+  const pageUrl = `https://www.artthevaspecialist.space/work/${slug}`;
+  const image = {
+    url: `https://www.artthevaspecialist.space/share/${slug}.jpg`,
+    width: 1280,
+    height: 720,
+    alt: project.title,
+  };
+  return {
+    title: project.title,
+    description: project.summary,
+    openGraph: {
+      title: project.title,
+      description: project.summary,
+      url: pageUrl,
+      siteName: site.brand,
+      type: "article",
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.summary,
+      images: [image],
+    },
+  };
 }
 
 export default async function WorkDetailPage({
