@@ -444,6 +444,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
     role: "I work with a home care agency. I created the fields in HighLevel for the credentials the agency tracks, built both workflows in n8n, imported the data and put the dashboard in 4 accounts.",
     poster: "/brand/thumb-compliance-dashboard-v2.webp",
+    videoLength: "2:45",
     next: { slug: "resume-scoring-pipeline", title: "Résumé Scoring", image: "/brand/resume.webp", width: 1300, height: 605 },
   },
 };
