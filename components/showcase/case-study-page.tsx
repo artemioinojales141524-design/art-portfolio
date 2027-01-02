@@ -5,7 +5,7 @@ import { TimeTrackerWorkflows } from "@/components/demos/time-tracker-workflows"
 import { ScreenshotCard } from "@/components/site/screenshot-card";
 import type { CaseStudy, Item } from "@/lib/case-studies";
 import type { Project } from "@/lib/projects";
-import { BadgeArt, DoorsArt, PunchArt, ScoresArt, TicketsArt } from "./hero-art";
+import { BadgeArt, DoorsArt, InboxArt, PunchArt, ScoresArt, TicketsArt } from "./hero-art";
 import s from "./showcase.module.css";
 import { ToolList } from "./tool-list";
 import { VideoPlayer } from "./video-player";
@@ -103,6 +103,8 @@ export function CaseStudyPage({
                 <PunchArt />
               ) : study.hero === "badge" ? (
                 <BadgeArt />
+              ) : study.hero === "inbox" ? (
+                <InboxArt />
               ) : (
                 <div className={s.frame}>
                   <Image
@@ -143,9 +145,28 @@ export function CaseStudyPage({
             <h2>{project.videoUrl ? "Watch it work" : "See it work"}</h2>
             <p className="mt-3">
               {project.videoUrl
-                ? "A short video of the real system, with client details blurred."
+                ? (study.videoNote ??
+                  "A short video of the real system, with client details blurred.")
                 : "I’m still making this video."}
             </p>
+            {project.videoUrl && study.sounds && (
+              <p className="mt-3 text-sm">
+                Sounds, edited:{" "}
+                {study.sounds.map((a, i) => (
+                  <span key={a.href}>
+                    {i > 0 && ", "}
+                    <a className="underline underline-offset-4" href={a.href} target="_blank" rel="noopener noreferrer">
+                      {a.name}
+                    </a>{" "}
+                    by {a.by} (
+                    <a className="underline underline-offset-4" href={a.licenseHref} target="_blank" rel="noopener noreferrer">
+                      {a.license}
+                    </a>
+                    )
+                  </span>
+                ))}
+              </p>
+            )}
           </div>
           <VideoPlayer
             src={project.videoUrl}

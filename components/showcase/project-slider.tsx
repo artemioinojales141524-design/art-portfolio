@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { workCards } from "@/lib/work-cards";
-import { BadgeArt, DoorsArt, PunchArt, ScoresArt, TicketsArt } from "./hero-art";
+import { BadgeArt, DoorsArt, InboxArt, PunchArt, ScoresArt, TicketsArt } from "./hero-art";
 import s from "./project-slider.module.css";
 
 // Which drawing or crop each project uses. Colors alternate green and yellow.
@@ -15,7 +15,7 @@ const looks: Record<string, { art: string; draw?: () => React.ReactNode }> = {
   "caregiver-compliance-dashboard": { art: s.drawing, draw: BadgeArt },
   "resume-scoring-pipeline": { art: s.drawing, draw: ScoresArt },
   "va-time-tracker": { art: s.drawing, draw: () => <PunchArt onButter /> },
-  "ai-email-orchestrator": { art: `${s.screen} ${s.fromRight}` },
+  "ai-email-orchestrator": { art: s.drawing, draw: () => <InboxArt onButter /> },
 };
 
 const [studio, ...others] = workCards;

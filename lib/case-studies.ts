@@ -19,7 +19,7 @@ export interface CaseStudy {
   headline: string;
   intro: string;
   /** A drawing, or a real screen shown in a yellow frame. */
-  hero: "office" | "tickets" | "doors" | "scores" | "punch" | "badge" | Screen;
+  hero: "office" | "tickets" | "doors" | "scores" | "punch" | "badge" | "inbox" | Screen;
   /** Show the "See the workflows" button (only for HighLevel workflows). */
   workflows?: boolean;
   why: { title: string; text: string[] };
@@ -41,6 +41,10 @@ export interface CaseStudy {
   /** Thumbnail from tools/thumbnail-maker.html. No poster means no video section. */
   poster?: string;
   videoLength?: string;
+  /** Replaces the usual line beside the video. */
+  videoNote?: string;
+  /** Sounds in the video that must be credited by name. */
+  sounds?: { name: string; by: string; href: string; license: string; licenseHref: string }[];
   next: { slug: string; title: string; image: string; width: number; height: number };
 }
 
@@ -447,5 +451,76 @@ export const caseStudies: Record<string, CaseStudy> = {
     poster: "/brand/thumb-compliance-dashboard-v2.webp",
     videoLength: "2:45",
     next: { slug: "resume-scoring-pipeline", title: "Résumé Scoring", image: "/brand/resume.webp", width: 1300, height: 605 },
+  },
+
+  "ai-email-orchestrator": {
+    headline: "Every email sorted and sent to the right person",
+    intro:
+      "An n8n system that reads a shared inbox, works out what each email is about and forwards it in seconds. If it isn’t sure, a person decides.",
+    hero: "inbox",
+    why: {
+      title: "Urgent emails sat unread",
+      text: [
+        "Job applications, client questions, invoices and ads all landed in one inbox. Staff read and forwarded each one by hand.",
+        "If a caregiver called off a shift at 6 AM, nobody knew until someone opened the inbox.",
+      ],
+    },
+    parts: {
+      title: "What each part does",
+      image: { src: "/brand/email-rules.webp", width: 1320, height: 480, alt: "The n8n workflow that matches each email to a rule, then forwards it or sends an alert" },
+      items: [
+        { title: "Rules version", text: "Looks for keywords, so I can always say why an email went where it did." },
+        { title: "AI version", text: "Reads the whole email and catches wording the rules miss." },
+        { title: "The log", text: "Every decision is saved in a Google Sheet, so the team can check it." },
+        { title: "Error alert", text: "If a workflow stops, I get an email that says where it failed." },
+      ],
+    },
+    flow: {
+      title: "How an email finds the right person",
+      steps: [
+        { title: "Received", text: "A new email lands in the shared inbox" },
+        { title: "Read", text: "n8n pulls out the text" },
+        { title: "Sorted", text: "The AI picks 1 of 9 groups" },
+        { title: "Logged", text: "The choice and a short summary are saved" },
+        { title: "Sent", text: "It goes to the person who handles that group" },
+        { title: "Not sure?", text: "A person gets an alert and decides", on: true },
+      ],
+    },
+    shots: {
+      title: "The real workflows",
+      images: [
+        { src: "/work/email-orchestrator-ai.webp", label: "The AI version. Internal emails get a second, closer sort" },
+        { src: "/work/email-orchestrator-alert.webp", label: "The error alert. It emails me when a workflow fails" },
+      ],
+    },
+    hardest: {
+      title: "My first groups were wrong",
+      text: [
+        "Nobody could say what was really in the inbox, so my first list of groups was a guess. Before building, I ran 699 real emails from 3 months through an AI and logged what each one was.",
+        "“Support” barely existed, so I removed it. Call recaps from the phone system were so common that they needed smaller groups of their own, such as call-offs and late arrivals.",
+      ],
+    },
+    checks: {
+      title: "When something goes wrong",
+      items: [
+        { title: "The AI sends back a broken answer", text: "It’s saved as an error for a person to review, so the email isn’t lost." },
+        { title: "No group fits", text: "It goes to a person and to its own sheet. The system doesn’t guess." },
+        { title: "It’s spam", text: "It’s logged but never forwarded." },
+        { title: "Too many emails at once", text: "A short wait between emails keeps the AI inside its limit." },
+      ],
+    },
+    results: [
+      "Both versions are published in n8n. Emails are sorted in seconds, and unclear ones still go to a person.",
+      "The time this saves has not been measured.",
+    ],
+    role: "I studied the inbox, chose the groups, and built both versions and the error alert in n8n.",
+    poster: "/brand/thumb-email-orchestrator-v2.webp",
+    videoLength: "1:23",
+    videoNote: "A short video with sample emails and the real workflow.",
+    sounds: [
+      { name: "Pop-up/notification.wav", by: "GabrielAraujo", href: "https://freesound.org/people/GabrielAraujo/sounds/242502", license: "CC BY 3.0", licenseHref: "https://creativecommons.org/licenses/by/3.0/" },
+      { name: "Notification Chime", by: "Sirkoto51", href: "https://freesound.org/people/Sirkoto51/sounds/449547", license: "CC BY 4.0", licenseHref: "https://creativecommons.org/licenses/by/4.0/" },
+    ],
+    next: { slug: "caregiver-compliance-dashboard", title: "Compliance Dashboard", image: "/brand/compliance.webp", width: 1300, height: 1254 },
   },
 };

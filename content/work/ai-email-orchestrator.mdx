@@ -6,71 +6,26 @@ category: "n8n"
 platforms:
   - "n8n"
   - "Gmail"
-summary: "An n8n workflow that reads every inbound email, classifies the intent, and routes it to the right person or automated action, before anyone opens the inbox."
-problem: "A shared inbox received applications, client inquiries, scheduling changes, and vendor emails all mixed together. Urgent messages sat unread for hours while staff triaged manually."
-outcome: "Every inbound email is classified and routed within seconds. Urgent scheduling changes ping the right coordinator immediately instead of waiting in a pile."
+summary: "An n8n system that reads a shared inbox, works out what each email is about and forwards it to the right person in seconds."
+problem: "Applications, client questions, call-offs and invoices all landed in one inbox. Urgent emails sat unread while staff sorted everything by hand."
+outcome: "Every email is sorted and logged within seconds. Anything unclear goes to a person instead of being guessed at."
 metrics:
-  - label: "Emails auto-routed / month"
-    value: "500+"
-  - label: "Avg. triage time"
-    value: "Seconds, not hours"
-  - label: "Manual sorting eliminated"
-    value: "100%"
+  - label: "Real emails studied first"
+    value: "699"
+  - label: "Email groups"
+    value: "9"
+  - label: "Time to sort an email"
+    value: "Seconds"
 stack:
   - "n8n"
-  - "Gmail API"
-  - "Keyword classification engine"
+  - "Gmail"
+  - "Groq (Llama 3.3 70B)"
   - "Google Sheets"
-  - "Groq (AI model)"
+  - "JavaScript"
 demoSlug: "email-orchestrator"
-videoUrl: ""
+videoUrl: "/work/email-orchestrator-video.mp4"
 featured: true
 sortOrder: 2
 ---
 
-## Two types of Email Orchestrator built
-
-<div className="not-prose grid gap-4 sm:grid-cols-2">
-  <ScreenshotCard src="/work/email-orchestrator-llm.png" label="Email Orchestrator - LLM Based" />
-  <ScreenshotCard src="/work/email-orchestrator-keyword.png" label="Email Orchestrator - Keyword Based" />
-</div>
-
-## The problem
-
-One shared inbox. Job applications, client family inquiries, caregiver call-offs,
-scheduling changes, invoices, all landing in the same place, all waiting for a human
-to read them and forward them to the right person.
-
-The dangerous ones were the time-sensitive ones: a caregiver calling off a shift at
-6 AM shouldn't wait until someone checks email at 9.
-
-## What I built
-
-An email orchestration workflow in n8n that acts as a full-time triage assistant:
-
-- **Intent classification** - every inbound email runs through a keyword engine that
-  identifies what it is: application, client inquiry, call-off, scheduling change,
-  billing, or spam.
-- **Smart routing** - each intent has a destination. Call-offs alert the on-call
-  coordinator instantly. Applications flow into the recruitment pipeline. Billing goes
-  to the bookkeeper.
-- **Automated first responses** - applicants get an acknowledgment with next steps
-  immediately, so good candidates don't go cold.
-- **Escalation rules** - anything the engine can't classify confidently goes to a
-  human review queue rather than being guessed at.
-
-## Why it matters for your agency
-
-Your inbox is a queue of business events wearing an email costume. Treating it as one
-means urgent things get urgent handling and routine things handle themselves.
-
-In the demo below, pick a sample email (or write your own) and watch it flow through
-the actual routing logic.
-
-## Under the hood
-
-The production workflow runs in n8n with a Gmail trigger. Classification uses a
-keyword ruleset engine, deterministic and auditable, no black-box AI deciding where a
-client complaint goes. Routing actions include Slack alerts, SMS via the agency's CRM,
-label + folder moves, and template replies. The demo on this page replays the same
-decision tree with simulated data.
+{/* The page text for this case study is in lib/case-studies.ts */}

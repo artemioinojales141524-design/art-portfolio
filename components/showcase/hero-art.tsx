@@ -214,3 +214,55 @@ export function BadgeArt() {
     </svg>
   );
 }
+
+const emails = ["Weekly newsletter", "Can’t make my shift", "Invoice is ready", "Job application"];
+const people = ["Billing", "Coordinator", "Hiring"];
+
+/** onButter: for a yellow background, where the yellow card and lines would not show. */
+export function InboxArt({ onButter = false }: { onButter?: boolean } = {}) {
+  const line = onButter ? F : B;
+  return (
+    <svg viewBox="0 0 680 500" role="img" aria-label="A shared inbox with four sample emails. The one that says can’t make my shift is highlighted and goes to the coordinator">
+      <g transform="translate(14 54)" fill={F}>
+        <rect width="330" height="392" rx="14" fill="#fff" />
+        <text x="28" y="58" fontSize="29" fontWeight="600" letterSpacing="-.5">Shared inbox</text>
+        <text x="28" y="86" fontSize="18">6:04 AM</text>
+        <rect x="14" y="176" width="302" height="66" rx="4" fill={B} />
+        {emails.map((title, i) => {
+          const y = 140 + i * 69;
+          return (
+            <g key={title}>
+              <path d={`M28 ${y - 11}H60V${y + 12}H28ZM28 ${y - 11} 44 ${y + 3} 60 ${y - 11}`} fill="none" stroke={F} strokeWidth="2.5" strokeLinejoin="round" />
+              <text x="76" y={y + 7} fontSize="20" fontWeight={i === 1 ? 700 : 500} letterSpacing="-.2">{title}</text>
+              {i === 3 && <path d={`M28 ${y - 34}H302`} stroke={F} strokeWidth="2" opacity=".2" />}
+            </g>
+          );
+        })}
+      </g>
+      <path d="M368 263H388Q402 263 402 249V128Q402 114 416 114H432M402 263V398Q402 412 416 412H432" fill="none" stroke={line} strokeWidth="3" strokeDasharray="2 9" strokeLinecap="round" />
+      <path d="M344 263H424" stroke={line} strokeWidth="5" strokeLinecap="round" />
+      <path d="M414 250 428 263 414 276" fill="none" stroke={line} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+      {people.map((name, i) => {
+        const on = i === 1;
+        const ink = on && onButter ? "#fff" : F;
+        return (
+          <g key={name} transform={`translate(440 ${on ? 196 : i === 0 ? 70 : 368})`} fill={ink}>
+            <rect width="226" height={on ? 134 : 88} rx="10" fill={on ? line : "#fff"} />
+            <circle cx="42" cy="44" r="24" fill={on && !onButter ? F : B} />
+            <g fill={on && !onButter ? B : F}>
+              <circle cx="42" cy="38" r="7.5" />
+              <path d="M28 58a14 12 0 0 1 28 0Z" />
+            </g>
+            <text x="78" y="51" fontSize="22" fontWeight="600" letterSpacing="-.3">{name}</text>
+            {on && (
+              <>
+                <rect x="18" y="82" width="190" height="36" rx="4" fill={onButter ? B : F} />
+                <text x="113" y="106" fontSize="18" fontWeight="600" textAnchor="middle" fill={onButter ? F : B}>Sent in seconds</text>
+              </>
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
