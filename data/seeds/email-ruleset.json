@@ -4,7 +4,7 @@
     "label": "Shift call-off",
     "nodeId": "route-calloff",
     "keywords": ["call off", "calling off", "can't make", "cannot make", "cover my shift", "sick", "call out", "short notice"],
-    "actionText": "URGENT: SMS sent to on-call coordinator · shift flagged for coverage"
+    "actionText": "URGENT: Email sent to on-call coordinator · shift flagged for coverage"
   },
   {
     "intent": "application",
