@@ -303,6 +303,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
     role: "I took the request from my boss, set the scoring rules with their approval, chose what happens when something fails, and tested each way in live. AI (Claude) wrote the workflows and code, and does the scoring, under my direction.",
     poster: "/brand/thumb-resume-scoring-v2.webp",
+    videoLength: "2:21",
     next: { slug: "va-time-tracker", title: "Time Tracker and Payroll", image: "/brand/time.webp", width: 1300, height: 506 },
   },
 
