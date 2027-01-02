@@ -187,7 +187,7 @@ export const KB_INTENTS: KbIntent[] = [
       "orchestrator",
     ],
     answer:
-      "The AI Email Orchestrator reads every inbound email, classifies the intent, and routes it to the right person or automated action before anyone opens the inbox. Call offs alert the on call coordinator instantly, applications flow into the recruitment pipeline, and billing goes to the bookkeeper. Anything it cannot classify confidently goes to a human review queue rather than being guessed at. It handles 500+ emails a month and triage went from hours to seconds.",
+      "The AI Email Orchestrator reads every inbound email, classifies the intent, and routes it to the right person or automated action before anyone opens the inbox. Call offs alert the on call coordinator instantly, applications flow into the recruitment pipeline, and billing goes to the bookkeeper. Anything it cannot classify confidently goes to a human review queue rather than being guessed at. Art studied 699 real emails before he built it, and emails are now sorted in seconds instead of hours.",
     links: [
       { label: "Read the case study", href: "/work/ai-email-orchestrator" },
       { label: "Try the live demo", href: "/demos/email-orchestrator" },
@@ -434,7 +434,7 @@ export const KB_INTENTS: KbIntent[] = [
       "measurable",
     ],
     answer:
-      "The numbers from the systems in this showroom: 60 caregivers tracked on one compliance dashboard, saving about 10 hours a week by his own estimate, 500+ emails auto routed per month with triage down from hours to seconds, 20 active VAs on the time tracker and payroll system, and more than 4,000 resumes scored at about 8 cents each. Each of those has a case study with the details.",
+      "The numbers from the systems in this showroom: 60 caregivers tracked on one compliance dashboard, saving about 10 hours a week by his own estimate, 699 real emails studied before building the email orchestrator, which sorts emails in seconds, 20 active VAs on the time tracker and payroll system, and more than 4,000 resumes scored at about 8 cents each. Each of those has a case study with the details.",
     links: [{ label: "See the case studies", href: "/work" }],
     chips: ["Show me his best work", "Is he available for hire?"],
   },

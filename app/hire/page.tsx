@@ -32,7 +32,7 @@ const glance = [
 const proof = [
   { value: String(workflows), text: "workflows, almost all in HighLevel", href: "/workflows" },
   { value: "4,000+", text: "résumés scored against eight VA roles", href: "/work/resume-scoring-pipeline" },
-  { value: "500+", text: "emails sent to the right person each month", href: "/work/ai-email-orchestrator" },
+  { value: "699", text: "real emails studied before building the email sorter", href: "/work/ai-email-orchestrator" },
   { value: "60", text: "caregivers tracked on one compliance screen", href: "/work/caregiver-compliance-dashboard" },
   { value: "20", text: "active VAs on one time tracker and payroll", href: "/work/va-time-tracker" },
   { value: "10", text: "AI employees planning social posts, with a person approving each one", href: "/work/spotlight-studio" },
