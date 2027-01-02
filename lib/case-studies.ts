@@ -370,6 +370,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
     role: "I built the time tracker in Apps Script, set up the sheets and the n8n workflows, planned the fix with my manager and moved the punches over.",
     poster: "/brand/thumb-time-tracker-v2.webp",
+    videoLength: "2:57",
     next: { slug: "spotlight-studio", title: "Spotlight Studio: AI Social Media Team", image: "/brand/office.webp", width: 2000, height: 1223 },
   },
 
